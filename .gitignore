@@ -1,0 +1,15 @@
+# Build output
+.pio/
+target/
+__pycache__/
+
+# Editor and office files
+.vscode/
+~$*
+
+# Copies of what was on the boards before reprogramming
+*backup*.hex
+bootloader/old_nano/
+
+# Recordings made with live_view.py
+recordings/
