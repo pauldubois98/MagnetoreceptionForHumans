@@ -1,6 +1,6 @@
 # Case
 
-There are two versions: one to 3D print, and [one to laser-cut in wood](#laser-cut-version). Both use the sizes at the top of `case.py`.
+There are two versions: one to 3D print, and [one to laser-cut in wood](#laser-cut-version). Both use the sizes at the top of `case.py`. Each also exists for [the version with a bare ATmega328P](#version-with-a-bare-atmega328p).
 
 ## 3D-printed version
 
@@ -54,7 +54,7 @@ Cut the red lines (holes) before the blue ones (outlines). Try the joints first 
 
 ### Assembly
 
-1. Glue the two ribs and the divider into the floor, with the taller ends of the ribs on the side where the divider is cut lower.
+1. Glue the two ribs and the divider into the floor, with the taller ends of the ribs on the side away from the USB openings.
 2. Glue the two lips into the divider, with their hooks above the ribs, and the two stops into the sensor end.
 3. Glue the four walls around the floor.
 4. Glue the post under the lid. Leave the two keys loose.
@@ -63,3 +63,31 @@ Cut the red lines (holes) before the blue ones (outlines). Try the joints first 
 7. Slide the top of the board under the lips, then lower the other end.
 
 To close the box, put the lid on 6.5 mm towards the sensor end, slide it under the hooks, and push the two keys into the gaps that remain by the hooks at the battery end.
+
+## Version with a bare ATmega328P
+
+These cases are for the [board with a bare ATmega328P](../diagrams/README.md#version-with-a-bare-atmega328p). **That board has not been built yet**: the cases follow its drawing, and the heights are estimates. Build the board first, then measure it and compare with the top of `case_atmega328p.py`.
+
+| | Files | Closed size |
+|---|---|---|
+| 3D-printed | `atmega328p_base.stl`, `atmega328p_lid.stl` and the same `clip.stl` | 66 × 117 × 27 mm, plus the clip |
+| Laser-cut, 2.5 mm | `atmega328p_laser_2.5mm.svg` | 67 × 122 × 32 mm, plus the belt loop |
+| Laser-cut, 3.75 mm | `atmega328p_laser_3.75mm.svg` | 70 × 126 × 34 mm, plus the belt loop |
+
+![The printed case, and the parts inside](atmega328p_preview.png)
+
+![The wooden case, and the parts to cut](atmega328p_laser_preview.png)
+
+They are printed, cut and assembled like the others, with these differences:
+
+- There is one USB opening, for the charger.
+- There are two switches. The power switch goes in the left wall, above the battery, and the Bluetooth switch in the right wall. Cover their pins with tape or heat-shrink tube.
+- The motor is glued to the floor beside the board, next to the Bluetooth module, as far as possible from the sensor. The room for it is 21 × 10 mm, and 10 mm high. If its weight spins in the open, check that it touches nothing.
+- The wires of the battery and of the power switch pass through the gap in the divider, then under the Bluetooth module.
+
+To make the parts again after changing a size:
+
+```sh
+uv run --group case case/case_atmega328p.py
+uv run --group case case/laser.py --board atmega328p --thickness 2.5
+```

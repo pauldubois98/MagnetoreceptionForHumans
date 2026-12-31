@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Laser-cut wooden case for the compass board. All sizes are in mm.
-Run: uv run --group case case/laser.py [--thickness 2.5] [--kerf 0.15] [--sheet 300]
-Writes laser_<thickness>mm.svg next to this file; without --thickness, for 2.5 and 3.75 mm.
+Run: uv run --group case case/laser.py [--board atmega328p] [--thickness 2.5] [--kerf 0.15] [--sheet 300]
+Writes laser_<thickness>mm.svg next to this file, or atmega328p_laser_<thickness>mm.svg for the version
+with a bare ATmega328P. Without --thickness, it makes them for 2.5 and 3.75 mm.
 
-The sizes of the board, battery and switch are those at the top of case.py, and so are the
-directions: x goes right from the board's left edge (USB side), y goes down from its top edge.
+The sizes of the board, battery and switch are those at the top of case.py and case_atmega328p.py,
+and so are the directions: x goes right from the board's left edge (USB side), y goes down from its
+top edge.
 """
 
 import argparse
@@ -13,24 +15,11 @@ from pathlib import Path
 
 from manifold3d import CrossSection, JoinType, Manifold, OpType
 
-from case import (
-    BATTERY,
-    BELT,
-    BOARD_L,
-    BOARD_T,
-    BOARD_W,
-    CHARGE_PLUG,
-    CHARGE_USB,
-    GAP_BOTTOM,
-    GAP_L,
-    GAP_TOP,
-    NANO_PLUG,
-    NANO_USB,
-    SWITCH,
-    TALLEST,
-    UNDER,
-)
+import case
+import case_atmega328p
+from case import BATTERY, BELT, BOARD_L, BOARD_T, BOARD_W, GAP_L, SWITCH, UNDER
 
+BOARDS = {"nano": case, "atmega328p": case_atmega328p}
 SWITCH_HOLES = (15, 2.4)  # distance between the holes in the switch's ears, and their diameter
 SLIDE = 6.5  # how far the lid slides under its hooks
 NECK, HOOK, HOOK_T = 8, 5, 4  # hooks: width at the lid, reach over the lid, height above it
@@ -50,21 +39,21 @@ def fingers(start, end, size=9):
     return [(start + i * step, start + (i + 1) * step) for i in range(1, n, 2)]
 
 
-def parts(t):
+def parts(t, layout=case):
     """name: (shape, plane, position, copies). The plane and position say where it goes in the box."""
-    x0, x1 = -GAP_L, -GAP_L + max(BATTERY[0] + 5, BOARD_W + GAP_L + 10)
-    y1 = BOARD_L + GAP_BOTTOM
-    yb = -GAP_TOP - t  # battery side of the divider
+    x0, x1 = -GAP_L, -GAP_L + max(BATTERY[0] + 5, BOARD_W + GAP_L + layout.SIDE)
+    y1 = BOARD_L + layout.GAP_BOTTOM
+    yb = -max(layout.GAP_TOP, 4.5) - t  # the lips need this room; battery side of the divider
     y0 = yb - (BATTERY[1] + 2)
     board = t + UNDER  # heights, from the outside of the floor
     top = board + BOARD_T
-    rim = top + TALLEST
+    rim = top + layout.TALLEST
     along_x, along_y, along_z = fingers(x0, x1), fingers(y0, y1), fingers(t, rim, 5)
     hooks = (y0 + 9, 60)
     ribs = (0.3, BOARD_L - 0.3 - t)  # they carry the board where it has no solder
     rib_tabs = ((8, 16), (34, 42))
     lips = (x0, BOARD_W - t)  # hold the board's top edge, on each side of the motor
-    stops = (14, 28)  # at the board's bottom edge
+    stops = layout.STOPS  # at the board's bottom edge
     low = (t + 1, t + 6)  # height of the tabs between upright parts
     high = (t + 12, t + 18)
     post = (4, 64.3, 69.5)
@@ -89,15 +78,23 @@ def parts(t):
         side += rect(y, y + NECK + HOOK, rim + t + LOOSE, rim + t + LOOSE + HOOK_T)
     right = side - rect(yb, yb + t, *low)
     left = side - rect(yb, yb + t, *high)
-    (y, z), (w, h) = NANO_USB, NANO_PLUG
-    left -= rect(y - w / 2, y + w / 2, top + z - h / 2, rim if top + z + h / 2 > rim - 3 else top + z + h / 2)
-    (y, z), (w, h) = CHARGE_USB, CHARGE_PLUG
+    if layout.NANO_USB:
+        (y, z), (w, h) = layout.NANO_USB, layout.NANO_PLUG
+        left -= rect(y - w / 2, y + w / 2, top + z - h / 2, rim if top + z + h / 2 > rim - 3 else top + z + h / 2)
+    (y, z), (w, h) = layout.CHARGE_USB, layout.CHARGE_PLUG
     left -= rect(y - w / 2, y + w / 2, top + z - h / 2, top + z + h / 2)
-    y, z = (y0 + yb) / 2, rim - 7
+    z = max(rim - 7, min(rim - 6, t + BATTERY[2] + 5))  # clear of the battery
     w, h = SWITCH[4]
-    left -= rect(y - w / 2, y + w / 2, z - h / 2, z + h / 2)
-    for s in (-1, 1):
-        left -= CrossSection.circle(SWITCH_HOLES[1] / 2, 32).translate((y + s * SWITCH_HOLES[0] / 2, z))
+    for wall, y in layout.SWITCHES:
+        if y is None:
+            y = (y0 + yb) / 2
+        cut = rect(y - w / 2, y + w / 2, z - h / 2, z + h / 2)
+        for s in (-1, 1):
+            cut += CrossSection.circle(SWITCH_HOLES[1] / 2, 32).translate((y + s * SWITCH_HOLES[0] / 2, z))
+        if wall < 0:
+            left -= cut
+        else:
+            right -= cut
 
     end = rect(x0, x1, 0, rim)
     for a, b in along_x:
@@ -108,8 +105,11 @@ def parts(t):
     for x in stops:
         end_stops -= rect(x, x + t, *low)
 
-    # divider between the battery and the motor; the battery's wires pass on the right
-    divider = rect(x0, x1, t, top) + rect(x0, x1 - 8, t, top + 13)
+    # divider beside the battery, with a gap for its wires
+    if layout.WIRES:
+        divider = rect(x0, x1, t, top + 13) - rect(*layout.WIRES, top, rim)
+    else:
+        divider = rect(x0, x1, t, top) + rect(x0, x1 - 8, t, top + 13)
     divider += rect(x0 - t, x0 + 1, *high) + rect(x1 - 1, x1 + t, *low)
     rib = rect(x0, x1, t, board) + rect(BOARD_W + 0.4, x1, t, top)
     for a, b in rib_tabs:
@@ -126,7 +126,7 @@ def parts(t):
         a, b = y - SLIDE - LOOSE, y + NECK + LOOSE
         lid -= rect(x0 - t - 1, x0 + LOOSE, a, b) + rect(x1 - LOOSE, x1 + t + 1, a, b)
     for i in range(5):  # the charger gets warm
-        lid -= rect(12 + 5 * i, 14 + 5 * i, 45, 60)
+        lid -= rect(12 + 5 * i, 14 + 5 * i, *layout.VENTS)
     x, a, b = post
     lid -= rect(x, x + t, a + 1, b - 1)
     # glued under the lid, it keeps the board down
@@ -155,10 +155,10 @@ def parts(t):
     }
 
 
-def solids(t):
+def solids(t, layout=case):
     """The assembled box, as (name, solid)."""
     out = []
-    for name, (shape, plane, positions, _) in parts(t).items():
+    for name, (shape, plane, positions, _) in parts(t, layout).items():
         for p in positions:
             m = Manifold.extrude(shape, t)
             if plane == "xy":
@@ -171,9 +171,9 @@ def solids(t):
     return out
 
 
-def problems(t):
-    found = [f"the {n} is in several pieces" for n, (s, *_) in parts(t).items() if len(s.decompose()) != 1]
-    for (a, m), (b, n) in itertools.combinations(solids(t), 2):
+def problems(t, layout=case):
+    found = [f"the {n} is in several pieces" for n, (s, *_) in parts(t, layout).items() if len(s.decompose()) != 1]
+    for (a, m), (b, n) in itertools.combinations(solids(t, layout), 2):
         if (m ^ n).volume() > 0.01:
             found.append(f"the {a} and the {b} overlap")
     if t > 4.4:
@@ -183,10 +183,10 @@ def problems(t):
     return found
 
 
-def sheet(t, kerf, width):
+def sheet(t, kerf, width, layout=case):
     """Place the parts in rows. Each is grown by half of the width that the laser burns away."""
     items = []
-    for name, (shape, _, _, copies) in parts(t).items():
+    for name, (shape, _, _, copies) in parts(t, layout).items():
         s = shape.offset(kerf / 2, JoinType.Miter)
         x0, y0, x1, y1 = s.bounds()
         if y1 - y0 > x1 - x0:
@@ -209,8 +209,8 @@ def sheet(t, kerf, width):
     return placed, max(r[0] for r in rows), y
 
 
-def svg(t, kerf, width):
-    placed, w, h = sheet(t, kerf, width)
+def svg(t, kerf, width, layout=case):
+    placed, w, h = sheet(t, kerf, width, layout)
     inside, outside = [], []
     for _, s in placed:
         for loop in s.to_polygons():
@@ -231,17 +231,20 @@ def svg(t, kerf, width):
 
 if __name__ == "__main__":
     ask = argparse.ArgumentParser(description="Laser-cut wooden case for the compass board")
+    ask.add_argument("--board", choices=BOARDS, default="nano", help="version of the compass")
     ask.add_argument("--thickness", type=float, action="append", help="of the wood, in mm (default: 2.5 and 3.75)")
     ask.add_argument("--kerf", type=float, default=0.15, help="width that the laser burns away (more: tighter joints)")
     ask.add_argument("--sheet", type=float, default=300, help="width of the sheet")
     args = ask.parse_args()
+    layout = BOARDS[args.board]
+    prefix = "" if args.board == "nano" else args.board + "_"
     for t in args.thickness or (2.5, 3.75):
-        if found := problems(t):
+        if found := problems(t, layout):
             raise SystemExit(f"{t:g} mm: " + "; ".join(found))
-        drawing, w, h = svg(t, args.kerf, args.sheet)
-        name = f"laser_{t:g}mm.svg"
+        drawing, w, h = svg(t, args.kerf, args.sheet, layout)
+        name = f"{prefix}laser_{t:g}mm.svg"
         (Path(__file__).resolve().parent / name).write_text(drawing)
-        box = Manifold.batch_boolean([m for n, m in solids(t) if n != "key"], OpType.Add)
+        box = Manifold.batch_boolean([m for n, m in solids(t, layout) if n != "key"], OpType.Add)
         b = box.bounding_box()
         size = " x ".join(f"{b[i + 3] - b[i]:.1f}" for i in range(3))
         print(f"{name}: fits on {w:.0f} x {h:.0f} mm of wood; the closed box is {size} mm with its hooks")
