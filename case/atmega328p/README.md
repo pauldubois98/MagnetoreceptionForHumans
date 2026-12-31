@@ -4,9 +4,9 @@ These cases are for the [board with a bare ATmega328P](../../diagrams/atmega328p
 
 | | Files | Closed size |
 |---|---|---|
-| 3D-printed | `base.stl`, `lid.stl` and the same [`clip.stl`](../clip.stl) | 66 × 117 × 27 mm, plus the clip |
-| Laser-cut, 2.5 mm | `laser_2.5mm.svg` | 67 × 122 × 32 mm, plus the belt loop |
-| Laser-cut, 3.75 mm | `laser_3.75mm.svg` | 70 × 126 × 34 mm, plus the belt loop |
+| 3D-printed | `base.stl`, `lid.stl` and the same [`clip.stl`](../clip.stl) | 66 × 110 × 27 mm, plus the clip |
+| Laser-cut, 2.5 mm | `laser_2.5mm.svg` | 67 × 114 × 32 mm, plus the belt loop |
+| Laser-cut, 3.75 mm | `laser_3.75mm.svg` | 70 × 117 × 34 mm, plus the belt loop |
 
 ![The printed case, and the parts inside](preview.png)
 
@@ -17,6 +17,7 @@ They are printed, cut and assembled like [those for the Nano](../nano/README.md)
 - There is one USB opening, for the charger.
 - There are two switches. The power switch goes in the left wall, above the battery, and the Bluetooth switch in the right wall. Cover their pins with tape or heat-shrink tube.
 - The motor is glued to the floor beside the board, next to the Bluetooth module, as far as possible from the sensor. The room for it is 21 × 10 mm, and 10 mm high. If its weight spins in the open, check that it touches nothing.
+- The sensor is on the board, so the box ends just after it. The wooden case has no stops to glue: its end wall holds the board, and one of the two ribs is glued against that wall.
 - The wires of the battery and of the power switch pass through the gap in the divider, then under the Bluetooth module.
 
 To make the parts again after changing a size:

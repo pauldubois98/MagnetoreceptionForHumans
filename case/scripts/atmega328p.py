@@ -44,10 +44,10 @@ CHARGE_PLUG = (15, 11.8)  # opening: high enough for a charger flat on the board
 SIDE = 11.2  # room to the right of the board, for the motor and the Bluetooth switch
 # ------------------------------------------------------------------------------
 NANO_USB = NANO_PLUG = None
-GAP_TOP, GAP_BOTTOM = 1.0, 9.0  # the sensor overhangs the bottom
+GAP_TOP, GAP_BOTTOM = 1.0, 1.5  # nothing overhangs the board; room for its corners in the rounded ones
 SWITCHES = ((-1, None), (1, 40))  # wall (left, right) and y; None: above the battery
 MOTOR_BAY = (4, 25)  # beside the board, far from the sensor
-STOPS = (8, 42)  # at the board's bottom edge, on each side of the sensor
+STOPS = ()  # none in the wooden case: its end wall holds the board's bottom edge
 WIRES = (8, 20)  # gap in the divider, for the wires of the battery and of the power switch
 VENTS = (24, 39)
 
@@ -62,7 +62,7 @@ RIM = Z_TOP + TALLEST
 XC, YC = (X0 + X1) / 2, (Y0 + Y1) / 2
 Z_SW = RIM - 4 - SWITCH[2]  # underside of the switches
 Z_SNAP = RIM - LIP + 1.4
-SNAPS = [(-1, 2, 20), (-1, 50, 72), (1, Y0 + 8, Y0 + 26), (1, 58, 73)]
+SNAPS = [(-1, 2, 20), (-1, 50, 67), (1, Y0 + 8, Y0 + 26), (1, 54, 67)]
 
 
 def slab(grow, z0, z1):
@@ -95,7 +95,7 @@ def make_base():
         (56, 62, BOARD_W + 2.5),
     ):
         add += [box(BOARD_W - 2, end, a, b, low, Z_BOARD), box(BOARD_W + 0.5, end, a, b, low, Z_TOP)]
-    for x in STOPS:
+    for x in (8, 42):  # at the bottom edge
         add += [
             box(x - 3, x + 3, BOARD_L - 2.5, BOARD_L + 2.5, low, Z_BOARD),
             box(x - 3, x + 3, BOARD_L + 0.5, BOARD_L + 2.5, low, Z_TOP),

@@ -42,21 +42,23 @@ def fingers(start, end, size=9):
 def parts(t, layout=nano):
     """name: (shape, plane, position, copies). The plane and position say where it goes in the box."""
     x0, x1 = -GAP_L, -GAP_L + max(BATTERY[0] + 5, BOARD_W + GAP_L + layout.SIDE)
-    y1 = BOARD_L + layout.GAP_BOTTOM
+    y1 = BOARD_L + (layout.GAP_BOTTOM if layout.STOPS else 0.5)
     yb = -max(layout.GAP_TOP, 4.5) - t  # the lips need this room; battery side of the divider
     y0 = yb - (BATTERY[1] + 2)
     board = t + UNDER  # heights, from the outside of the floor
     top = board + BOARD_T
     rim = top + layout.TALLEST
     along_x, along_y, along_z = fingers(x0, x1), fingers(y0, y1), fingers(t, rim, 5)
-    hooks = (y0 + 9, 60)
-    ribs = (0.3, BOARD_L - 0.3 - t)  # they carry the board where it has no solder
+    hooks = (y0 + 9, min(60, y1 - 19))
+    # they carry the board where it has no solder; without stops, the second one is against the end wall
+    ribs = (0.3, (BOARD_L - 0.3 if layout.STOPS else y1) - t)
     rib_tabs = ((8, 16), (34, 42))
     lips = (x0, BOARD_W - t)  # hold the board's top edge, on each side of the motor
     stops = layout.STOPS  # at the board's bottom edge
     low = (t + 1, t + 6)  # height of the tabs between upright parts
     high = (t + 12, t + 18)
-    post = (4, 64.3, 69.5)
+    post_end = min(69.5, y1 - SLIDE - 0.5)  # it must clear the end wall when the lid goes on
+    post = (4, post_end - 5.2, post_end)
 
     floor = rect(x0, x1, y0, y1)
     for a, b in along_y:
@@ -146,7 +148,7 @@ def parts(t, layout=nano):
         "divider": (divider, "xz", (yb,), 1),
         "board rib": (rib, "xz", ribs, 2),
         "lip": (lip, "yz", lips, 2),
-        "stop": (stop, "yz", stops, 2),
+        "stop": (stop, "yz", stops, len(stops)),
         "lid": (lid, "xy", (rim,), 1),
         "lid post": (lid_post, "yz", (x,), 1),
         "key": (key, "yz", (x0 - t, x1), 2),
