@@ -66,7 +66,7 @@
 <text x="80" y="650" font-size="12" text-anchor="start" fill="#222" font-weight="normal">DRDY is not connected. Pin order varies: match the names.</text>
 <rect x="80" y="190" width="130" height="130" rx="6" fill="#eceff1" stroke="#222" stroke-width="2"/>
 <text x="136" y="246" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Battery</text>
-<text x="136" y="265" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">3.7 V, 500 mAh</text>
+<text x="136" y="265" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">3.7 V lithium</text>
 <text x="136" y="281" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">with protection</text>
 <text x="202" y="221" font-size="18" text-anchor="end" fill="#222" font-weight="bold">+</text>
 <text x="202" y="301" font-size="18" text-anchor="end" fill="#222" font-weight="bold">−</text>
