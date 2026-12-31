@@ -9,9 +9,9 @@ __pycache__/
 .vscode/
 ~$*
 
-# Copies of what was on the boards before reprogramming
+# Early versions, and copies of what was on the boards before reprogramming
+_old/
 *backup*.hex
-bootloader/old_nano/
 
 # Recordings made with live_view.py
 recordings/
