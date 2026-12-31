@@ -18,7 +18,8 @@ There is no USB port for programs: they arrive over Bluetooth, or from an Arduin
 
 ![Parts and wires on a 5 × 7 cm board](board.svg)
 
-- **The sensor is at one end**, past the edge of the board. The motor and the battery, which disturb it most, go at the other end. The charger, with its steel USB socket, is about 4 cm from the sensor chip.
+- **Every part is on the board, and the sensor is at one end**, flat beside the chip. The motor and the battery, which disturb it most, go at the other end. The charger's steel USB socket is about 2.5 cm from the sensor chip: calibrate with everything in its final place.
+- **The sensor is turned a quarter turn**, so that its pins face the chip and its four wires are short and straight.
 - **The chip is turned so that its pins face what they connect to:** SDA and SCL are on the sensor side, D8 and D9 on the Bluetooth side.
 - **Most connections are short bare wires**, or solder between neighbouring holes, on the copper side. They never cross. Only one insulated wire is needed on the board, plus those of the two switches and the motor.
 - The charger's pads do not fall exactly on the holes: bend the legs a little.
@@ -34,11 +35,11 @@ Each line is one piece of bare wire, bent at the holes in the middle.
 | Battery + | J10 – J5 – Q5 |
 | Battery − | L10 – L6 – Q6 |
 | +BAT | I11 – O11 – O9 |
-| +BAT | M11 – M14 – X14 |
+| +BAT | M11 – M14 – W14 – W10 |
 | +BAT | O14 – O17 |
 | +BAT | O16 – P16 |
-| GND | N10 – N8 – P8 – P12 – O12 – O13 – X13 |
-| GND | D16 – D18 – W18 – W15 |
+| GND | N10 – N8 – P8 – P12 – O12 – O13 – V13 – V10 |
+| GND | D16 – D18 – X18 – X13 |
 | GND | C17 – D17 |
 | GND | N15 – N18 |
 | GND | L17 – L18 |
@@ -46,8 +47,8 @@ Each line is one piece of bare wire, bent at the holes in the middle.
 | R1 to Bluetooth RXD and R2 | B12 – B17 |
 | Bluetooth TXD to D8 | C16 – C15 – H15 |
 | Bluetooth switch to Bluetooth VCC | E16 – E17 |
-| SDA | T12 – T11 – X11 |
-| SCL | U12 – X12 |
+| SDA | T12 – T10 |
+| SCL | U12 – U10 |
 | XTAL1 | M15 – M17 |
 | XTAL2 | L15 – L16 – K16 – K17 |
 | D3 to R3 | Q15 – Q17 – P17 |
@@ -55,7 +56,7 @@ Each line is one piece of bare wire, bent at the holes in the middle.
 | D1, collector of Q1 and motor | S16 – U16 |
 | RST to R4 | U15 – V15 |
 
-On the other side, one **insulated** wire carries GND from W13 to W15.
+On the other side, one **insulated** wire carries GND from V13 to X13.
 
 Before fitting the charger, the chip and the other modules, check with a multimeter that +BAT and GND are not connected (I11 and N10), and neither are B− and GND (Q6 and N10).
 
