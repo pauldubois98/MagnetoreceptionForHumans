@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 800" font-family="Arial, Helvetica, sans-serif"><title>Human compass circuit with a Seeed XIAO nRF52840</title><rect width="1290" height="800" fill="#fff"/>
+<text x="40" y="42" font-size="24" text-anchor="start" fill="#222" font-weight="bold">Human compass circuit (Seeed XIAO nRF52840)</text>
+<text x="40" y="66" font-size="14" text-anchor="start" fill="#222" font-weight="normal">All 3V3 symbols are connected together. All ground symbols are connected together. Lines are joined where there is a dot.</text>
+<text x="645" y="130" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">XIAO nRF52840</text>
+<text x="645" y="150" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">seen from above, USB at the top</text>
+<rect x="545" y="185" width="200" height="400" rx="16" fill="#263238"/><rect x="600" y="165" width="90" height="62" rx="5" fill="#c4c9cc" stroke="#777"/><rect x="600" y="300" width="90" height="190" rx="4" fill="#eceff1"/>
+<text x="645" y="201" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">USB-C</text>
+<text x="645" y="365" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">processor,</text>
+<text x="645" y="384" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Bluetooth,</text>
+<text x="645" y="403" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">charger and</text>
+<text x="645" y="422" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">3.3 V regulator</text>
+<rect x="529" y="224" width="16" height="12" fill="#bbb"/>
+<text x="553" y="235" font-size="13" text-anchor="start" fill="#9eabb0" font-weight="normal">D0</text>
+<rect x="745" y="224" width="16" height="12" fill="#bbb"/>
+<text x="737" y="235" font-size="13" text-anchor="end" fill="#9eabb0" font-weight="normal">VBUS</text>
+<rect x="529" y="274" width="16" height="12" fill="#bbb"/>
+<text x="553" y="285" font-size="13" text-anchor="start" fill="#9eabb0" font-weight="normal">D1</text>
+<rect x="745" y="274" width="16" height="12" fill="#ffd54f"/>
+<text x="737" y="285" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">GND</text>
+<rect x="529" y="324" width="16" height="12" fill="#bbb"/>
+<text x="553" y="335" font-size="13" text-anchor="start" fill="#9eabb0" font-weight="normal">D2</text>
+<rect x="745" y="324" width="16" height="12" fill="#ffd54f"/>
+<text x="737" y="335" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">3V3</text>
+<rect x="529" y="374" width="16" height="12" fill="#bbb"/>
+<text x="553" y="385" font-size="13" text-anchor="start" fill="#9eabb0" font-weight="normal">D3</text>
+<rect x="745" y="374" width="16" height="12" fill="#bbb"/>
+<text x="737" y="385" font-size="13" text-anchor="end" fill="#9eabb0" font-weight="normal">D10</text>
+<rect x="529" y="424" width="16" height="12" fill="#bbb"/>
+<text x="553" y="435" font-size="13" text-anchor="start" fill="#9eabb0" font-weight="normal">D4</text>
+<rect x="745" y="424" width="16" height="12" fill="#bbb"/>
+<text x="737" y="435" font-size="13" text-anchor="end" fill="#9eabb0" font-weight="normal">D9</text>
+<rect x="529" y="474" width="16" height="12" fill="#ffd54f"/>
+<text x="553" y="485" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">D5</text>
+<rect x="745" y="474" width="16" height="12" fill="#ffd54f"/>
+<text x="737" y="485" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">D8</text>
+<rect x="529" y="524" width="16" height="12" fill="#ffd54f"/>
+<text x="553" y="535" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">D6</text>
+<rect x="745" y="524" width="16" height="12" fill="#bbb"/>
+<text x="737" y="535" font-size="13" text-anchor="end" fill="#9eabb0" font-weight="normal">D7</text>
+<rect x="80" y="400" width="200" height="230" rx="8" fill="#283593"/>
+<text x="150" y="500" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">GY-271</text>
+<text x="150" y="520" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">compass sensor</text>
+<polyline points="529,480 265,480" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="529,530 265,530" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="420" y="472" font-size="13" text-anchor="middle" fill="#1565c0" font-weight="bold">SCL</text>
+<text x="420" y="522" font-size="13" text-anchor="middle" fill="#2e7d32" font-weight="bold">SDA</text>
+<polyline points="265,435 340,435" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="340,435 340,421" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="328,421 352,421" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="340" y="416" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">3V3</text>
+<polyline points="265,580 320,580" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="320,580 320,590" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="306,590 334,590" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="311,596 329,596" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="316,602 324,602" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="265" cy="435" r="6" fill="#ffd54f"/>
+<text x="251" y="440" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">VCC</text>
+<circle cx="265" cy="480" r="6" fill="#ffd54f"/>
+<text x="251" y="485" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">SCL</text>
+<circle cx="265" cy="530" r="6" fill="#ffd54f"/>
+<text x="251" y="535" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">SDA</text>
+<circle cx="265" cy="580" r="6" fill="#ffd54f"/>
+<text x="251" y="585" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">GND</text>
+<circle cx="265" cy="610" r="6" fill="#777"/>
+<text x="251" y="615" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">DRDY</text>
+<text x="80" y="650" font-size="12" text-anchor="start" fill="#222" font-weight="normal">DRDY is not connected. Pin order varies: match the names.</text>
+<rect x="80" y="190" width="130" height="130" rx="6" fill="#eceff1" stroke="#222" stroke-width="2"/>
+<text x="136" y="246" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Battery</text>
+<text x="136" y="265" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">3.7 V, 500 mAh</text>
+<text x="136" y="281" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">with protection</text>
+<text x="202" y="221" font-size="18" text-anchor="end" fill="#222" font-weight="bold">+</text>
+<text x="202" y="301" font-size="18" text-anchor="end" fill="#222" font-weight="bold">−</text>
+<polyline points="210,215 285,215" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="285,215 327,198" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="333,215 390,215" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="285" cy="215" r="5" fill="#c62828"/>
+<circle cx="333" cy="215" r="5" fill="#c62828"/>
+<text x="308" y="185" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Power switch</text>
+<polyline points="210,295 390,295" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="390" y="195" width="86" height="120" rx="6" fill="#263238" stroke="#777" stroke-dasharray="5 4"/>
+<circle cx="400" cy="215" r="6" fill="#ffd54f"/>
+<text x="412" y="220" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">BAT+</text>
+<circle cx="400" cy="295" r="6" fill="#ffd54f"/>
+<text x="412" y="300" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">BAT−</text>
+<text x="433" y="250" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">pads under</text>
+<text x="433" y="264" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">the XIAO</text>
+<polyline points="761,280 800,280" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="800,280 800,290" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="786,290 814,290" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="791,296 809,296" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="796,302 804,302" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="761,330 900,330" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="900,330 900,316" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="888,316 912,316" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="900" y="311" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">3V3</text>
+<circle cx="850" cy="330" r="5" fill="#c62828"/>
+<polyline points="850,330 850,350" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="850,360 850,375" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="837" y1="350" x2="863" y2="350" stroke="#222" stroke-width="4"/>
+<line x1="837" y1="360" x2="863" y2="360" stroke="#222" stroke-width="4"/>
+<polyline points="850,375 850,385" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="836,385 864,385" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="841,391 859,391" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="846,397 854,397" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="822" y="354" font-size="12" text-anchor="end" fill="#222" font-weight="bold">C1</text>
+<text x="822" y="370" font-size="12" text-anchor="end" fill="#222" font-weight="normal">10–22 µF</text>
+<polyline points="761,480 850,480" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<rect x="850" y="469" width="64" height="22" rx="4" fill="#e8d3a2" stroke="#222"/>
+<text x="882" y="485" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 kΩ</text>
+<text x="882" y="463" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">R1</text>
+<polyline points="914,480 1040,480" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1050" cy="480" r="32" fill="none" stroke="#222" stroke-width="2"/><line x1="1040" y1="460" x2="1040" y2="500" stroke="#222" stroke-width="6"/>
+<polyline points="1040,472 1060,458 1060,396" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1040,488 1060,502 1060,530" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1058 502 L1046 500 L1053 490 Z" fill="#222"/>
+<polyline points="1060,530 1060,540" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1046,540 1074,540" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1051,546 1069,546" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1056,552 1064,552" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1012" y="471" font-size="13" text-anchor="end" fill="#222" font-weight="bold">B</text>
+<text x="1068" y="446" font-size="13" text-anchor="start" fill="#222" font-weight="bold">C</text>
+<text x="1068" y="523" font-size="13" text-anchor="start" fill="#222" font-weight="bold">E</text>
+<text x="1094" y="478" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Q1: NPN transistor</text>
+<text x="1094" y="495" font-size="12" text-anchor="start" fill="#222" font-weight="normal">e.g. PN2222A</text>
+<polyline points="1060,344 1060,310" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1060,310 1060,296" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1048,296 1072,296" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1060" y="291" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">3V3</text>
+<circle cx="1060" cy="370" r="26" fill="#eceff1" stroke="#222" stroke-width="3"/>
+<text x="1060" y="377" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="1022" y="375" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Vibration motor</text>
+<text x="1022" y="392" font-size="12" text-anchor="end" fill="#222" font-weight="normal">3 V, 100 mA at most</text>
+<polyline points="1060,320 1130,320 1130,360" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1130,382 1130,425 1060,425" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1060" cy="320" r="5" fill="#c62828"/>
+<circle cx="1060" cy="425" r="5" fill="#7b1fa2"/>
+<path d="M1116 382 L1144 382 L1130 360 Z" fill="#222"/><line x1="1114" y1="358" x2="1146" y2="358" stroke="#222" stroke-width="5"/>
+<text x="1156" y="363" font-size="14" text-anchor="start" fill="#222" font-weight="bold">D1</text>
+<text x="1156" y="380" font-size="12" text-anchor="start" fill="#222" font-weight="normal">1N4148</text>
+<text x="1156" y="396" font-size="12" text-anchor="start" fill="#222" font-weight="normal">stripe to 3V3</text>
+<text x="40" y="700" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• The XIAO does not stop the battery from running down too far: use a battery with its own protection circuit.</text>
+<text x="40" y="724" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Check the + and − of the battery before soldering: plugs are not always wired the same way.</text>
+<text x="40" y="748" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• The motor runs on the 3.3 V regulator (250 mA at most), so its strength no longer drops with the battery.</text>
+<text x="40" y="772" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• D8 must be set to “high drive” in the program: a normal output of this chip is too weak for the transistor.</text>
+</svg>
