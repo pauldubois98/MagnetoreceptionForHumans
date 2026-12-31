@@ -1,0 +1,22 @@
+[project]
+name = "magnetoreception-for-humans"
+version = "1.0.0"
+description = "Live page and update tool for the compass that vibrates when its wearer faces north or south"
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+package = false
+# The Python versions that uv downloads cannot use Bluetooth
+python-preference = "only-system"
+
+[tool.ruff]
+line-length = 120
+src = ["app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905"]  # zip() on lists of different lengths is wanted in places

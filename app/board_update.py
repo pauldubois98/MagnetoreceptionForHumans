@@ -1,11 +1,12 @@
 """Sends a new program to the compass through its own bootloader (see bootloader/).
 A link needs write(data) and read(n), which returns at least 1 byte, or b"" after a
 short silence."""
+
 import time
 import zlib
 
 PAGE = 128
-LIMIT = 0x7800   # the bootloader starts here
+LIMIT = 0x7800  # the bootloader starts here
 
 
 class UpdateError(Exception):
@@ -81,11 +82,11 @@ class Updater:
     def differing(self, pages):
         self.ask(b"U\x00\x00")
         sums = self.ask(bytes([0x43, len(pages)]), 4 * len(pages))
-        return [i for i, p in enumerate(pages) if sums[4 * i:4 * i + 4] != zlib.crc32(p).to_bytes(4, "little")]
+        return [i for i, p in enumerate(pages) if sums[4 * i : 4 * i + 4] != zlib.crc32(p).to_bytes(4, "little")]
 
     def run(self, image, patience=12):
         """Returns the number of pages that were sent."""
-        pages = [image[i:i + PAGE] for i in range(0, len(image), PAGE)]
+        pages = [image[i : i + PAGE] for i in range(0, len(image), PAGE)]
         sent = failures = 0
         self.sync(patience)
         while True:
@@ -111,5 +112,5 @@ class Updater:
         try:
             self.ask(b"Q")
         except Garbled:
-            pass   # the reply may be lost; the caller sees whether the program answers
+            pass  # the reply may be lost; the caller sees whether the program answers
         return sent

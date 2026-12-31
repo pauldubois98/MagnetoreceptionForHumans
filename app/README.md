@@ -13,10 +13,10 @@ With it you can:
 
 ## Run
 
-You need Python 3 and pyserial (`pip install pyserial`). The page was made and tested on Linux.
+You need [uv](https://docs.astral.sh/uv/), and Python 3.10 or later installed on the system: the Python versions that uv downloads cannot use Bluetooth. The page was made and tested on Linux. From the project folder:
 
 ```sh
-python3 app/live_view.py
+uv run app/live_view.py
 ```
 
 Open <http://localhost:8765> and choose the device. To connect directly at the start, add the USB port or the address of the Bluetooth module to the command.
@@ -25,6 +25,16 @@ For Bluetooth, first pair the module (HC-05 or HC-06) in the computer's settings
 
 ## Files
 
-- `live_view.py`: the server and the page
+- `live_view.py`: the server
+- `page.html`: the page
 - `board_update.py`: sends a program to the bootloader
 - `recommended_settings.json`: the settings offered as recommended. To change them, replace this file with one exported from the page.
+
+## Changing the code
+
+Check and format it with ruff before committing:
+
+```sh
+uv run ruff check
+uv run ruff format
+```
