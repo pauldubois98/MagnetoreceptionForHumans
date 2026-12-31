@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 0 1350 1090" font-family="Arial, Helvetica, sans-serif">
+<title>Human compass PCB: Arduino Nano, GY-271, HC-05 and vibration motor</title><rect x="-150" width="1350" height="1090" fill="#fff"/>
+<text x="-120" y="40" font-size="24" text-anchor="start" fill="#222" font-weight="bold">Human compass PCB (Arduino Nano)</text>
+<text x="-120" y="64" font-size="14" text-anchor="start" fill="#222" font-weight="normal">All +BAT symbols are connected together. All ground symbols are connected together. Lines are joined where there is a dot.</text>
+<rect x="480" y="215" width="240" height="605" rx="8" fill="#00606e"/><rect x="560" y="192" width="80" height="62" rx="3" fill="#c4c9cc" stroke="#777"/>
+<text x="600" y="228" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">USB</text>
+<text x="600" y="154" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">Arduino Nano</text>
+<text x="600" y="174" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">seen from above, USB at the top</text>
+<rect x="568" y="470" width="64" height="64" fill="#1a1a1a" transform="rotate(45 600 502)"/>
+<rect x="464" y="244" width="16" height="12" fill="#bbb"/>
+<text x="492" y="255" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">D13</text>
+<rect x="720" y="244" width="16" height="12" fill="#bbb"/>
+<text x="708" y="255" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D12</text>
+<rect x="464" y="282" width="16" height="12" fill="#bbb"/>
+<text x="492" y="293" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">3V3</text>
+<rect x="720" y="282" width="16" height="12" fill="#bbb"/>
+<text x="708" y="293" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D11</text>
+<rect x="464" y="320" width="16" height="12" fill="#bbb"/>
+<text x="492" y="331" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">AREF</text>
+<rect x="720" y="320" width="16" height="12" fill="#bbb"/>
+<text x="708" y="331" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D10</text>
+<rect x="464" y="358" width="16" height="12" fill="#bbb"/>
+<text x="492" y="369" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A0</text>
+<rect x="720" y="358" width="16" height="12" fill="#ffd54f"/>
+<text x="708" y="369" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">D9</text>
+<rect x="464" y="396" width="16" height="12" fill="#bbb"/>
+<text x="492" y="407" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A1</text>
+<rect x="720" y="396" width="16" height="12" fill="#ffd54f"/>
+<text x="708" y="407" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">D8</text>
+<rect x="464" y="434" width="16" height="12" fill="#bbb"/>
+<text x="492" y="445" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A2</text>
+<rect x="720" y="434" width="16" height="12" fill="#bbb"/>
+<text x="708" y="445" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D7</text>
+<rect x="464" y="472" width="16" height="12" fill="#bbb"/>
+<text x="492" y="483" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A3</text>
+<rect x="720" y="472" width="16" height="12" fill="#bbb"/>
+<text x="708" y="483" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D6</text>
+<rect x="464" y="510" width="16" height="12" fill="#ffd54f"/>
+<text x="492" y="521" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">A4 / SDA</text>
+<rect x="720" y="510" width="16" height="12" fill="#bbb"/>
+<text x="708" y="521" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D5</text>
+<rect x="464" y="548" width="16" height="12" fill="#ffd54f"/>
+<text x="492" y="559" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">A5 / SCL</text>
+<rect x="720" y="548" width="16" height="12" fill="#bbb"/>
+<text x="708" y="559" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">D4</text>
+<rect x="464" y="586" width="16" height="12" fill="#bbb"/>
+<text x="492" y="597" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A6</text>
+<rect x="720" y="586" width="16" height="12" fill="#ffd54f"/>
+<text x="708" y="597" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">D3</text>
+<rect x="464" y="624" width="16" height="12" fill="#bbb"/>
+<text x="492" y="635" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A7</text>
+<rect x="720" y="624" width="16" height="12" fill="#ffd54f"/>
+<text x="708" y="635" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">D2</text>
+<rect x="464" y="662" width="16" height="12" fill="#ffd54f"/>
+<text x="492" y="673" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">5V</text>
+<rect x="720" y="662" width="16" height="12" fill="#ffd54f"/>
+<text x="708" y="673" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">GND</text>
+<rect x="464" y="700" width="16" height="12" fill="#bbb"/>
+<text x="492" y="711" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">RST</text>
+<rect x="720" y="700" width="16" height="12" fill="#bbb"/>
+<text x="708" y="711" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">RST</text>
+<rect x="464" y="738" width="16" height="12" fill="#ffd54f"/>
+<text x="492" y="749" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">GND</text>
+<rect x="720" y="738" width="16" height="12" fill="#bbb"/>
+<text x="708" y="749" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">RX0</text>
+<rect x="464" y="776" width="16" height="12" fill="#bbb"/>
+<text x="492" y="787" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">VIN</text>
+<rect x="720" y="776" width="16" height="12" fill="#bbb"/>
+<text x="708" y="787" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">TX1</text>
+<rect x="50" y="406" width="200" height="200" rx="8" fill="#283593"/>
+<text x="115" y="501" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">GY-271</text>
+<text x="115" y="521" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">compass sensor</text>
+<polyline points="464,516 235,516" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="464,554 235,554" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="370" y="508" font-size="13" text-anchor="middle" fill="#2e7d32" font-weight="bold">SDA</text>
+<text x="370" y="546" font-size="13" text-anchor="middle" fill="#1565c0" font-weight="bold">SCL</text>
+<polyline points="235,470 310,470" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="310,470 310,456" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="298,456 322,456" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="310" y="451" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">+BAT</text>
+<polyline points="235,584 290,584" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="290,584 290,594" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="276,594 304,594" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="281,600 299,600" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="286,606 294,606" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="235" cy="432" r="6" fill="#777"/>
+<text x="221" y="437" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">DRDY</text>
+<circle cx="235" cy="470" r="6" fill="#ffd54f"/>
+<text x="221" y="475" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">VCC</text>
+<circle cx="235" cy="516" r="6" fill="#ffd54f"/>
+<text x="221" y="521" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">SDA</text>
+<circle cx="235" cy="554" r="6" fill="#ffd54f"/>
+<text x="221" y="559" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">SCL</text>
+<circle cx="235" cy="584" r="6" fill="#ffd54f"/>
+<text x="221" y="589" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">GND</text>
+<text x="50" y="382" font-size="12" text-anchor="start" fill="#222" font-weight="normal">Pin order varies: match the names.</text>
+<text x="50" y="398" font-size="12" text-anchor="start" fill="#222" font-weight="normal">DRDY is not connected.</text>
+<rect x="-120" y="643" width="110" height="126" rx="6" fill="#eceff1" stroke="#222" stroke-width="2"/>
+<text x="-72" y="704" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Battery</text>
+<text x="-72" y="723" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">3.7V Li-ion</text>
+<text x="-18" y="674" font-size="18" text-anchor="end" fill="#222" font-weight="bold">+</text>
+<text x="-18" y="750" font-size="18" text-anchor="end" fill="#222" font-weight="bold">−</text>
+<polyline points="-10,668 40,668" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="-10,744 40,744" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="643" width="160" height="126" rx="6" fill="#1565c0"/><rect x="95" y="754" width="50" height="26" rx="3" fill="#c4c9cc" stroke="#777"/>
+<text x="120" y="702" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold">Charger</text>
+<text x="120" y="720" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">module</text>
+<text x="120" y="798" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">micro USB: charging only</text>
+<text x="48" y="673" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">B+</text>
+<text x="48" y="749" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">B−</text>
+<text x="192" y="673" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">OUT+</text>
+<text x="192" y="749" font-size="13" text-anchor="end" fill="#fff" font-weight="bold">OUT−</text>
+<polyline points="200,668 222,668" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="222,668 258,651" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="222" cy="668" r="5" fill="#c62828"/>
+<circle cx="264" cy="668" r="5" fill="#c62828"/>
+<text x="243" y="640" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Power switch</text>
+<polyline points="264,668 464,668" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="200,744 464,744" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,668 300,701" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,711 300,744" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<line x1="287" y1="701" x2="313" y2="701" stroke="#222" stroke-width="4"/>
+<line x1="287" y1="711" x2="313" y2="711" stroke="#222" stroke-width="4"/>
+<circle cx="300" cy="668" r="5" fill="#c62828"/>
+<circle cx="300" cy="744" r="5" fill="#222"/>
+<text x="322" y="702" font-size="13" text-anchor="start" fill="#222" font-weight="bold">100 µF</text>
+<text x="322" y="719" font-size="13" text-anchor="start" fill="#222" font-weight="normal">≥ 10 V</text>
+<text x="282" y="698" font-size="16" text-anchor="end" fill="#c62828" font-weight="bold">+</text>
+<polyline points="410,668 410,654" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="398,654 422,654" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="410" y="649" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">+BAT</text>
+<circle cx="410" cy="668" r="5" fill="#c62828"/>
+<polyline points="410,744 410,754" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="396,754 424,754" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="401,760 419,760" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="406,766 414,766" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="410" cy="744" r="5" fill="#222"/>
+<polyline points="736,592 752,592 752,288 788,288" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<rect x="788" y="277" width="64" height="22" rx="4" fill="#e8d3a2" stroke="#222"/>
+<text x="820" y="293" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 kΩ</text>
+<polyline points="852,288 980,288" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="990" cy="288" r="32" fill="none" stroke="#222" stroke-width="2"/><line x1="980" y1="268" x2="980" y2="308" stroke="#222" stroke-width="6"/>
+<polyline points="980,280 1000,266 1000,204" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="980,296 1000,310 1000,343" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<path d="M998 310 L986 308 L993 298 Z" fill="#222"/>
+<polyline points="1000,343 1000,353" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="986,353 1014,353" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="991,359 1009,359" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="996,365 1004,365" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="948" y="280" font-size="13" text-anchor="end" fill="#222" font-weight="bold">B</text>
+<text x="1008" y="255" font-size="13" text-anchor="start" fill="#222" font-weight="bold">C</text>
+<text x="1008" y="333" font-size="13" text-anchor="start" fill="#222" font-weight="bold">E</text>
+<text x="1034" y="286" font-size="14" text-anchor="start" fill="#222" font-weight="bold">NPN transistor</text>
+<text x="1034" y="303" font-size="12" text-anchor="start" fill="#222" font-weight="normal">e.g. 2N2222</text>
+<polyline points="1000,152 1000,118" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1000,118 1000,104" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="988,104 1012,104" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1000" y="99" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">+BAT</text>
+<circle cx="1000" cy="178" r="26" fill="#eceff1" stroke="#222" stroke-width="3"/>
+<text x="1000" y="185" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="962" y="183" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Vibration motor</text>
+<polyline points="1000,128 1070,128 1070,168" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1070,190 1070,233 1000,233" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1000" cy="128" r="5" fill="#c62828"/>
+<circle cx="1000" cy="233" r="5" fill="#7b1fa2"/>
+<path d="M1056 190 L1084 190 L1070 168 Z" fill="#222"/><line x1="1054" y1="166" x2="1086" y2="166" stroke="#222" stroke-width="5"/>
+<text x="1094" y="171" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Diode</text>
+<text x="1094" y="188" font-size="12" text-anchor="start" fill="#222" font-weight="normal">e.g. 1N4007</text>
+<text x="1094" y="204" font-size="12" text-anchor="start" fill="#222" font-weight="normal">stripe to +BAT</text>
+<rect x="985" y="400" width="180" height="205" rx="8" fill="#0d47a1"/>
+<text x="1108" y="500" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">HC-05</text>
+<text x="1108" y="520" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">Bluetooth</text>
+<polyline points="736,364 788,364" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<rect x="788" y="353" width="64" height="22" rx="4" fill="#e8d3a2" stroke="#222"/>
+<text x="820" y="369" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 kΩ</text>
+<polyline points="852,364 940,364 940,430 1000,430" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="890" cy="364" r="5" fill="#1565c0"/>
+<polyline points="890,364 890,382" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<rect x="879" y="382" width="22" height="50" rx="4" fill="#e8d3a2" stroke="#222"/>
+<polyline points="890,432 890,438" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="890,438 890,448" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="876,448 904,448" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="881,454 899,454" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="886,460 894,460" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="872" y="412" font-size="13" text-anchor="end" fill="#222" font-weight="bold">2 kΩ</text>
+<polyline points="736,402 765,402 765,495 1000,495" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1000,527 950,527" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="950,527 950,537" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="936,537 964,537" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="941,543 959,543" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="946,549 954,549" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1000,578 922,578" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="880,578 922,561" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="880,578 805,578" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="805,578 805,564" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="793,564 817,564" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="880" cy="578" r="5" fill="#c62828"/>
+<circle cx="922" cy="578" r="5" fill="#c62828"/>
+<text x="805" y="559" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">+BAT</text>
+<text x="880" y="546" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Bluetooth switch</text>
+<circle cx="1000" cy="430" r="6" fill="#ffd54f"/>
+<text x="1014" y="435" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">RXD</text>
+<circle cx="1000" cy="495" r="6" fill="#ffd54f"/>
+<text x="1014" y="500" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">TXD</text>
+<circle cx="1000" cy="527" r="6" fill="#ffd54f"/>
+<text x="1014" y="532" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">GND</text>
+<circle cx="1000" cy="578" r="6" fill="#ffd54f"/>
+<text x="1014" y="583" font-size="13" text-anchor="start" fill="#fff" font-weight="bold">VCC</text>
+<text x="985" y="622" font-size="12" text-anchor="start" fill="#222" font-weight="normal">EN and STATE are not connected.</text>
+<text x="985" y="638" font-size="12" text-anchor="start" fill="#222" font-weight="normal">Pin order varies: match the names.</text>
+<polyline points="736,630 800,630 843,612" fill="none" stroke="#555" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="850,630 900,630" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="900,630 900,640" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="886,640 914,640" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="891,646 909,646" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="896,652 904,652" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="800" cy="630" r="5" fill="#222"/>
+<circle cx="850" cy="630" r="5" fill="#222"/>
+<text x="825" y="602" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">Recalibrate button</text>
+<polyline points="736,668 775,668" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="775,668 775,678" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="761,678 789,678" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="766,684 784,684" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="771,690 779,690" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(-150,0)">
+<text x="30" y="875" font-size="17" text-anchor="start" fill="#222" font-weight="bold">Suggested placement (not to scale)</text>
+<rect x="30" y="892" width="800" height="110" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="50" y="912" width="110" height="70" rx="6" fill="#283593"/>
+<text x="105.0" y="944" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">GY-271</text>
+<text x="105.0" y="964" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">at one end</text>
+<rect x="300" y="912" width="200" height="70" rx="6" fill="#00606e"/>
+<text x="400.0" y="944" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Arduino Nano</text>
+<text x="400.0" y="964" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">HC-05 next to it</text>
+<rect x="530" y="912" width="110" height="70" rx="6" fill="#546e7a"/>
+<text x="585.0" y="944" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Battery</text>
+<text x="585.0" y="964" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">and charger</text>
+<rect x="700" y="912" width="110" height="70" rx="6" fill="#7b1fa2"/>
+<text x="755.0" y="944" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Motor</text>
+<text x="755.0" y="964" font-size="12" text-anchor="middle" fill="#fff" font-weight="normal">at the other end</text>
+<text x="230" y="942" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">keep clear:</text>
+<text x="230" y="958" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">no steel, no</text>
+<text x="230" y="974" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">motor tracks</text>
+<text x="855" y="922" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Power switch OFF before connecting the Nano's USB.</text>
+<text x="855" y="945" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Check transistor leg order in its datasheet.</text>
+<text x="855" y="968" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Keep battery and screws away from the sensor.</text>
+<text x="855" y="991" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Calibrate after everything is soldered.</text>
+<text x="855" y="1014" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Bluetooth switch: ON only to change settings or update.</text>
+<text x="30" y="1035" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Grey pins are not connected. The GY-271 must have its on-board 3.3V regulator, because the battery reaches 4.2V.</text>
+<text x="30" y="1057" font-size="13" text-anchor="start" fill="#222" font-weight="normal">The Nano needs the 8 MHz version of the program to run reliably at battery voltage.</text>
+</g>
+</svg>

@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1010" font-family="Arial, Helvetica, sans-serif"><title>Arduino Uno programming the Nano bootloader</title><rect width="1120" height="1010" fill="#fff"/>
+<text x="40" y="42" font-size="24" text-anchor="start" fill="#222" font-weight="bold">Uno as programmer for the Nano</text>
+<text x="40" y="68" font-size="14" text-anchor="start" fill="#222" font-weight="normal">Six wires. Lines that cross are not connected. Both boards are seen from above, USB at the top.</text>
+<rect x="650" y="205" width="400" height="530" rx="10" fill="#f5f0e1" stroke="#b9ae8f" stroke-width="2"/><rect x="841" y="205" width="18" height="530" fill="#e2d9bf"/>
+<circle cx="670" cy="230" r="3" fill="#8d846b"/>
+<circle cx="695" cy="230" r="3" fill="#8d846b"/>
+<circle cx="720" cy="230" r="3" fill="#8d846b"/>
+<circle cx="745" cy="230" r="3" fill="#8d846b"/>
+<circle cx="955" cy="230" r="3" fill="#8d846b"/>
+<circle cx="980" cy="230" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="230" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="230" r="3" fill="#8d846b"/>
+<circle cx="670" cy="260" r="3" fill="#8d846b"/>
+<circle cx="695" cy="260" r="3" fill="#8d846b"/>
+<circle cx="720" cy="260" r="3" fill="#8d846b"/>
+<circle cx="745" cy="260" r="3" fill="#8d846b"/>
+<circle cx="955" cy="260" r="3" fill="#8d846b"/>
+<circle cx="980" cy="260" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="260" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="260" r="3" fill="#8d846b"/>
+<circle cx="670" cy="290" r="3" fill="#8d846b"/>
+<circle cx="695" cy="290" r="3" fill="#8d846b"/>
+<circle cx="720" cy="290" r="3" fill="#8d846b"/>
+<circle cx="745" cy="290" r="3" fill="#8d846b"/>
+<circle cx="955" cy="290" r="3" fill="#8d846b"/>
+<circle cx="980" cy="290" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="290" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="290" r="3" fill="#8d846b"/>
+<circle cx="670" cy="320" r="3" fill="#8d846b"/>
+<circle cx="695" cy="320" r="3" fill="#8d846b"/>
+<circle cx="720" cy="320" r="3" fill="#8d846b"/>
+<circle cx="745" cy="320" r="3" fill="#8d846b"/>
+<circle cx="955" cy="320" r="3" fill="#8d846b"/>
+<circle cx="980" cy="320" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="320" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="320" r="3" fill="#8d846b"/>
+<circle cx="670" cy="350" r="3" fill="#8d846b"/>
+<circle cx="695" cy="350" r="3" fill="#8d846b"/>
+<circle cx="720" cy="350" r="3" fill="#8d846b"/>
+<circle cx="745" cy="350" r="3" fill="#8d846b"/>
+<circle cx="955" cy="350" r="3" fill="#8d846b"/>
+<circle cx="980" cy="350" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="350" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="350" r="3" fill="#8d846b"/>
+<circle cx="670" cy="380" r="3" fill="#8d846b"/>
+<circle cx="695" cy="380" r="3" fill="#8d846b"/>
+<circle cx="720" cy="380" r="3" fill="#8d846b"/>
+<circle cx="745" cy="380" r="3" fill="#8d846b"/>
+<circle cx="955" cy="380" r="3" fill="#8d846b"/>
+<circle cx="980" cy="380" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="380" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="380" r="3" fill="#8d846b"/>
+<circle cx="670" cy="410" r="3" fill="#8d846b"/>
+<circle cx="695" cy="410" r="3" fill="#8d846b"/>
+<circle cx="720" cy="410" r="3" fill="#8d846b"/>
+<circle cx="745" cy="410" r="3" fill="#8d846b"/>
+<circle cx="955" cy="410" r="3" fill="#8d846b"/>
+<circle cx="980" cy="410" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="410" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="410" r="3" fill="#8d846b"/>
+<circle cx="670" cy="440" r="3" fill="#8d846b"/>
+<circle cx="695" cy="440" r="3" fill="#8d846b"/>
+<circle cx="720" cy="440" r="3" fill="#8d846b"/>
+<circle cx="745" cy="440" r="3" fill="#8d846b"/>
+<circle cx="955" cy="440" r="3" fill="#8d846b"/>
+<circle cx="980" cy="440" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="440" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="440" r="3" fill="#8d846b"/>
+<circle cx="670" cy="470" r="3" fill="#8d846b"/>
+<circle cx="695" cy="470" r="3" fill="#8d846b"/>
+<circle cx="720" cy="470" r="3" fill="#8d846b"/>
+<circle cx="745" cy="470" r="3" fill="#8d846b"/>
+<circle cx="955" cy="470" r="3" fill="#8d846b"/>
+<circle cx="980" cy="470" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="470" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="470" r="3" fill="#8d846b"/>
+<circle cx="670" cy="500" r="3" fill="#8d846b"/>
+<circle cx="695" cy="500" r="3" fill="#8d846b"/>
+<circle cx="720" cy="500" r="3" fill="#8d846b"/>
+<circle cx="745" cy="500" r="3" fill="#8d846b"/>
+<circle cx="955" cy="500" r="3" fill="#8d846b"/>
+<circle cx="980" cy="500" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="500" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="500" r="3" fill="#8d846b"/>
+<circle cx="670" cy="530" r="3" fill="#8d846b"/>
+<circle cx="695" cy="530" r="3" fill="#8d846b"/>
+<circle cx="720" cy="530" r="3" fill="#8d846b"/>
+<circle cx="745" cy="530" r="3" fill="#8d846b"/>
+<circle cx="955" cy="530" r="3" fill="#8d846b"/>
+<circle cx="980" cy="530" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="530" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="530" r="3" fill="#8d846b"/>
+<circle cx="670" cy="560" r="3" fill="#8d846b"/>
+<circle cx="695" cy="560" r="3" fill="#8d846b"/>
+<circle cx="720" cy="560" r="3" fill="#8d846b"/>
+<circle cx="745" cy="560" r="3" fill="#8d846b"/>
+<circle cx="955" cy="560" r="3" fill="#8d846b"/>
+<circle cx="980" cy="560" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="560" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="560" r="3" fill="#8d846b"/>
+<circle cx="670" cy="590" r="3" fill="#8d846b"/>
+<circle cx="695" cy="590" r="3" fill="#8d846b"/>
+<circle cx="720" cy="590" r="3" fill="#8d846b"/>
+<circle cx="745" cy="590" r="3" fill="#8d846b"/>
+<circle cx="955" cy="590" r="3" fill="#8d846b"/>
+<circle cx="980" cy="590" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="590" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="590" r="3" fill="#8d846b"/>
+<circle cx="670" cy="620" r="3" fill="#8d846b"/>
+<circle cx="695" cy="620" r="3" fill="#8d846b"/>
+<circle cx="720" cy="620" r="3" fill="#8d846b"/>
+<circle cx="745" cy="620" r="3" fill="#8d846b"/>
+<circle cx="955" cy="620" r="3" fill="#8d846b"/>
+<circle cx="980" cy="620" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="620" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="620" r="3" fill="#8d846b"/>
+<circle cx="670" cy="650" r="3" fill="#8d846b"/>
+<circle cx="695" cy="650" r="3" fill="#8d846b"/>
+<circle cx="720" cy="650" r="3" fill="#8d846b"/>
+<circle cx="745" cy="650" r="3" fill="#8d846b"/>
+<circle cx="955" cy="650" r="3" fill="#8d846b"/>
+<circle cx="980" cy="650" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="650" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="650" r="3" fill="#8d846b"/>
+<circle cx="670" cy="680" r="3" fill="#8d846b"/>
+<circle cx="695" cy="680" r="3" fill="#8d846b"/>
+<circle cx="720" cy="680" r="3" fill="#8d846b"/>
+<circle cx="745" cy="680" r="3" fill="#8d846b"/>
+<circle cx="955" cy="680" r="3" fill="#8d846b"/>
+<circle cx="980" cy="680" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="680" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="680" r="3" fill="#8d846b"/>
+<circle cx="670" cy="710" r="3" fill="#8d846b"/>
+<circle cx="695" cy="710" r="3" fill="#8d846b"/>
+<circle cx="720" cy="710" r="3" fill="#8d846b"/>
+<circle cx="745" cy="710" r="3" fill="#8d846b"/>
+<circle cx="955" cy="710" r="3" fill="#8d846b"/>
+<circle cx="980" cy="710" r="3" fill="#8d846b"/>
+<circle cx="1005" cy="710" r="3" fill="#8d846b"/>
+<circle cx="1030" cy="710" r="3" fill="#8d846b"/>
+<text x="850" y="755" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">Breadboard: the Nano sits across the middle gap</text>
+<rect x="80" y="150" width="310" height="540" rx="12" fill="#00606e"/><rect x="120" y="120" width="80" height="80" rx="3" fill="#c4c9cc" stroke="#777"/><rect x="290" y="135" width="56" height="80" rx="3" fill="#222"/>
+<text x="160" y="165" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">USB</text>
+<text x="160" y="108" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">to the PC</text>
+<text x="235" y="440" font-size="20" text-anchor="middle" fill="#fff" font-weight="bold">Arduino Uno</text>
+<rect x="205" y="480" width="60" height="170" rx="4" fill="#1a1a1a"/>
+<rect x="378" y="193" width="14" height="14" fill="#111"/>
+<text x="368" y="205" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">SCL</text>
+<rect x="378" y="219" width="14" height="14" fill="#111"/>
+<text x="368" y="231" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">SDA</text>
+<rect x="378" y="245" width="14" height="14" fill="#111"/>
+<text x="368" y="257" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">AREF</text>
+<rect x="378" y="271" width="14" height="14" fill="#111"/>
+<text x="368" y="283" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">GND</text>
+<rect x="378" y="297" width="14" height="14" fill="#ffd54f"/>
+<text x="368" y="309" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">13</text>
+<rect x="378" y="323" width="14" height="14" fill="#ffd54f"/>
+<text x="368" y="335" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">12</text>
+<rect x="378" y="349" width="14" height="14" fill="#ffd54f"/>
+<text x="368" y="361" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">11</text>
+<rect x="378" y="375" width="14" height="14" fill="#ffd54f"/>
+<text x="368" y="387" font-size="13" text-anchor="end" fill="#ffe082" font-weight="bold">10</text>
+<rect x="378" y="401" width="14" height="14" fill="#111"/>
+<text x="368" y="413" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">9</text>
+<rect x="378" y="427" width="14" height="14" fill="#111"/>
+<text x="368" y="439" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">8</text>
+<rect x="378" y="467" width="14" height="14" fill="#111"/>
+<text x="368" y="479" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">7</text>
+<rect x="378" y="493" width="14" height="14" fill="#111"/>
+<text x="368" y="505" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">6</text>
+<rect x="378" y="519" width="14" height="14" fill="#111"/>
+<text x="368" y="531" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">5</text>
+<rect x="378" y="545" width="14" height="14" fill="#111"/>
+<text x="368" y="557" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">4</text>
+<rect x="378" y="571" width="14" height="14" fill="#111"/>
+<text x="368" y="583" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">3</text>
+<rect x="378" y="597" width="14" height="14" fill="#111"/>
+<text x="368" y="609" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">2</text>
+<rect x="378" y="623" width="14" height="14" fill="#111"/>
+<text x="368" y="635" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">1</text>
+<rect x="378" y="649" width="14" height="14" fill="#111"/>
+<text x="368" y="661" font-size="13" text-anchor="end" fill="#b5cdd1" font-weight="normal">0</text>
+<rect x="78" y="283" width="14" height="14" fill="#111"/>
+<text x="102" y="295" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal"></text>
+<rect x="78" y="309" width="14" height="14" fill="#111"/>
+<text x="102" y="321" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">IOREF</text>
+<rect x="78" y="335" width="14" height="14" fill="#111"/>
+<text x="102" y="347" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">RESET</text>
+<rect x="78" y="361" width="14" height="14" fill="#111"/>
+<text x="102" y="373" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">3V3</text>
+<rect x="78" y="387" width="14" height="14" fill="#ffd54f"/>
+<text x="102" y="399" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">5V</text>
+<rect x="78" y="413" width="14" height="14" fill="#ffd54f"/>
+<text x="102" y="425" font-size="13" text-anchor="start" fill="#ffe082" font-weight="bold">GND</text>
+<rect x="78" y="439" width="14" height="14" fill="#111"/>
+<text x="102" y="451" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">GND </text>
+<rect x="78" y="465" width="14" height="14" fill="#111"/>
+<text x="102" y="477" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">VIN</text>
+<rect x="78" y="505" width="14" height="14" fill="#111"/>
+<text x="102" y="517" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A0</text>
+<rect x="78" y="531" width="14" height="14" fill="#111"/>
+<text x="102" y="543" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A1</text>
+<rect x="78" y="557" width="14" height="14" fill="#111"/>
+<text x="102" y="569" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A2</text>
+<rect x="78" y="583" width="14" height="14" fill="#111"/>
+<text x="102" y="595" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A3</text>
+<rect x="78" y="609" width="14" height="14" fill="#111"/>
+<text x="102" y="621" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A4</text>
+<rect x="78" y="635" width="14" height="14" fill="#111"/>
+<text x="102" y="647" font-size="13" text-anchor="start" fill="#b5cdd1" font-weight="normal">A5</text>
+<polyline points="392,330 470,330 470,125 1085,125 1085,230 952,230" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="392,330 470,330 470,125 1085,125 1085,230 952,230" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="392,356 500,356 500,150 1065,150 1065,260 952,260" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="392,356 500,356 500,150 1065,150 1065,260 952,260" fill="none" stroke="#7b1fa2" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="392,304 560,304 560,230 748,230" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="392,304 560,304 560,230 748,230" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="392,382 590,382 590,590 748,590" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="392,382 590,382 590,590 748,590" fill="none" stroke="#ef6c00" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="78,394 50,394 50,790 620,790 620,560 748,560" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="78,394 50,394 50,790 620,790 620,560 748,560" fill="none" stroke="#c62828" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="78,420 30,420 30,815 640,815 640,620 748,620" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="78,420 30,420 30,815 640,815 640,620 748,620" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+<rect x="760" y="208" width="180" height="465" rx="8" fill="#00606e"/><rect x="815" y="180" width="70" height="60" rx="3" fill="#c4c9cc" stroke="#777"/>
+<text x="850" y="205" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">USB</text>
+<text x="850" y="223" font-size="13" text-anchor="middle" fill="#c62828" font-weight="bold">EMPTY</text>
+<text x="850" y="410" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold">Arduino</text>
+<text x="850" y="430" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold">Nano</text>
+<circle cx="842" cy="638" r="4" fill="#d8dcde"/>
+<circle cx="858" cy="638" r="4" fill="#d8dcde"/>
+<circle cx="842" cy="652" r="4" fill="#d8dcde"/>
+<circle cx="858" cy="652" r="4" fill="#d8dcde"/>
+<circle cx="842" cy="666" r="4" fill="#d8dcde"/>
+<circle cx="858" cy="666" r="4" fill="#d8dcde"/>
+<rect x="744" y="224" width="16" height="12" fill="#ffd54f"/>
+<text x="768" y="235" font-size="12" text-anchor="start" fill="#ffe082" font-weight="bold">D13</text>
+<rect x="940" y="224" width="16" height="12" fill="#ffd54f"/>
+<text x="932" y="235" font-size="12" text-anchor="end" fill="#ffe082" font-weight="bold">D12</text>
+<rect x="744" y="254" width="16" height="12" fill="#999"/>
+<text x="768" y="265" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">3V3</text>
+<rect x="940" y="254" width="16" height="12" fill="#ffd54f"/>
+<text x="932" y="265" font-size="12" text-anchor="end" fill="#ffe082" font-weight="bold">D11</text>
+<rect x="744" y="284" width="16" height="12" fill="#999"/>
+<text x="768" y="295" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">AREF</text>
+<rect x="940" y="284" width="16" height="12" fill="#999"/>
+<text x="932" y="295" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D10</text>
+<rect x="744" y="314" width="16" height="12" fill="#999"/>
+<text x="768" y="325" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A0</text>
+<rect x="940" y="314" width="16" height="12" fill="#999"/>
+<text x="932" y="325" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D9</text>
+<rect x="744" y="344" width="16" height="12" fill="#999"/>
+<text x="768" y="355" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A1</text>
+<rect x="940" y="344" width="16" height="12" fill="#999"/>
+<text x="932" y="355" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D8</text>
+<rect x="744" y="374" width="16" height="12" fill="#999"/>
+<text x="768" y="385" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A2</text>
+<rect x="940" y="374" width="16" height="12" fill="#999"/>
+<text x="932" y="385" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D7</text>
+<rect x="744" y="404" width="16" height="12" fill="#999"/>
+<text x="768" y="415" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A3</text>
+<rect x="940" y="404" width="16" height="12" fill="#999"/>
+<text x="932" y="415" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D6</text>
+<rect x="744" y="434" width="16" height="12" fill="#999"/>
+<text x="768" y="445" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A4</text>
+<rect x="940" y="434" width="16" height="12" fill="#999"/>
+<text x="932" y="445" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D5</text>
+<rect x="744" y="464" width="16" height="12" fill="#999"/>
+<text x="768" y="475" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A5</text>
+<rect x="940" y="464" width="16" height="12" fill="#999"/>
+<text x="932" y="475" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D4</text>
+<rect x="744" y="494" width="16" height="12" fill="#999"/>
+<text x="768" y="505" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A6</text>
+<rect x="940" y="494" width="16" height="12" fill="#999"/>
+<text x="932" y="505" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D3</text>
+<rect x="744" y="524" width="16" height="12" fill="#999"/>
+<text x="768" y="535" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">A7</text>
+<rect x="940" y="524" width="16" height="12" fill="#999"/>
+<text x="932" y="535" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">D2</text>
+<rect x="744" y="554" width="16" height="12" fill="#ffd54f"/>
+<text x="768" y="565" font-size="12" text-anchor="start" fill="#ffe082" font-weight="bold">5V</text>
+<rect x="940" y="554" width="16" height="12" fill="#999"/>
+<text x="932" y="565" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">GND</text>
+<rect x="744" y="584" width="16" height="12" fill="#ffd54f"/>
+<text x="768" y="595" font-size="12" text-anchor="start" fill="#ffe082" font-weight="bold">RST</text>
+<rect x="940" y="584" width="16" height="12" fill="#999"/>
+<text x="932" y="595" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">RST</text>
+<rect x="744" y="614" width="16" height="12" fill="#ffd54f"/>
+<text x="768" y="625" font-size="12" text-anchor="start" fill="#ffe082" font-weight="bold">GND</text>
+<rect x="940" y="614" width="16" height="12" fill="#999"/>
+<text x="932" y="625" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">RX0</text>
+<rect x="744" y="644" width="16" height="12" fill="#999"/>
+<text x="768" y="655" font-size="12" text-anchor="start" fill="#b5cdd1" font-weight="normal">VIN</text>
+<rect x="940" y="644" width="16" height="12" fill="#999"/>
+<text x="932" y="655" font-size="12" text-anchor="end" fill="#b5cdd1" font-weight="normal">TX1</text>
+<rect x="406" y="294" width="48" height="20" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="430" y="309" font-size="12" text-anchor="middle" fill="#2e7d32" font-weight="bold">13</text>
+<rect x="406" y="320" width="48" height="20" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.5"/>
+<text x="430" y="335" font-size="12" text-anchor="middle" fill="#1565c0" font-weight="bold">12</text>
+<rect x="406" y="346" width="48" height="20" rx="4" fill="#fff" stroke="#7b1fa2" stroke-width="1.5"/>
+<text x="430" y="361" font-size="12" text-anchor="middle" fill="#7b1fa2" font-weight="bold">11</text>
+<rect x="406" y="372" width="48" height="20" rx="4" fill="#fff" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="430" y="387" font-size="12" text-anchor="middle" fill="#ef6c00" font-weight="bold">10</text>
+<rect x="306" y="780" width="48" height="20" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+<text x="330" y="795" font-size="12" text-anchor="middle" fill="#c62828" font-weight="bold">5V</text>
+<rect x="306" y="805" width="48" height="20" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="820" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">GND</text>
+<text x="40" y="868" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Uno</text>
+<text x="110" y="868" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Nano</text>
+<rect x="40" y="880" width="0" height="0"/>
+<text x="40" y="890" font-size="14" text-anchor="start" fill="#ef6c00" font-weight="bold">10</text>
+<text x="82" y="890" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="890" font-size="14" text-anchor="start" fill="#ef6c00" font-weight="bold">RST</text>
+<rect x="40" y="900" width="0" height="0"/>
+<text x="40" y="910" font-size="14" text-anchor="start" fill="#7b1fa2" font-weight="bold">11</text>
+<text x="82" y="910" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="910" font-size="14" text-anchor="start" fill="#7b1fa2" font-weight="bold">D11</text>
+<rect x="40" y="920" width="0" height="0"/>
+<text x="40" y="930" font-size="14" text-anchor="start" fill="#1565c0" font-weight="bold">12</text>
+<text x="82" y="930" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="930" font-size="14" text-anchor="start" fill="#1565c0" font-weight="bold">D12</text>
+<rect x="40" y="940" width="0" height="0"/>
+<text x="40" y="950" font-size="14" text-anchor="start" fill="#2e7d32" font-weight="bold">13</text>
+<text x="82" y="950" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="950" font-size="14" text-anchor="start" fill="#2e7d32" font-weight="bold">D13</text>
+<rect x="40" y="960" width="0" height="0"/>
+<text x="40" y="970" font-size="14" text-anchor="start" fill="#c62828" font-weight="bold">5V</text>
+<text x="82" y="970" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="970" font-size="14" text-anchor="start" fill="#c62828" font-weight="bold">5V</text>
+<rect x="40" y="980" width="0" height="0"/>
+<text x="40" y="990" font-size="14" text-anchor="start" fill="#222" font-weight="bold">GND</text>
+<text x="82" y="990" font-size="14" text-anchor="start" fill="#222" font-weight="normal">→</text>
+<text x="110" y="990" font-size="14" text-anchor="start" fill="#222" font-weight="bold">GND</text>
+<text x="230" y="868" font-size="14" text-anchor="start" fill="#222" font-weight="normal">• Take the Nano out of the compass board first: battery, sensor and motor stay disconnected.</text>
+<text x="230" y="892" font-size="14" text-anchor="start" fill="#222" font-weight="normal">• Remove everything else from the Uno, including the old compass wires.</text>
+<text x="230" y="916" font-size="14" text-anchor="start" fill="#222" font-weight="normal">• Leave the Nano's own USB socket empty: the Uno powers it.</text>
+<text x="230" y="940" font-size="14" text-anchor="start" fill="#222" font-weight="normal">• The 5V wire goes to the Nano's 5V pin, not VIN or 3V3.</text>
+<text x="230" y="964" font-size="14" text-anchor="start" fill="#222" font-weight="normal">• Any GND pin works, on either board.</text>
+</svg>
