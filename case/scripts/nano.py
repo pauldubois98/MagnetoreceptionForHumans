@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """3D-printed case for the compass board: base, snap-on lid and belt clip.
-Run: uv run --group case case/case.py
+Run: uv run --group case case/scripts/nano.py
 Writes base.stl, lid.stl and clip.stl next to this file. All sizes are in mm.
 
 Seen from above, with the Bluetooth module at the top and the USB sockets on the left:
@@ -212,8 +212,8 @@ def export(path, m):
 
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    export(here / "base.stl", real(make_base()))
-    export(here / "lid.stl", real(make_lid()).rotate((180, 0, 0)))
+    here = Path(__file__).resolve().parents[1]
+    export(here / "nano" / "base.stl", real(make_base()))
+    export(here / "nano" / "lid.stl", real(make_lid()).rotate((180, 0, 0)))
     export(here / "clip.stl", make_clip())
     print(f"closed box: {X1 - X0 + 2 * WALL:.1f} x {Y1 - Y0 + 2 * WALL:.1f} x {RIM + TOP:.1f} mm, plus the clip")

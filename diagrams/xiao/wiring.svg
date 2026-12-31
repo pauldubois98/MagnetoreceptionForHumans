@@ -156,7 +156,7 @@
 <text x="640" y="838" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Closed: 61 × 41 × 20 mm, plus the clip. Sensor to motor: about 5 cm.</text>
 <text x="640" y="890" font-size="17" text-anchor="start" fill="#222" font-weight="bold">4. With another motor</text>
 <text x="640" y="918" font-size="13" text-anchor="start" fill="#222" font-weight="bold">Case</text>
-<text x="750" y="918" font-size="13" text-anchor="start" fill="#222" font-weight="normal">change MOTOR in case_xiao.py and print only the motor holder again.</text>
+<text x="750" y="918" font-size="13" text-anchor="start" fill="#222" font-weight="normal">change MOTOR in case/scripts/xiao.py and print only the motor holder again.</text>
 <text x="640" y="943" font-size="13" text-anchor="start" fill="#222" font-weight="bold">Up to 100 mA</text>
 <text x="750" y="943" font-size="13" text-anchor="start" fill="#222" font-weight="normal">same wires and same parts.</text>
 <text x="640" y="968" font-size="13" text-anchor="start" fill="#222" font-weight="bold">100 to 200 mA</text>

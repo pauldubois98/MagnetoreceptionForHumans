@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""3D-printed case for the version with a bare ATmega328P (diagrams/board_atmega328p.svg).
-Run: uv run --group case case/case_atmega328p.py
-Writes atmega328p_base.stl and atmega328p_lid.stl next to this file. The belt clip is the same: clip.stl.
+"""3D-printed case for the version with a bare ATmega328P (diagrams/atmega328p/board.svg).
+Run: uv run --group case case/scripts/atmega328p.py
+Writes base.stl and lid.stl in case/atmega328p. The belt clip is the same as for the Nano: case/clip.stl.
 
-Same directions as in case.py, in mm: x goes right from the board's left edge (USB side),
+Same directions as in nano.py, in mm: x goes right from the board's left edge (USB side),
 y goes down from its top edge. Hole A1 is at (3.4, 5.8), and the holes are 2.54 apart.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from manifold3d import CrossSection, Manifold
 
-from case import (
+from nano import (
     BATTERY,
     BOARD_L,
     BOARD_T,
@@ -151,7 +151,7 @@ def make_lid():
 
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    export(here / "atmega328p_base.stl", real(make_base()))
-    export(here / "atmega328p_lid.stl", real(make_lid()).rotate((180, 0, 0)))
+    here = Path(__file__).resolve().parents[1] / "atmega328p"
+    export(here / "base.stl", real(make_base()))
+    export(here / "lid.stl", real(make_lid()).rotate((180, 0, 0)))
     print(f"closed box: {X1 - X0 + 2 * WALL:.1f} x {Y1 - Y0 + 2 * WALL:.1f} x {RIM + TOP:.1f} mm, plus the clip")

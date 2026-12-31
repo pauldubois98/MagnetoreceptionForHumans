@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Laser-cut wooden case for the compass board. All sizes are in mm.
-Run: uv run --group case case/laser.py [--board atmega328p] [--thickness 2.5] [--kerf 0.15] [--sheet 300]
-Writes laser_<thickness>mm.svg next to this file, or atmega328p_laser_<thickness>mm.svg for the version
-with a bare ATmega328P. Without --thickness, it makes them for 2.5 and 3.75 mm.
+Run: uv run --group case case/scripts/laser.py [--board atmega328p] [--thickness 2.5] [--kerf 0.15] [--sheet 300]
+Writes laser_<thickness>mm.svg in the folder of that version: case/nano or case/atmega328p.
+Without --thickness, it makes them for 2.5 and 3.75 mm.
 
-The sizes of the board, battery and switch are those at the top of case.py and case_atmega328p.py,
+The sizes of the board, battery and switch are those at the top of nano.py and atmega328p.py,
 and so are the directions: x goes right from the board's left edge (USB side), y goes down from its
 top edge.
 """
@@ -15,11 +15,11 @@ from pathlib import Path
 
 from manifold3d import CrossSection, JoinType, Manifold, OpType
 
-import case
-import case_atmega328p
-from case import BATTERY, BELT, BOARD_L, BOARD_T, BOARD_W, GAP_L, SWITCH, UNDER
+import atmega328p
+import nano
+from nano import BATTERY, BELT, BOARD_L, BOARD_T, BOARD_W, GAP_L, SWITCH, UNDER
 
-BOARDS = {"nano": case, "atmega328p": case_atmega328p}
+BOARDS = {"nano": nano, "atmega328p": atmega328p}
 SWITCH_HOLES = (15, 2.4)  # distance between the holes in the switch's ears, and their diameter
 SLIDE = 6.5  # how far the lid slides under its hooks
 NECK, HOOK, HOOK_T = 8, 5, 4  # hooks: width at the lid, reach over the lid, height above it
@@ -39,7 +39,7 @@ def fingers(start, end, size=9):
     return [(start + i * step, start + (i + 1) * step) for i in range(1, n, 2)]
 
 
-def parts(t, layout=case):
+def parts(t, layout=nano):
     """name: (shape, plane, position, copies). The plane and position say where it goes in the box."""
     x0, x1 = -GAP_L, -GAP_L + max(BATTERY[0] + 5, BOARD_W + GAP_L + layout.SIDE)
     y1 = BOARD_L + layout.GAP_BOTTOM
@@ -155,7 +155,7 @@ def parts(t, layout=case):
     }
 
 
-def solids(t, layout=case):
+def solids(t, layout=nano):
     """The assembled box, as (name, solid)."""
     out = []
     for name, (shape, plane, positions, _) in parts(t, layout).items():
@@ -171,7 +171,7 @@ def solids(t, layout=case):
     return out
 
 
-def problems(t, layout=case):
+def problems(t, layout=nano):
     found = [f"the {n} is in several pieces" for n, (s, *_) in parts(t, layout).items() if len(s.decompose()) != 1]
     for (a, m), (b, n) in itertools.combinations(solids(t, layout), 2):
         if (m ^ n).volume() > 0.01:
@@ -183,7 +183,7 @@ def problems(t, layout=case):
     return found
 
 
-def sheet(t, kerf, width, layout=case):
+def sheet(t, kerf, width, layout=nano):
     """Place the parts in rows. Each is grown by half of the width that the laser burns away."""
     items = []
     for name, (shape, _, _, copies) in parts(t, layout).items():
@@ -209,7 +209,7 @@ def sheet(t, kerf, width, layout=case):
     return placed, max(r[0] for r in rows), y
 
 
-def svg(t, kerf, width, layout=case):
+def svg(t, kerf, width, layout=nano):
     placed, w, h = sheet(t, kerf, width, layout)
     inside, outside = [], []
     for _, s in placed:
@@ -237,13 +237,12 @@ if __name__ == "__main__":
     ask.add_argument("--sheet", type=float, default=300, help="width of the sheet")
     args = ask.parse_args()
     layout = BOARDS[args.board]
-    prefix = "" if args.board == "nano" else args.board + "_"
     for t in args.thickness or (2.5, 3.75):
         if found := problems(t, layout):
             raise SystemExit(f"{t:g} mm: " + "; ".join(found))
         drawing, w, h = svg(t, args.kerf, args.sheet, layout)
-        name = f"{prefix}laser_{t:g}mm.svg"
-        (Path(__file__).resolve().parent / name).write_text(drawing)
+        name = f"laser_{t:g}mm.svg"
+        (Path(__file__).resolve().parents[1] / args.board / name).write_text(drawing)
         box = Manifold.batch_boolean([m for n, m in solids(t, layout) if n != "key"], OpType.Add)
         b = box.bounding_box()
         size = " x ".join(f"{b[i + 3] - b[i]:.1f}" for i in range(3))

@@ -16,7 +16,7 @@ python-preference = "only-system"
 
 [tool.ruff]
 line-length = 120
-src = ["app", "case"]
+src = ["app", "case/scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

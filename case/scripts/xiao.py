@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """3D-printed case for the small version with a XIAO nRF52840: no circuit board, each part has its own place.
-Run: uv run --group case case/case_xiao.py
-Writes xiao_base.stl, xiao_motor_holder.stl, xiao_tray.stl and xiao_lid.stl next to this file.
-The belt clip is the one of the larger case: clip.stl. All sizes are in mm.
+Run: uv run --group case case/scripts/xiao.py
+Writes base.stl, motor_holder.stl, tray.stl and lid.stl in case/xiao.
+The belt clip is the same as for the Nano: case/clip.stl. All sizes are in mm.
 
 Seen from above, with the USB socket on the left and the motor at the top:
 x goes right from the left wall, y goes DOWN from the top wall, z goes up from the outside of the floor.
@@ -16,7 +16,7 @@ import trimesh
 from manifold3d import CrossSection, Manifold
 
 # ---- MEASURE THESE, then run again -------------------------------------------
-# The motor. After a change here, only xiao_motor_holder.stl has to be printed again.
+# The motor. After a change here, only motor_holder.stl has to be printed again.
 #   flat coin:             ("coin", diameter, thickness)
 #   cylinder with weight:  ("cylinder", diameter, body length, weight diameter, weight length with its shaft)
 MOTOR = ("coin", 10.0, 2.7)
@@ -189,7 +189,7 @@ def real(m):
 
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parents[1] / "xiao"
     parts = {
         "base": real(make_base()),
         "motor_holder": real(make_motor_holder()),
@@ -199,9 +199,9 @@ if __name__ == "__main__":
     for name, m in parts.items():
         b = m.bounding_box()
         mesh = to_mesh(m.translate((-b[0], -b[1], -b[2])))
-        mesh.export(here / f"xiao_{name}.stl")
+        mesh.export(here / f"{name}.stl")
         print(
-            f"xiao_{name}.stl  {mesh.extents.round(1)} mm  {mesh.volume / 1000:.1f} cm3  "
+            f"{name}.stl  {mesh.extents.round(1)} mm  {mesh.volume / 1000:.1f} cm3  "
             f"watertight={mesh.is_watertight}  pieces={len(m.decompose())}"
         )
     print(f"closed box: {W + 2 * WALL:.1f} x {L + 2 * WALL:.1f} x {RIM + TOP:.1f} mm, plus the clip")

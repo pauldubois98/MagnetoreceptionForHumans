@@ -16,4 +16,4 @@ To see what the compass measures and change its settings, open the [compass page
 
 Bluetooth uses the most when nothing is connected, because the module keeps announcing itself.
 
-The battery life changes in proportion to its capacity. [Consumption of each part](diagrams/README.md#battery-consumption).
+The battery life changes in proportion to its capacity. [Consumption of each part](diagrams/nano/README.md#battery-consumption).

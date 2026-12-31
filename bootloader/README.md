@@ -9,7 +9,7 @@ If an update is interrupted, it can always be started again: the board waits for
 This is needed once per board. It takes an Arduino Uno and avrdude 7 or later.
 
 1. Load the *ArduinoISP* example on the Uno (Arduino IDE: File > Examples > ArduinoISP).
-2. Wire the Uno to the Nano as in [this diagram](../diagrams/wiring_uno_programs_nano.svg).
+2. Wire the Uno to the Nano as in [this diagram](../diagrams/nano/uno_programmer.svg).
 3. Write the bootloader. **This erases the program and the settings on the Nano.** Replace `/dev/ttyACM0` with the port of the Uno.
 
    ```sh
