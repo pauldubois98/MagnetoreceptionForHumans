@@ -1,8 +1,13 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Compass for humans</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// before anything is drawn, so that the page does not flash in the other theme
+const night=matchMedia('(prefers-color-scheme:dark)');let theme='system';try{theme=localStorage.getItem('theme')||theme}catch(e){}
+const showTheme=()=>document.documentElement.classList.toggle('dark',theme=='dark'||theme=='system'&&night.matches);showTheme();night.onchange=showTheme;
+</script>
 <style>
-:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--x:#257de0;--y:#f47230;--z:#00b894;--rec:#dc3c3d}
-@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--x:#338ced;--y:#e76624;--z:#00a888}}
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--x:#257de0;--y:#f47230;--z:#00b894;--rec:#dc3c3d}
+.dark{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--x:#338ced;--y:#e76624;--z:#00a888}
 *{box-sizing:border-box}body{margin:0;padding:20px;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}
 main{max-width:1000px;margin:auto}section{display:grid;gap:14px}.charts{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
 header{position:sticky;top:0;z-index:1;background:var(--page);margin:-20px -20px 14px;padding:12px 20px 0;border-bottom:1px solid var(--grid)}.bar,nav{max-width:1000px;margin:auto;display:flex;align-items:center}.bar{gap:6px 16px;flex-wrap:wrap}.link{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -25,8 +30,10 @@ ol{padding-left:22px;margin:8px 0}details p{margin:8px 0 0}summary{cursor:pointe
 #hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
 select{font:15px system-ui;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink);max-width:100%}button:disabled{opacity:.45;cursor:default}
 input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink)}.alt{background:var(--card);color:var(--ink);border:2px solid var(--axis)}
+.theme{position:absolute;right:max(20px,calc(50% - 500px));bottom:7px;display:flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}.theme button{font-size:13px;font-weight:500;padding:6px 10px;border-radius:0;background:none;color:var(--ink2)}.theme button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+@media(max-width:760px){.theme{position:static;order:4;margin-left:auto}#status{flex:1 1 120px!important;min-width:0}.theme button{padding:9px 10px}}
 </style><header><div class="bar"><h1>Compass for humans</h1><span id="status" role="status">connecting</span>
-<span class="link"><label class="pc">Device <select id="dev"></select></label><button id="scan" class="alt small pc">Refresh list</button><button id="con" class="go small">Connect</button><button id="dis" class="alt small">Disconnect</button></span></div>
+<span class="link"><label class="pc">Device <select id="dev"></select></label><button id="scan" class="alt small pc">Refresh list</button><button id="con" class="go small">Connect</button><button id="dis" class="alt small">Disconnect</button></span><span class="theme" role="group" aria-label="Theme"><button data-theme="light">Light</button><button data-theme="dark">Dark</button><button data-theme="system">System</button></span></div>
 <nav role="tablist" aria-label="Sections"><button role="tab" id="tab_compass" aria-controls="compass">Compass</button><button role="tab" id="tab_vibration" aria-controls="vibration">Vibration</button><button role="tab" id="tab_when" aria-controls="when">When to buzz</button><button role="tab" id="tab_setup" aria-controls="setup">Setup</button><button role="tab" id="tab_data" aria-controls="data">Data</button></nav></header>
 <main>
 <p id="devmsg" role="status"></p>
@@ -39,8 +46,8 @@ input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px
 <p><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Then press “Force stop” there, open Chrome again and retry: Chrome only looks for paired devices when it starts.</p>
 <p><b>No answer?</b> Switch the compass off for 5 seconds, then on, and stay close to it.</p>
 <p class="dim">Everything stays between this device and the compass: the page sends nothing to the internet.</p><p><button id="other" class="alt small">Choose another device</button></p></details>
-<div class="card row facing"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="var(--card)" stroke-width="2" visibility="hidden"/></svg><figcaption>North fixed</figcaption></figure>
-<figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="var(--card)" stroke-width="2" visibility="hidden"/></svg><figcaption>You fixed</figcaption></figure>
+<div class="card row facing"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="#191919" stroke-width="2" visibility="hidden"/></svg><figcaption>North fixed</figcaption></figure>
+<figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="#191919" stroke-width="2" visibility="hidden"/></svg><figcaption>You fixed</figcaption></figure>
 <div class="num">You are facing<b id="az">–</b></div><div id="buzz">BUZZ</div><span id="azmsg" class="dim"></span><span class="dim">The ball is pulled towards where you face, but the hills at north and south hold it back. The compass buzzes when it gets over one.</span></div>
 </section>
 
@@ -84,10 +91,13 @@ input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px
 </main>
 <script src="board.js"></script>
 <script>
+document.querySelectorAll('[data-theme]').forEach((b,i,all)=>{const mark=()=>all.forEach(x=>x.setAttribute('aria-pressed',x.dataset.theme==theme));mark();b.onclick=()=>{theme=b.dataset.theme;try{localStorage.setItem('theme',theme)}catch(e){}showTheme();mark()}});
 const $=i=>document.getElementById(i),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let D=[],since=0,recording=false,hover=null,buzzUntil=0,ring=[],busy=false,reply=[0,""],current="",up=false,wasUp=null,choosing=false,last=null;
+let D=[],since=0,recording=false,hover=null,buzzUntil=0,buzzSouth=false,ring=[],busy=false,reply=[0,""],current="",up=false,wasUp=null,choosing=false,last=null;
 function ctx(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=w*r||c.height!=h*r){c.width=w*r;c.height=h*r}
  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui';return[g,w,h]}
+// north is red and south is blue everywhere
+const poleColor=n=>n=='N'?'var(--rec)':n=='S'?'var(--x)':'var(--ink2)',ballColor=()=>Date.now()<buzzUntil?poleColor(buzzSouth?'S':'N'):'#fff';
 function step(span){const p=10**Math.floor(Math.log10(span/4));return[1,2,5,10].map(k=>k*p).find(s=>span/s<=5)}
 function strip(){if(!$('strip').clientWidth)return;const[g,w,h]=ctx($('strip')),L=52,R=24,T=8,B=24;if(!D.length)return;
  const t1=D[D.length-1][1],t0=t1-20,P=D.filter(r=>r[1]>=t0);const v=P.filter(r=>r[2]!==null).flatMap(r=>[r[2],r[3],r[4]]).concat(0);
@@ -108,7 +118,7 @@ function planes(){if(!$('xy').clientWidth)return;const P=ring.length?ring:D.filt
   const r=P[P.length-1];g.fillStyle=css('--ink');g.beginPath();g.arc(X(r[a]),Y(r[b]),5,0,7);g.fill();
   const label=(s,side,x,y)=>{g.textAlign=side;g.lineWidth=4;g.strokeStyle=css('--card');g.strokeText(s,x,y);g.fillStyle=css('--ink2');g.fillText(s,x,y)};label(name(a),'right',X(m),Y(0)-6);label(name(b),'left',X(0)+6,Y(m)+10)}}
 async function poll(){try{const j=last=await api('/data?since='+since);
- for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ'))buzzUntil=Date.now()+500;if(j.recording&&r[2]!==null)ring.push(r)}
+ for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ')){buzzUntil=Date.now()+500;buzzSouth=r[5].endsWith('south')}if(j.recording&&r[2]!==null)ring.push(r)}
  if(D.length>1500)D.splice(0,D.length-1500);
  if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));azimuth(j,m&&m.a);hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT){$('con').hidden=up;$('dis').hidden=!up;if(up!=wasUp){$('help').open=!up;wasUp=up}}$('calmsg').textContent=/^calibrat(ing|ed)/.test(j.note)?j.note:'';$('tab_vibration').classList.toggle('unsaved',Object.values(ED).some(e=>e.dirty));$('tab_when').classList.toggle('unsaved',ddirty);$('tab_setup').classList.toggle('unsaved',handDirty);
  $('status').textContent=j.status=='ok'?'✓ Receiving data':(j.want?'⚠ ':'')+j.status;recording=j.recording;$('note').textContent=j.note;
@@ -169,9 +179,9 @@ function frozen(j){const r=D[D.length-1],lim=j.detect&&j.detect.tilt;let m='';if
 function hills(az,arrow){const X=a=>20+((a+90)%360+360)%360/360*960,hOf=(d,w,h)=>Math.abs(d)<w?w*h*(1+Math.cos(Math.PI*d/w))/2:0,wrap=a=>((a+180)%360+360)%360-180;
  const H=a=>hOf(wrap(a),dv.north_width,dv.north_height)+hOf(wrap(a-180),dv.south_width,dv.south_height),top=Math.max(dv.north_width*dv.north_height,dv.south_width*dv.south_height),Y=a=>140-85*H(a)/top;let p='';
  for(let a=-90;a<=270;a+=2)p+=`${(20+(a+90)/360*960).toFixed(1)},${Y(a).toFixed(1)} `;
- let o=`<polygon points="20,150 ${p}980,150" fill="var(--x)" opacity=".14"/><polyline points="${p}" fill="none" stroke="var(--x)" stroke-width="2.5"/>`+[['W',-90],['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>`<text x="${20+(a+90)/360*960}" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text>`).join('');
+ let o=`<polygon points="20,150 ${p}980,150" fill="var(--x)" opacity=".14"/><polyline points="${p}" fill="none" stroke="var(--x)" stroke-width="2.5"/>`+[['W',-90],['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>`<text x="${20+(a+90)/360*960}" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="${poleColor(n)}">${n}</text>`).join('');
  if(az!==null)o+=`<line x1="${X(az)}" x2="${X(az)}" y1="24" y2="150" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="5 5"/><text x="${Math.min(930,Math.max(70,X(az)))}" y="17" text-anchor="middle" font-size="15" fill="var(--ink2)">you face ${Math.round(az)%360}°</text>`;
- if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${Date.now()<buzzUntil?'var(--rec)':'var(--x)'}"/>`;
+ if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${ballColor()}" stroke="#191919" stroke-width="2"/>`;
  $('hills').innerHTML=o}
 // one section at a time; the address keeps it, for a reload
 const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();planes()};
@@ -214,7 +224,7 @@ const ED={};for(const w of['north','south']){const d=document.createElement('div
  q('[data-only]').onclick=async()=>{e.busy=true;e.draw();try{const a=await test(`try ${e.v.ms} ${e.v.strength} ${e.v.count}`+(e.adv?' '+e.curve.map(v=>v.toString(16).padStart(2,'0')).join(''):''));
   say(a=='ok'?'Buzzing'+(e.dirty?'. Not saved yet':''):a=='not connected'?'⚠ Not connected':!a?'⚠ No answer to the test':a.startsWith('commands')?'⚠ This board has an older program: press “Update the board” in Setup first':'⚠ Finish the calibration first')}catch(x){say('⚠ '+STOPPED)}finally{e.busy=false;e.draw()}};e.draw()}
 function patterns(j){if(!j.patterns)return;for(const w in ED){const e=ED[w],c=j.curves&&j.curves[w],s=JSON.stringify([j.patterns[w],c]);if(e.dirty||e.busy||s==e.seen)continue;e.seen=s;e.v={...j.patterns[w]};e.adv=!!c;if(c)e.curve=[...c];e.draw()}}
-document.querySelectorAll('.rose').forEach(g=>g.innerHTML=['N','E','S','W'].map((n,i)=>`<g transform="rotate(${i*90})"><text y="-41" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text></g>`).join(''));
+document.querySelectorAll('.rose').forEach(g=>g.innerHTML=['N','E','S','W'].map((n,i)=>`<g transform="rotate(${i*90})"><text y="-41" fill="${poleColor(n)}">${n}</text></g>`).join(''));
 // The same sum as on the board, so that both always agree. rows: how many readings to average
 const measured=(j,rows)=>{const P=D.slice(-rows).filter(r=>r[2]!==null);if(!j.want||j.status!='ok'||j.calibrating||!P.length||!j.front||!j.side)return null;
  const B=[2,3,4].map(i=>P.reduce((s,r)=>s+r[i],0)/P.length);return{a:(Math.atan2(-dotp(B,j.side),dotp(B,j.front))*180/Math.PI+360)%360,up:dotp(B,crossed(j.side,j.front))/Math.hypot(...B)}};
@@ -224,7 +234,7 @@ function azimuth(j,quick){const m=measured(j,8);let msg='',a=null;
  else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;quick=quick??a;msg=m.up>0?'East and west are swapped: see “Setup”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
  $('flipped').hidden=!(m&&m.up>=.6); // the field points down here
  const n=a===null?null:Math.round(a)%360;$('az').textContent=n===null?'–':n+'° '+['N','NE','E','SE','S','SW','W','NW'][Math.round(n/45)%8];$('azmsg').textContent=msg;$('rose').setAttribute('transform',`rotate(${n===null?0:-quick})`);$('rose').setAttribute('opacity',n===null?.3:1);$('needle').setAttribute('transform',`rotate(${n===null?0:quick})`);$('needle').setAttribute('opacity',n===null?.3:1);
- const ball=n!==null&&j.arrow!==null&&j.arrow!==undefined;document.querySelectorAll('.ball').forEach((b,i)=>{b.setAttribute('visibility',ball?'visible':'hidden');b.setAttribute('fill',Date.now()<buzzUntil?'var(--rec)':'var(--x)');if(ball)b.setAttribute('transform',`rotate(${j.arrow-(i?quick:0)})`)})}
+ const ball=n!==null&&j.arrow!==null&&j.arrow!==undefined;document.querySelectorAll('.ball').forEach((b,i)=>{b.setAttribute('visibility',ball?'visible':'hidden');b.setAttribute('fill',ballColor());if(ball)b.setAttribute('transform',`rotate(${j.arrow-(i?quick:0)})`)})}
 $('flip').onclick=async()=>{if(!last||!last.front||!last.side)return;const u=crossed(last.side,last.front),s=await send('axes '+[...last.front,...u.map(x=>-x)].map(x=>Math.round(1000*x)).join(' '));if(s.error)$('hmsg').textContent='⚠ '+s.error;else handDirty=false};
 $('cal').onclick=()=>send('calibrate');
 $('cmd').onsubmit=e=>{e.preventDefault();if($('line').value)send($('line').value);$('line').select()};
