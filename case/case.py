@@ -14,26 +14,29 @@ import trimesh
 from manifold3d import CrossSection, Manifold
 
 # ---- MEASURE THESE, then run again -------------------------------------------
-TALLEST = 19.5  # top of the board to the lid: highest part, or USB plug, + 1
-UNDER = 4.0  # room under the board for solder and wires
-BATTERY = (60, 30, 11)  # length, width, thickness
-NANO_USB = (27.5, 14.6)  # socket centre: y, height above the top of the board
-CHARGE_USB = (48.5, 4.5)  # same for the charger's USB-C socket
-NANO_PLUG = (13, 11)  # opening for the cable's plastic end: width, height
-CHARGE_PLUG = (14, 10)
+TALLEST = 19.0  # top of the board to the lid: highest part (16) and room for the Nano's USB plug
+UNDER = 5.0  # room under the board for solder and wires
+BATTERY = (55, 29, 12)  # length, width, thickness
+NANO_USB = (28.6, 13.9)  # socket centre: y, height above the top of the board
+CHARGE_USB = (52.3, 6.2)  # same for the charger's USB-C socket
+NANO_PLUG = (13, 12)  # opening for the cable's plastic end: width, height
+CHARGE_PLUG = (15, 10)
+# slide switch (SS12F15), lying along the wall: ear to ear, body length, ear width, ear thickness, lever slot
+SWITCH = (19.7, 10.6, 4.8, 1.0, (9, 5))
 BELT = 5.0  # belt thickness the clip accepts
 # ------------------------------------------------------------------------------
 BOARD_W, BOARD_L, BOARD_T = 50, 70, 1.6
 WALL, FLOOR, TOP, R = 2.2, 2.2, 2.0, 5.0
-GAP_L, GAP_TOP, GAP_BOTTOM = 0.8, 4.5, 7.0  # around the board; motor overhangs the top, sensor the bottom
+GAP_L, GAP_TOP, GAP_BOTTOM = 0.8, 4.5, 10.5  # around the board; motor overhangs the top, sensor the bottom
 DIVIDER = 1.6
 FIT = 0.2  # lid clearance
 LIP, LIP_T = 4.0, 1.6
 SNAP = 0.5
 PEG, PEG_STEP = 4.0, 26
+HOLDER = SWITCH[3] + 0.4 + 1.8  # depth of the switch holder, beside the battery
 
 X0 = -GAP_L
-X1 = X0 + max(BATTERY[0] + 2, BOARD_W + GAP_L + 5.5)
+X1 = X0 + max(BATTERY[0] + HOLDER + 3.8, BOARD_W + GAP_L + 5.5)
 Y1 = BOARD_L + GAP_BOTTOM
 YB = -GAP_TOP - DIVIDER  # battery side of the divider
 Y0 = YB - (BATTERY[1] + 2)
@@ -41,6 +44,8 @@ Z_BOARD = FLOOR + UNDER  # underside of the board
 Z_TOP = Z_BOARD + BOARD_T
 RIM = Z_TOP + TALLEST
 XC, YC = (X0 + X1) / 2, (Y0 + Y1) / 2
+Y_SW = (Y0 + YB) / 2  # middle of the switch, in the left wall above the battery
+Z_SW = RIM - 4 - SWITCH[2]  # its underside
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -64,7 +69,7 @@ def snap(x, side, y0, y1, z, size):
     return m.translate((x, 0, z))
 
 
-SNAPS = [(-1, Y0 + 8, Y0 + 26), (-1, 57, 72), (1, Y0 + 8, Y0 + 26), (1, 40, 60)]
+SNAPS = [(-1, 0, 13), (-1, 60, 74), (1, Y0 + 8, Y0 + 26), (1, 40, 60)]
 Z_SNAP = RIM - LIP + 1.4
 
 
@@ -90,8 +95,16 @@ def make_base():
             box(a, b, YB + 0.5, -0.4, FLOOR - 0.5, Z_TOP + 2.9),
             box(a, b, YB + 0.5, 1.5, Z_TOP + 0.4, Z_TOP + 2.9),
         ]
+    ears, body, high, thick, slot = SWITCH
+    for s in (-1, 1):  # posts with a groove: the switch's ears slide down behind the wall
+        a, b = sorted((Y_SW + s * (body / 2 + 0.9), Y_SW + s * (ears / 2 + 2)))
+        c, d = sorted((Y_SW + s * (body / 2), Y_SW + s * (ears / 2 + 0.5)))
+        post = box(X0 - 0.5, X0 + HOLDER, a, b, FLOOR - 0.5, Z_SW + high)
+        add.append(post - box(X0, X0 + thick + 0.4, c, d, Z_SW, RIM))
     for a in add:
         m += a
+    # the lever's slot is open at the top; the lid closes it
+    m -= box(X0 - 9, X0 + 0.01, Y_SW - slot[0] / 2, Y_SW + slot[0] / 2, Z_SW + (high - slot[1]) / 2, RIM + 1)
     # cables: Nano slot opens at the rim; charger window; battery wires (beside the board)
     y, z = NANO_USB
     m -= box(X0 - 9, X0 + 0.01, y - NANO_PLUG[0] / 2, y + NANO_PLUG[0] / 2, Z_TOP + z - NANO_PLUG[1] / 2, RIM + 1)
@@ -124,9 +137,19 @@ def make_lid():
         m += snap(X1 - FIT - 0.01 if s > 0 else X0 + FIT + 0.01, s, a, b, Z_SNAP, SNAP + FIT)
     y = NANO_USB[0]
     m -= box(X0 - 0.5, X0 + 4, y - 13, y + 13, RIM - LIP - 1, RIM)  # clear of the Nano's socket
+    w, z = NANO_PLUG[0] / 2 - FIT, Z_TOP + NANO_USB[1] + NANO_PLUG[1] / 2
+    if RIM - z > 1:  # closes the slot above the Nano's plug
+        m += box(X0 - WALL, X0, y - w, y + w, z, RIM + 0.5)
+    ears, body, high, _, slot = SWITCH
+    m -= box(X0 - 0.5, X0 + HOLDER + 0.5, Y_SW - ears / 2 - 3, Y_SW + ears / 2 + 3, RIM - LIP - 1, RIM)
+    z = Z_SW + high + 0.3
+    m += box(X0 - WALL, X0, Y_SW - slot[0] / 2 + FIT, Y_SW + slot[0] / 2 - FIT, z, RIM + 0.5)  # closes the slot
+    for s in (-1, 1):  # keep the switch down
+        y = Y_SW + s * (body / 2 + 3)
+        m += box(X0 + FIT, X0 + HOLDER, y - 1.5, y + 1.5, z, RIM + 0.5)
     m += box(4, 11, 63.5, 69.5, Z_TOP + 0.3, RIM + 0.5)  # keeps the board down
     for i in range(5):  # the charger gets warm
-        m -= box(8 + 5 * i, 9.8 + 5 * i, 41, 56, RIM - 1, RIM + TOP + 1)
+        m -= box(8 + 5 * i, 9.8 + 5 * i, 45, 60, RIM - 1, RIM + TOP + 1)
     return m
 
 
