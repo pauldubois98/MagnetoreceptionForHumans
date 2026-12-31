@@ -221,6 +221,7 @@ async function handle(from) {
       .map(([, n, c]) => [n, c === 'off' ? null : c.match(/../g).map(h => parseInt(h, 16))]));
     if (Object.keys(found).length === 2) state.curves = found;
   } else if (text.startsWith('# ')) {
+    if (text.startsWith('# commands')) state.reply = [state.reply[0] + 1, text.slice(2)];   // unknown command
     state.note = text.slice(2);
     const axes = /front (\S+) (\S+) (\S+), side (\S+) (\S+) (\S+)/.exec(text);
     const pulses = [...text.matchAll(/(north|south) (\d+) ms (\d+)% x(\d+)/g)];

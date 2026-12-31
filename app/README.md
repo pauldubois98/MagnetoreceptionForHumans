@@ -8,7 +8,7 @@ A web page that shows what the compass measures and changes its settings. There 
 The page has five tabs: Compass, Vibration, When to buzz, Setup and Data. With it you can:
 
 - see the direction the wearer faces and the raw sensor readings, live
-- change the vibrations for north and south, and when they come
+- change the vibrations for north and south, try them before saving, and choose when they come
 - tell the board how the box is worn
 - save the settings to a file and load them back
 - record the readings as CSV files, in `recordings/` (or in the downloads, without the Python program)

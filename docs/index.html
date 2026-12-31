@@ -4,10 +4,10 @@
 :root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--x:#257de0;--y:#f47230;--z:#00b894;--rec:#dc3c3d}
 @media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--x:#338ced;--y:#e76624;--z:#00a888}}
 *{box-sizing:border-box}body{margin:0;padding:20px;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}
-main{max-width:1000px;margin:auto}section{display:grid;gap:14px}.charts{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+main{max-width:1000px;margin:auto}section{display:grid;gap:14px}.charts{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
 header{position:sticky;top:0;z-index:1;background:var(--page);margin:-20px -20px 14px;padding:12px 20px 0;border-bottom:1px solid var(--grid)}.bar,nav{max-width:1000px;margin:auto;display:flex;align-items:center}.bar{gap:6px 16px;flex-wrap:wrap}.link{margin-left:auto;display:flex;gap:10px;align-items:center}
 nav{margin-top:8px;gap:4px}nav button{background:none;color:var(--ink2);border-radius:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:15px}nav button[aria-selected=true]{color:var(--ink);border-color:var(--x)}nav button.unsaved::after{content:" •";color:var(--rec)}
-.go{background:var(--x)}#help:not([open]){order:1}#det{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.intro{margin:0 0 12px}.save{gap:10px!important}#devmsg{margin:0 0 12px}#devmsg:empty,#facemsg:empty{display:none}.steps{list-style:none;padding:0;margin:0}.steps li{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center;margin-bottom:10px}#facemsg{font-weight:600}.facing .dial{width:170px;height:170px}.facing .dim{flex-basis:100%}
+.go{background:var(--x)}#help:not([open]){order:1}#det{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.intro{margin:0 0 12px}.save{gap:10px!important}#devmsg{margin:0 0 12px}#devmsg:empty,#facemsg:empty{display:none}.steps{list-style:none;padding:0;margin:0}.steps li{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center;margin-bottom:10px}#facemsg{font-weight:600}.facing .dial{width:170px;height:170px;overflow:visible}.facing .dim{flex-basis:100%}
 .card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}small,.dim{color:var(--ink2)}
 [hidden]{display:none!important}.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.num b{display:block;font-size:32px;font-variant-numeric:tabular-nums;min-width:105px}
@@ -16,11 +16,11 @@ button{font:600 17px system-ui;padding:12px 22px;border-radius:8px;border:0;back
 #buzz{padding:8px 16px;border-radius:8px;border:2px solid var(--axis);color:var(--ink2);font-weight:700}#buzz.on{background:var(--ink);color:var(--card)}
 figure{margin:0;text-align:center}figcaption{font-size:13px;color:var(--ink2)}.dial{width:120px;height:120px}.pats{display:grid;gap:14px 30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.pat label{display:grid;grid-template-columns:75px 1fr 112px;gap:10px;align-items:center;margin:8px 0}.pat label.tick{display:flex}
 .pat label>span{white-space:nowrap}#hand input{width:75px;padding:7px}#hills{width:100%;height:auto;display:block}.pat .help{color:var(--ink2);font-size:13px;margin:-4px 0 10px 85px}.pat.wideLabel label{grid-template-columns:120px 1fr 112px}.pat.wideLabel .help{margin-left:130px}.pat input[type=number]{width:80px;padding:7px}.pat input[type=range]{width:100%;padding:0;accent-color:var(--x)}.pat svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block}.small{font-size:14px;padding:7px 12px}.pat h2{margin-top:4px}[hidden]{display:none!important}
-canvas{width:100%;display:block}#strip{height:340px}#xy{height:340px}
+canvas{width:100%;display:block}#strip{height:340px}.charts canvas{height:290px}
 progress{width:200px;height:12px}
 @media(max-width:800px){.charts{grid-template-columns:minmax(0,1fr)}}
 ol{padding-left:22px;margin:8px 0}details p{margin:8px 0 0}summary{cursor:pointer}
-@media(max-width:600px){body{padding:10px}section,.charts{gap:10px}header{margin:-10px -10px 10px;padding:10px 10px 0}h1{font-size:16px}#status{order:3;flex-basis:100%;font-size:14px}nav{gap:0;justify-content:space-between}nav button{padding:12px 3px;font-size:13.5px}.steps li{grid-template-columns:1fr}.steps button{justify-self:start}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.facing{justify-content:center;text-align:center}.facing .dial{width:138px;height:138px}#facemsg,#updmsg{min-height:1.4em}#strip,#xy{height:240px}
+@media(max-width:600px){body{padding:10px}section,.charts{gap:10px}header{margin:-10px -10px 10px;padding:10px 10px 0}h1{font-size:16px}#status{order:3;flex-basis:100%;font-size:14px}nav{gap:0;justify-content:space-between}nav button{padding:12px 3px;font-size:13.5px}.steps li{grid-template-columns:1fr}.steps button{justify-self:start}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.facing{justify-content:center;text-align:center}.facing .dial{width:138px;height:138px}#facemsg,#updmsg{min-height:1.4em}#strip,.charts canvas{height:240px}
 .pats,#det{grid-template-columns:minmax(0,1fr)}.pat label,.pat.wideLabel label{grid-template-columns:84px minmax(0,1fr) 108px;gap:8px;min-height:40px}.pat .help,.pat.wideLabel .help{margin:0 0 8px}.small{padding:11px 14px}
 #hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
 select{font:15px system-ui;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink);max-width:100%}button:disabled{opacity:.45;cursor:default}
@@ -39,9 +39,9 @@ input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px
 <p><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Then press “Force stop” there, open Chrome again and retry: Chrome only looks for paired devices when it starts.</p>
 <p><b>No answer?</b> Switch the compass off for 5 seconds, then on, and stay close to it.</p>
 <p class="dim">Everything stays between this device and the compass: the page sends nothing to the internet.</p><p><button id="other" class="alt small">Choose another device</button></p></details>
-<div class="card row facing"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>North fixed</figcaption></figure>
-<figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>You fixed</figcaption></figure>
-<div class="num">You are facing<b id="az">–</b></div><div id="buzz">BUZZ</div><span id="azmsg" class="dim"></span></div>
+<div class="card row facing"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="var(--card)" stroke-width="2" visibility="hidden"/></svg><figcaption>North fixed</figcaption></figure>
+<figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/><circle class="ball" cy="-56" r="7" stroke="var(--card)" stroke-width="2" visibility="hidden"/></svg><figcaption>You fixed</figcaption></figure>
+<div class="num">You are facing<b id="az">–</b></div><div id="buzz">BUZZ</div><span id="azmsg" class="dim"></span><span class="dim">The ball is pulled towards where you face, but the hills at north and south hold it back. The compass buzzes when it gets over one.</span></div>
 </section>
 
 <section id="vibration" role="tabpanel" aria-labelledby="tab_vibration">
@@ -74,8 +74,9 @@ input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px
 <section id="data" role="tabpanel" aria-labelledby="tab_data">
 <div class="card row"><div class="num"><i style="background:var(--x)"></i>X<b id="vx">–</b></div><div class="num"><i style="background:var(--y)"></i>Y<b id="vy">–</b></div><div class="num"><i style="background:var(--z)"></i>Z<b id="vz">–</b></div>
 <div class="num">Field (gauss)<b id="vf">–</b></div></div>
-<div class="charts"><div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
-<div class="card"><h2>X against Y <small>a ring when you turn the box flat</small></h2><canvas id="xy"></canvas></div></div>
+<div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
+<div class="charts"><div class="card"><h2>X against Y</h2><canvas id="xy"></canvas></div><div class="card"><h2>X against Z</h2><canvas id="xz"></canvas></div><div class="card"><h2>Y against Z</h2><canvas id="yz"></canvas></div></div>
+<p class="dim" style="margin:0">The three pictures have the same scale, and the dot is the latest reading. Turning on the spot draws a ring around the centre in the one that shows the box from above.</p>
 <div class="card"><h2>Recording</h2><div class="row save"><button id="btn" class="small">● Start recording</button><progress id="bar" max="45" value="0"></progress><span id="time">Target: 45 s, 3 or 4 slow full circles, sensor flat</span></div>
 <div id="result" class="dim" style="margin-top:10px">The result appears here when you stop recording.</div></div>
 <div class="card"><h2>Send a command</h2><p class="dim intro">For testing. Send “help” to see the list.</p><form id="cmd"><input id="line" maxlength="62" aria-label="Command" placeholder="north 800 100 1"> <button id="send" class="alt small">Send</button></form><p id="note" role="status"></p></div>
@@ -99,21 +100,22 @@ function strip(){if(!$('strip').clientWidth)return;const[g,w,h]=ctx($('strip')),
   for(const r of P){if(r[2]===null){if(!r[5].startsWith('BUZZ'))up=true;continue}up?g.moveTo(X(r[1]),Y(r[i])):g.lineTo(X(r[1]),Y(r[i]));up=false;last=r}g.stroke();if(last){g.fillStyle=css('--ink');g.fillText(n,w-R+6,Y(last[i])+4)}});
  if(hover!==null){const t=t0+(hover-L)/(w-L-R)*20;const q=P.filter(r=>r[2]!==null);if(q.length){const r=q.reduce((a,b)=>Math.abs(b[1]-t)<Math.abs(a[1]-t)?b:a);g.lineWidth=1;g.strokeStyle=css('--ink2');g.beginPath();g.moveTo(X(r[1]),T);g.lineTo(X(r[1]),h-B);g.stroke();$('tip').textContent=`X ${r[2]}  Y ${r[3]}  Z ${r[4]}`}}
  else $('tip').textContent='dashed line = buzz'}
-function xy(){if(!$('xy').clientWidth)return;const[g,w,h]=ctx($('xy')),P=(ring.length?ring:D.filter(r=>r[2]!==null));if(!P.length)return;
- const m=Math.max(300,...P.map(r=>Math.max(Math.abs(r[2]),Math.abs(r[3]))))*1.1,k=(Math.min(w,h)/2-14)/m,X=q=>w/2+q*k,Y=q=>h/2-q*k;
- g.strokeStyle=css('--axis');g.beginPath();g.moveTo(X(-m),Y(0));g.lineTo(X(m),Y(0));g.moveTo(X(0),Y(-m));g.lineTo(X(0),Y(m));g.stroke();
- g.fillStyle=css('--ink2');g.textAlign='right';g.fillText('X +'+Math.round(m),X(m),Y(0)-6);g.textAlign='left';g.fillText('Y +'+Math.round(m),X(0)+6,Y(m)+10);
- g.strokeStyle=css('--x');g.lineWidth=2;g.beginPath();P.forEach((r,i)=>i?g.lineTo(X(r[2]),Y(r[3])):g.moveTo(X(r[2]),Y(r[3])));g.stroke();
- const r=P[P.length-1];g.fillStyle=css('--ink');g.beginPath();g.arc(X(r[2]),Y(r[3]),5,0,7);g.fill()}
+// the field seen along each axis of the sensor, all at the same scale
+function planes(){if(!$('xy').clientWidth)return;const P=ring.length?ring:D.filter(r=>r[2]!==null),m=P.reduce((a,r)=>Math.max(a,Math.abs(r[2]),Math.abs(r[3]),Math.abs(r[4])),300)*1.1;
+ for(const[id,a,b]of[['xy',2,3],['xz',2,4],['yz',3,4]]){const[g,w,h]=ctx($(id));if(!P.length)continue;const k=(Math.min(w,h)/2-14)/m,X=q=>w/2+q*k,Y=q=>h/2-q*k,name=i=>'XYZ'[i-2]+' +'+Math.round(m);
+  g.strokeStyle=css('--axis');g.lineWidth=1;g.beginPath();g.moveTo(X(-m),Y(0));g.lineTo(X(m),Y(0));g.moveTo(X(0),Y(-m));g.lineTo(X(0),Y(m));g.stroke();
+  g.strokeStyle=css('--x');g.lineWidth=2;g.beginPath();P.forEach((r,i)=>i?g.lineTo(X(r[a]),Y(r[b])):g.moveTo(X(r[a]),Y(r[b])));g.stroke();
+  const r=P[P.length-1];g.fillStyle=css('--ink');g.beginPath();g.arc(X(r[a]),Y(r[b]),5,0,7);g.fill();
+  const label=(s,side,x,y)=>{g.textAlign=side;g.lineWidth=4;g.strokeStyle=css('--card');g.strokeText(s,x,y);g.fillStyle=css('--ink2');g.fillText(s,x,y)};label(name(a),'right',X(m),Y(0)-6);label(name(b),'left',X(0)+6,Y(m)+10)}}
 async function poll(){try{const j=last=await api('/data?since='+since);
  for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ'))buzzUntil=Date.now()+500;if(j.recording&&r[2]!==null)ring.push(r)}
  if(D.length>1500)D.splice(0,D.length-1500);
- if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);azimuth(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT){$('con').hidden=up;$('dis').hidden=!up;if(up!=wasUp){$('help').open=!up;wasUp=up}}$('calmsg').textContent=/^calibrat(ing|ed)/.test(j.note)?j.note:'';$('tab_vibration').classList.toggle('unsaved',Object.values(ED).some(e=>e.dirty));$('tab_when').classList.toggle('unsaved',ddirty);$('tab_setup').classList.toggle('unsaved',handDirty);
+ if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));azimuth(j,m&&m.a);hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT){$('con').hidden=up;$('dis').hidden=!up;if(up!=wasUp){$('help').open=!up;wasUp=up}}$('calmsg').textContent=/^calibrat(ing|ed)/.test(j.note)?j.note:'';$('tab_vibration').classList.toggle('unsaved',Object.values(ED).some(e=>e.dirty));$('tab_when').classList.toggle('unsaved',ddirty);$('tab_setup').classList.toggle('unsaved',handDirty);
  $('status').textContent=j.status=='ok'?'✓ Receiving data':(j.want?'⚠ ':'')+j.status;recording=j.recording;$('note').textContent=j.note;
  if(!busy)$('btn').textContent=recording?'■ Stop recording':'● Start recording';
  if(recording){$('bar').value=j.elapsed;$('time').textContent=j.elapsed.toFixed(0)+' s'+(j.elapsed<45?' of 45 s, keep turning':': enough, you can stop')}
  const l=D.findLast(r=>r[2]!==null);if(l){$('vx').textContent=l[2];$('vy').textContent=l[3];$('vz').textContent=l[4];$('vf').textContent=(Math.hypot(l[2],l[3],l[4])/3000).toFixed(2)}
- $('buzz').className=Date.now()<buzzUntil?'on':'';strip();xy()}catch(e){$('status').textContent='⚠ '+STOPPED}setTimeout(poll,100)}
+ $('buzz').className=Date.now()<buzzUntil?'on':'';strip();planes()}catch(e){$('status').textContent='⚠ '+STOPPED}setTimeout(poll,100)}
 $('btn').onclick=async()=>{busy=true;try{if(!recording){ring=[];await post('/start');$('result').textContent='Recording…'}
  else{const s=await post('/stop');const o=$('result');o.textContent='';const add=t=>{const p=document.createElement('div');p.textContent=t;o.append(p)};
  if(s.error)add(s.error);else{add('Saved: '+s.file);add(`${s.seconds??0} s, ${s.samples} samples, about ${s.turns??0} turns, ${s.buzz} buzzes, ${s.problems} dropout messages`);if(s.range)for(const a in s.range)add(`${a}: ${s.range[a][0]} to ${s.range[a][1]}`)}$('time').textContent='Stopped'}}finally{busy=false}};
@@ -169,10 +171,10 @@ function hills(az,arrow){const X=a=>20+((a+90)%360+360)%360/360*960,hOf=(d,w,h)=
  for(let a=-90;a<=270;a+=2)p+=`${(20+(a+90)/360*960).toFixed(1)},${Y(a).toFixed(1)} `;
  let o=`<polygon points="20,150 ${p}980,150" fill="var(--x)" opacity=".14"/><polyline points="${p}" fill="none" stroke="var(--x)" stroke-width="2.5"/>`+[['W',-90],['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>`<text x="${20+(a+90)/360*960}" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text>`).join('');
  if(az!==null)o+=`<line x1="${X(az)}" x2="${X(az)}" y1="24" y2="150" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="5 5"/><text x="${Math.min(930,Math.max(70,X(az)))}" y="17" text-anchor="middle" font-size="15" fill="var(--ink2)">you face ${Math.round(az)%360}°</text>`;
- if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${Date.now()<buzzUntil?'var(--rec)':'var(--ink)'}"/>`;
+ if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${Date.now()<buzzUntil?'var(--rec)':'var(--x)'}"/>`;
  $('hills').innerHTML=o}
 // one section at a time; the address keeps it, for a reload
-const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();xy()};
+const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();planes()};
 TABS.forEach((b,i)=>{b.onclick=()=>{openTab(b);history.replaceState(null,'','#'+b.getAttribute('aria-controls'))};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=TABS[(i+d+TABS.length)%TABS.length];n.click();n.focus()}}});
 openTab(TABS.find(b=>'#'+b.getAttribute('aria-controls')==location.hash)||TABS[0]);
 ddraw();
@@ -184,8 +186,9 @@ const ED={};for(const w of['north','south']){const d=document.createElement('div
 <label>Repeats<input type="range" min="1" max="5" data-r="count" aria-label="${w} repeats"><span><input type="number" min="1" max="5" data-n="count" aria-label="${w} number of repeats"></span></label>
 <label class="tick"><input type="checkbox" data-adv>Advanced: draw the strength over time</label>
 <div data-curve hidden><svg viewBox="0 0 400 170" role="img" aria-label="${w} strength curve, drag to change"></svg>
-<div class="row" style="gap:8px"><small>Drag across the graph, or start from:</small>${Object.keys(PRESET).map(k=>`<button class="alt small" data-p="${k}">${k}</button>`).join('')}</div></div>
-<div class="row" style="gap:10px;margin-top:10px"><button class="alt small" data-save>Save</button><button class="alt small" data-try>Save and try</button><span data-msg role="status"></span></div>`;
+<div class="row" style="gap:8px"><small>Drag across the graph, or start from:</small>${Object.keys(PRESET).map(k=>`<button class="alt small" data-p="${k}">${k}</button>`).join('')}</div>
+<div class="row" style="gap:8px;margin-top:8px"><button class="alt small" data-move="5">▲ All up</button><button class="alt small" data-move="-5">▼ All down</button></div></div>
+<div class="row" style="gap:10px;margin-top:10px"><button class="alt small" data-save>Save</button><button class="alt small" data-only>Try</button><button class="alt small" data-try>Save and try</button><span data-msg role="status"></span></div>`;
  $('pats').append(d);const q=s=>d.querySelector(s),e=ED[w]={v:{ms:800,strength:100,count:1},curve:Array(POINTS).fill(100),adv:false,dirty:false,seen:'',busy:false};
  const svg=q('svg'),GX=i=>40+i*345/15,GY=v=>12+(100-v)*1.28;
  e.draw=()=>{for(const k of['ms','strength','count']){const n=q(`[data-n=${k}]`),r=q(`[data-r=${k}]`);if(document.activeElement!=n)n.value=e.v[k];r.value=e.v[k]}q('[data-adv]').checked=e.adv;q('[data-curve]').hidden=!e.adv;q('[data-basic]').hidden=e.adv;
@@ -193,26 +196,35 @@ const ED={};for(const w of['north','south']){const d=document.createElement('div
   svg.innerHTML=[0,50,100].map(v=>`<line x1="40" x2="385" y1="${GY(v)}" y2="${GY(v)}" stroke="var(--grid)"/><text x="34" y="${GY(v)+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${v}%</text>`).join('')+
    `<polygon points="${GX(0)},${GY(0)} ${pts} ${GX(15)},${GY(0)}" fill="var(--x)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--x)" stroke-width="2"/>`+e.curve.map((v,i)=>`<circle cx="${GX(i)}" cy="${GY(v)}" r="5" fill="var(--x)" stroke="var(--card)" stroke-width="2"/>`).join('')+
    [0,.5,1].map(f=>`<text x="${40+345*f}" y="162" text-anchor="${f==1?'end':f?'middle':'start'}" font-size="11" fill="var(--ink2)">${Math.round(e.v.ms*f)} ms</text>`).join('');
-  q('[data-save]').disabled=q('[data-try]').disabled=e.busy};
+  q('[data-save]').disabled=q('[data-only]').disabled=q('[data-try]').disabled=e.busy};
  const say=e.say=m=>q('[data-msg]').textContent=m,touch=()=>{e.dirty=true;say('Not saved yet');e.draw()};
  for(const a of['r','n'])d.querySelectorAll(`[data-${a}]`).forEach(x=>{x.oninput=()=>{if(x.value==='')return;e.v[x.dataset[a]]=Math.min(+x.max,Math.max(a=='n'?0:+x.min,Math.round(+x.value)));touch()};x.onchange=()=>{const k=x.dataset[a];e.v[k]=Math.min(+x.max,Math.max(+x.min,e.v[k]));x.value=e.v[k];e.draw()}});
  q('[data-adv]').onchange=x=>{e.adv=x.target.checked;touch()};d.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{e.curve=e.curve.map((_,i)=>Math.round(PRESET[b.dataset.p](i)));touch()});
- let last=null;const at=x=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(15,Math.round(((x.clientX-b.left)/b.width*400-40)/23))),v=Math.max(0,Math.min(100,Math.round(100-((x.clientY-b.top)/b.height*170-12)/1.28)));
+ // moves from the shape before the first press, so that points stopped at 0 or 100 % find their place again
+ const held=v=>Math.max(0,Math.min(100,v));d.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{if(e.moved!==e.curve){e.base=e.curve;e.shift=0}
+  const to=e.base.map(v=>held(v+e.shift+ +b.dataset.move));if(to.every((v,i)=>v==e.curve[i]))return;e.shift+=+b.dataset.move;e.moved=e.curve=to;touch()});
+ let last=null;const at=x=>{e.moved=null;const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(15,Math.round(((x.clientX-b.left)/b.width*400-40)/23))),v=Math.max(0,Math.min(100,Math.round(100-((x.clientY-b.top)/b.height*170-12)/1.28)));
   if(last){const n=Math.abs(i-last[0]);for(let k=1;k<n;k++){const j=last[0]+Math.sign(i-last[0])*k;e.curve[j]=Math.round(last[1]+(v-last[1])*k/n)}}e.curve[i]=v;last=[i,v];touch()};
  svg.onpointerdown=x=>{svg.setPointerCapture(x.pointerId);last=null;at(x)};svg.onpointermove=x=>{if(svg.hasPointerCapture(x.pointerId))at(x)};
  const save=async()=>{e.busy=true;e.draw();say('Saving…');try{const sent=JSON.stringify([e.v,e.adv&&e.curve]),a=await post('/pattern',JSON.stringify({which:w,...e.v,curve:e.adv?e.curve:null}));if(a.error){say('⚠ '+a.error);return false}if(sent==JSON.stringify([e.v,e.adv&&e.curve])){e.dirty=false;say('✓ Saved on the board')}return true}catch(x){say('⚠ '+STOPPED);return false}finally{e.busy=false;e.draw()}};
- q('[data-save]').onclick=save;q('[data-try]').onclick=async()=>{if(!await save())return;const n=reply[0],s=await send('buzz '+w);if(s.error){say('⚠ Not connected');return}for(let k=0;k<30&&reply[0]==n;k++)await wait(100);
-  say(reply[0]==n?'✓ Saved, but no answer to the test':reply[1]=='ok'?'✓ Saved and buzzing':'✓ Saved. To try it, finish the calibration first')};e.draw()}
+ // sends a test and waits for the answer of the board, or gives nothing
+ const test=async c=>{const n=reply[0],s=await send(c);if(s.error)return'not connected';for(let k=0;k<30&&reply[0]==n;k++)await wait(100);return reply[0]==n?'':reply[1]};
+ q('[data-save]').onclick=save;q('[data-try]').onclick=async()=>{if(!await save())return;const a=await test('buzz '+w);
+  say(a=='not connected'?'⚠ Not connected':!a?'✓ Saved, but no answer to the test':a=='ok'?'✓ Saved and buzzing':'✓ Saved. To try it, finish the calibration first')};
+ q('[data-only]').onclick=async()=>{e.busy=true;e.draw();try{const a=await test(`try ${e.v.ms} ${e.v.strength} ${e.v.count}`+(e.adv?' '+e.curve.map(v=>v.toString(16).padStart(2,'0')).join(''):''));
+  say(a=='ok'?'Buzzing'+(e.dirty?'. Not saved yet':''):a=='not connected'?'⚠ Not connected':!a?'⚠ No answer to the test':a.startsWith('commands')?'⚠ This board has an older program: press “Update the board” in Setup first':'⚠ Finish the calibration first')}catch(x){say('⚠ '+STOPPED)}finally{e.busy=false;e.draw()}};e.draw()}
 function patterns(j){if(!j.patterns)return;for(const w in ED){const e=ED[w],c=j.curves&&j.curves[w],s=JSON.stringify([j.patterns[w],c]);if(e.dirty||e.busy||s==e.seen)continue;e.seen=s;e.v={...j.patterns[w]};e.adv=!!c;if(c)e.curve=[...c];e.draw()}}
 document.querySelectorAll('.rose').forEach(g=>g.innerHTML=['N','E','S','W'].map((n,i)=>`<g transform="rotate(${i*90})"><text y="-41" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text></g>`).join(''));
 // The same sum as on the board, so that both always agree. rows: how many readings to average
 const measured=(j,rows)=>{const P=D.slice(-rows).filter(r=>r[2]!==null);if(!j.want||j.status!='ok'||j.calibrating||!P.length||!j.front||!j.side)return null;
  const B=[2,3,4].map(i=>P.reduce((s,r)=>s+r[i],0)/P.length);return{a:(Math.atan2(-dotp(B,j.side),dotp(B,j.front))*180/Math.PI+360)%360,up:dotp(B,crossed(j.side,j.front))/Math.hypot(...B)}};
-function azimuth(j){const m=measured(j,8);let msg='',a=null;
+// The number is averaged over 8 readings. The drawings use quick, as little averaged as the ball, or it would seem to run ahead
+function azimuth(j,quick){const m=measured(j,8);let msg='',a=null;
  if(!j.want||j.status!='ok')msg='No readings';else if(j.calibrating)msg='Available once the calibration is finished';else if(!j.front||!j.side)msg='Waiting for the board’s settings';else if(!m)msg='No readings';
- else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;msg=m.up>0?'East and west are swapped: see “Setup”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
+ else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;quick=quick??a;msg=m.up>0?'East and west are swapped: see “Setup”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
  $('flipped').hidden=!(m&&m.up>=.6); // the field points down here
- const n=a===null?null:Math.round(a)%360;$('az').textContent=n===null?'–':n+'° '+['N','NE','E','SE','S','SW','W','NW'][Math.round(n/45)%8];$('azmsg').textContent=msg;$('rose').setAttribute('transform',`rotate(${n===null?0:-a})`);$('rose').setAttribute('opacity',n===null?.3:1);$('needle').setAttribute('transform',`rotate(${n===null?0:a})`);$('needle').setAttribute('opacity',n===null?.3:1)}
+ const n=a===null?null:Math.round(a)%360;$('az').textContent=n===null?'–':n+'° '+['N','NE','E','SE','S','SW','W','NW'][Math.round(n/45)%8];$('azmsg').textContent=msg;$('rose').setAttribute('transform',`rotate(${n===null?0:-quick})`);$('rose').setAttribute('opacity',n===null?.3:1);$('needle').setAttribute('transform',`rotate(${n===null?0:quick})`);$('needle').setAttribute('opacity',n===null?.3:1);
+ const ball=n!==null&&j.arrow!==null&&j.arrow!==undefined;document.querySelectorAll('.ball').forEach((b,i)=>{b.setAttribute('visibility',ball?'visible':'hidden');b.setAttribute('fill',Date.now()<buzzUntil?'var(--rec)':'var(--x)');if(ball)b.setAttribute('transform',`rotate(${j.arrow-(i?quick:0)})`)})}
 $('flip').onclick=async()=>{if(!last||!last.front||!last.side)return;const u=crossed(last.side,last.front),s=await send('axes '+[...last.front,...u.map(x=>-x)].map(x=>Math.round(1000*x)).join(' '));if(s.error)$('hmsg').textContent='⚠ '+s.error;else handDirty=false};
 $('cal').onclick=()=>send('calibrate');
 $('cmd').onsubmit=e=>{e.preventDefault();if($('line').value)send($('line').value);$('line').select()};

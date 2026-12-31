@@ -259,6 +259,8 @@ def handle(s):
         if len(found) == 2:
             state["curves"] = {n: None if c == "off" else list(bytes.fromhex(c)) for n, c in found.items()}
     elif text.startswith("# "):
+        if text.startswith("# commands"):  # unknown command
+            state["reply"] = [state["reply"][0] + 1, text[2:]]
         state["note"] = text[2:]
         axes = re.search(r"front (\S+) (\S+) (\S+), side (\S+) (\S+) (\S+)", text)
         pulses = re.findall(r"(north|south) (\d+) ms (\d+)% x(\d+)", text)

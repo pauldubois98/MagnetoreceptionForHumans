@@ -17,7 +17,8 @@
 //   curve north|south <32 hex digits>    strength over the length of the buzz: 16 values,
 //                                        00 to 64 (100 %). Setting a strength removes it
 //   curve north|south off                back to a constant strength
-//   buzz north|south                     try a buzz now
+//   buzz north|south                     try a saved buzz now
+//   try <ms> <strength %> <count> [32 hex digits]   try a buzz without saving it
 //   orient <front> <up>                  sensor axes, for example: orient +z +x
 //   detect <10 numbers>                  when to buzz, see "Hills" below: north width,
 //                                        north height, south width, south height, speed,
@@ -78,6 +79,10 @@ struct Curves
   uint8_t level[2][POINTS];  // percent
   uint16_t sum;
 } curves;
+// The buzz being tried: never saved
+Pattern trial;
+bool trialCurve;
+uint8_t trialLevel[POINTS];
 const uint16_t CURVES_MAGIC = 0xC5E1;
 const int CURVES_ADDR = 128;
 
@@ -302,21 +307,29 @@ void stopBuzz()
   playing = 0;
 }
 
+// The strength curve of a buzz, or 0 if its strength is constant
+const uint8_t *curveOf(const Pattern &p)
+{
+  if (&p == &trial) return trialCurve ? trialLevel : 0;
+  uint8_t south = &p == &set.south;
+  return curves.on[south] ? curves.level[south] : 0;
+}
+
 // Strength at t ms after the start of a pulse, on the straight lines between the points
 uint8_t strengthAt(const Pattern &p, unsigned long t)
 {
-  uint8_t south = &p == &set.south;
-  if (!curves.on[south]) return p.strength;
+  const uint8_t *level = curveOf(p);
+  if (!level) return p.strength;
   unsigned long x = min(t, (unsigned long)p.ms) * (POINTS - 1) * 256 / p.ms;
   uint8_t i = x / 256, part = x % 256;
-  if (i >= POINTS - 1) return curves.level[south][POINTS - 1];
-  int from = curves.level[south][i], to = curves.level[south][i + 1];
+  if (i >= POINTS - 1) return level[POINTS - 1];
+  int from = level[i], to = level[i + 1];
   return from + (to - from) * part / 256;
 }
 
 void startBuzz(const Pattern &p)
 {
-  if (!p.ms || !p.count || (!p.strength && !curves.on[&p == &set.south])) return;
+  if (!p.ms || !p.count || (!p.strength && !curveOf(p))) return;
   playing = &p;
   pulsesLeft = p.count;
   pulseOn = true;
@@ -689,21 +702,25 @@ void setDetect()
 
 int8_t hexDigit(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1; }
 
+// Reads 16 values of two hex digits, 0 to 100 each
+bool readLevels(const char *b, uint8_t *level)
+{
+  if (strlen(b) != 2 * POINTS) return false;
+  for (uint8_t i = 0; i < POINTS; i++)
+  {
+    int8_t h = hexDigit(b[2 * i]), l = hexDigit(b[2 * i + 1]);
+    if (h < 0 || l < 0 || h * 16 + l > 100) return false;
+    level[i] = h * 16 + l;
+  }
+  return true;
+}
+
 void setCurve()
 {
   char *a = strtok(0, " "), *b = strtok(0, " ");
   uint8_t level[POINTS];
   bool ok = a && b && (!strcmp(a, "north") || !strcmp(a, "south")), off = ok && !strcmp(b, "off");
-  if (ok && !off)
-  {
-    ok = strlen(b) == 2 * POINTS;
-    for (uint8_t i = 0; ok && i < POINTS; i++)
-    {
-      int8_t h = hexDigit(b[2 * i]), l = hexDigit(b[2 * i + 1]);
-      ok = h >= 0 && l >= 0 && h * 16 + l <= 100;
-      level[i] = h * 16 + l;
-    }
-  }
+  if (ok && !off) ok = readLevels(b, level);
   if (!ok) { out.println(F("# use: curve north|south <32 hex digits, 00 to 64 each>, or off")); return; }
   stopBuzz();
   uint8_t s = *a == 's';
@@ -711,6 +728,22 @@ void setCurve()
   curves.on[s] = !off;
   saveCurves();
   show();
+}
+
+void tryBuzz()
+{
+  char *a = strtok(0, " "), *b = strtok(0, " "), *c = strtok(0, " "), *d = strtok(0, " ");
+  uint8_t level[POINTS];
+  if (!c || (d && !readLevels(d, level))) { out.println(F("# use: try <ms> <strength %> <count> [32 hex digits, 00 to 64 each]")); return; }
+  if (calibrating) { out.println(F("# finish calibrating first")); return; }
+  stopBuzz();
+  trial.ms = constrain(atoi(a), 0, 3000);
+  trial.strength = constrain(atoi(b), 0, 100);
+  trial.count = constrain(atoi(c), 1, 5);
+  trialCurve = d;
+  if (d) memcpy(trialLevel, level, POINTS);
+  startBuzz(trial);
+  out.println(F("# ok"));
 }
 
 // Restarts into our own bootloader, which then waits for a new program. The original
@@ -743,6 +776,7 @@ void command(char *line)
     if (calibrating) out.println(F("# finish calibrating first"));
     else { stopBuzz(); startBuzz(a && *a == 's' ? set.south : set.north); out.println(F("# ok")); }
   }
+  else if (!strcmp(w, "try")) tryBuzz();
   else if (!strcmp(w, "stream"))
   {
     char *a = strtok(0, " ");
@@ -768,7 +802,7 @@ void command(char *line)
     else out.println(F("# use: axes <front x y z> <up x y z>, in thousandths"));
   }
   else if (!strcmp(w, "update")) update();
-  else out.println(F("# commands: north/south <ms> <%> <count>, curve, detect, buzz north|south, orient, calibrate, stream on|off, show, defaults, update"));
+  else out.println(F("# commands: north/south <ms> <%> <count>, curve, detect, buzz north|south, try, orient, calibrate, stream on|off, show, defaults, update"));
 }
 
 void readCommands(Stream &port, char *line, uint8_t &n, bool &stream)
