@@ -28,8 +28,9 @@ import board_update
 
 WEB = 8765
 PROJECT = Path(__file__).resolve().parent.parent
-FIRMWARE = PROJECT / "firmware" / "firmware_nano.hex"
-RECOMMENDED = Path(__file__).resolve().parent / "recommended_settings.json"
+PAGE = PROJECT / "docs"  # shared with the phone version, where docs/board.js does the work of this file
+FIRMWARE = PAGE / "firmware_nano.hex"
+RECOMMENDED = PAGE / "recommended_settings.json"
 OUT = PROJECT / "recordings"
 LINE = re.compile(r"X: (-?\d+) Y: (-?\d+) Z: (-?\d+)(?: A: (-?\d+))?")
 lock = threading.Lock()
@@ -676,8 +677,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/":
-            start = recommended().get("detection") or {k: low for k, (low, _) in DETECT.items()}
-            return self.send(PAGE.replace("__DETECT__", json.dumps(start)), "text/html")
+            return self.send((PAGE / "index.html").read_text(encoding="utf-8"), "text/html")
+        if u.path == "/board.js":
+            return self.send(Path(__file__).with_name("server.js").read_text(encoding="utf-8"), "text/javascript")
         if u.path == "/settings":
             return self.send(export_settings())
         if u.path == "/recommended":
@@ -781,8 +783,6 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({"file": "recordings/" + f.name, **summarise(rec)})
         self.send_error(404)
 
-
-PAGE = (Path(__file__).resolve().parent / "page.html").read_text(encoding="utf-8")
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", WEB), Handler)

@@ -1,193 +1,194 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Compass for humans</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compass connection test</title>
 <style>
-:root{color-scheme:light dark;--bg:#f7f7f7;--card:#fff;--ink:#1a1a1a;--dim:#666;--line:#ccc;--go:#1f6feb;--north:#d33}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#212121;--ink:#eee;--dim:#aaa;--line:#444;--go:#3b82f6;--north:#ff6b6b}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0 auto;padding:16px;max-width:520px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-h1{font-size:22px;margin:4px 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-button{flex:1 1 120px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:600 16px system-ui,sans-serif}
-button.main{background:var(--go);border-color:var(--go);color:#fff}
-button:disabled{opacity:.4}
-#status{font-weight:600;margin:0 0 12px}
-#az{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-svg{display:block;width:min(240px,70vw);margin:0 auto}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-pre{margin:0 0 10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
-.dim{color:var(--dim);font-size:14px}ol{padding-left:22px;margin:0}
-</style>
-</head>
-<body>
-<h1>Compass connection test</h1>
-<div class="card">
-  <p id="status" role="status">Not connected</p>
-  <div class="row"><button class="main" id="connect">Connect</button><button id="disconnect" disabled>Disconnect</button></div>
-</div>
-<div class="card" id="help">
-  <ol>
-    <li>Switch the compass on, and disconnect it from any computer.</li>
-    <li>Pair the Bluetooth module (HC-05 or HC-06) in the phone's Bluetooth settings. The PIN is usually 1234.</li>
-    <li>Press Connect and choose the module. If Chrome asks to find nearby devices, allow it.</li>
-  </ol>
-  <p class="dim"><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Check that Bluetooth is on, close Chrome completely, then try again. It is normal that the Bluetooth settings only say “paired” or “saved”.</p>
-</div>
-<div class="card">
-  <svg viewBox="-60 -60 120 120" role="img" aria-label="Compass">
-    <circle r="56" fill="none" stroke="var(--line)" stroke-width="2"/>
-    <g font-size="12" font-weight="700" text-anchor="middle" fill="var(--dim)"><text y="-41" fill="var(--north)">N</text><text x="46" y="4">E</text><text y="50">S</text><text x="-46" y="4">W</text></g>
-    <path id="needle" d="M0-34 9 14 0 7-9 14Z" fill="var(--ink)" opacity=".25"/>
-  </svg>
-  <div id="az">–</div>
-  <div class="row"><button data-send="buzz north" disabled>Buzz north</button><button data-send="buzz south" disabled>Buzz south</button></div>
-</div>
-<div class="card">
-  <dl><dt>Field X, Y, Z</dt><dd id="xyz">–</dd><dt>Readings per second</dt><dd id="rate">–</dd><dt>Longest gap</dt><dd id="gap">–</dd></dl>
-</div>
-<div class="card">
-  <pre id="log" aria-label="Messages"></pre>
-  <button id="copy">Copy the messages</button>
-</div>
-<p class="dim">Everything stays between this device and the compass: this page sends nothing to the internet.</p>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--x:#257de0;--y:#f47230;--z:#00b894;--rec:#dc3c3d}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--x:#338ced;--y:#e76624;--z:#00a888}}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:1150px;margin:auto;display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px}.wide{grid-column:1/-1}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}small,.dim{color:var(--ink2)}
+[hidden]{display:none!important}.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.num b{display:block;font-size:32px;font-variant-numeric:tabular-nums;min-width:105px}
+i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+button{font:600 17px system-ui;padding:12px 22px;border-radius:8px;border:0;background:var(--rec);color:#fff;cursor:pointer}
+#buzz{padding:8px 16px;border-radius:8px;border:2px solid var(--axis);color:var(--ink2);font-weight:700}#buzz.on{background:var(--ink);color:var(--card)}
+figure{margin:0;text-align:center}figcaption{font-size:13px;color:var(--ink2)}.dial{width:120px;height:120px}.pats{display:grid;gap:14px 30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.pat label{display:grid;grid-template-columns:75px 1fr 112px;gap:10px;align-items:center;margin:8px 0}.pat label.tick{display:flex}
+.pat label>span{white-space:nowrap}#hand input{width:75px;padding:7px}#hills{width:100%;height:auto;display:block}.pat .help{color:var(--ink2);font-size:13px;margin:-4px 0 10px 85px}.pat.wideLabel label{grid-template-columns:120px 1fr 112px}.pat.wideLabel .help{margin-left:130px}.pat input[type=number]{width:80px;padding:7px}.pat input[type=range]{width:100%;padding:0;accent-color:var(--x)}.pat svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block}.small{font-size:14px;padding:7px 12px}.pat h2{margin-top:4px}[hidden]{display:none!important}
+canvas{width:100%;display:block}#strip{height:340px}#xy{height:340px}
+progress{width:200px;height:12px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+ol{padding-left:22px;margin:8px 0}details p{margin:8px 0 0}summary{cursor:pointer}
+@media(max-width:600px){body{padding:10px}main{gap:10px}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.dial{width:104px;height:104px}#strip,#xy{height:240px}
+.pats{grid-template-columns:minmax(0,1fr)}.pat label,.pat.wideLabel label{grid-template-columns:84px minmax(0,1fr) 108px;gap:8px;min-height:40px}.pat .help,.pat.wideLabel .help{margin:0 0 8px}.small{padding:11px 14px}
+#hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px;width:100%}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
+select{font:15px system-ui;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink);max-width:100%}button:disabled{opacity:.45;cursor:default}
+input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink)}.alt{background:var(--card);color:var(--ink);border:2px solid var(--axis)}
+</style><main>
+<div class="card wide row"><h1>Compass for humans</h1><span id="status" role="status">connecting</span></div>
+<div class="card wide"><div class="row" style="gap:12px"><label class="pc">Device <select id="dev"></select></label><button id="scan" class="alt pc">Refresh list</button><button id="con" class="alt">Connect</button><button id="dis" class="alt">Disconnect</button><button id="other" class="alt direct">Other device</button><span id="devmsg" role="status"></span></div>
+<details id="help" class="direct" open style="margin-top:12px"><summary>How to connect</summary><ol>
+<li>Switch the compass on, and disconnect it from any other device: it accepts one connection at a time.</li>
+<li>Pair the Bluetooth module (HC-05 or HC-06) in the Bluetooth settings. The PIN is usually 1234. It is normal that the settings then only say “paired” or “saved”.</li>
+<li>Press Connect and choose the module. If Chrome asks to find nearby devices, allow it.</li></ol>
+<p><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Then press “Force stop” there, open Chrome again and retry: Chrome only looks for paired devices when it starts.</p>
+<p><b>No answer?</b> Switch the compass off for 5 seconds, then on, and stay close to it.</p>
+<p class="dim">Everything stays between this device and the compass: the page sends nothing to the internet.</p></details></div>
+<div class="card wide row"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>North fixed</figcaption></figure>
+<figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>You fixed</figcaption></figure>
+<div class="num">You are facing<b id="az">–</b></div><span id="azmsg" class="dim"></span></div>
+<div class="card wide"><h2>Vibration <small>one buzz each time you turn to face north or south</small></h2><div class="pats" id="pats"></div></div>
+<div class="card wide row">
+<div class="num"><i style="background:var(--x)"></i>X<b id="vx">–</b></div><div class="num"><i style="background:var(--y)"></i>Y<b id="vy">–</b></div><div class="num"><i style="background:var(--z)"></i>Z<b id="vz">–</b></div>
+<div class="num">Field (gauss)<b id="vf">–</b></div><div id="buzz">BUZZ</div></div>
+<div class="card wide row"><button id="cal" class="alt">Recalibrate</button><form id="cmd"><input id="line" maxlength="62" aria-label="Command" placeholder="north 800 100 1"> <button id="send" class="alt">Send</button></form><span id="note" role="status"></span></div>
+<div class="card wide"><h2>When to buzz <small>the arrow is pulled towards where you face, and buzzes when it gets over a hill</small></h2>
+<svg id="hills" viewBox="0 0 1000 190" role="img" aria-label="Hills at north and south with the arrow"></svg>
+<p class="dim" id="frozen" role="status" style="margin:0 0 10px;min-height:1.4em"></p><div class="pats" id="det"></div><div class="row" style="gap:10px;margin-top:10px"><button class="alt small" id="dsave">Save</button><button class="alt small" id="dreset">Recommended values</button><span id="dmsg" role="status"></span></div></div>
+<div class="card wide"><h2>Set the direction <small>after moving the box on your belt, or recalibrating</small></h2>
+<div class="row"><button id="fn" class="alt">1. I'm facing north</button><button id="fs" class="alt">2. Turn 360°</button><span>Forward: <b id="front">–</b> &nbsp; Up: <b id="up">–</b></span></div>
+<p id="facemsg" role="status" style="margin:10px 0 0">Step 1 finds which side of the box is the front: hold it as worn, facing roughly north, then roll it one full turn around the north direction. Step 2 finds exactly where up is: wear the box and turn once on the spot.</p>
+<div id="flipped" class="row" style="margin-top:10px" hidden><span>⚠ The box is upside down compared with “Up”, so east and west are swapped. If this is how you wear it:</span> <button class="alt small" id="flip">Swap up and down</button></div>
+<details style="margin-top:10px"><summary>Set it by hand</summary><div class="row" id="hand" style="margin-top:10px;gap:14px"><label>Forward <select id="hf"></select></label><label>Up <select id="hu"></select></label><label>Top leans forward <input type="number" id="ha" min="-45" max="45" value="0"> °</label><label>Top leans right <input type="number" id="hb" min="-45" max="45" value="0"> °</label><button class="alt small" id="hs">Save</button><span id="hmsg" role="status"></span></div><p class="dim" style="margin:8px 0 0">Forward and up are directions printed on the sensor. Use negative numbers for leaning back or left.</p></details></div>
+
+<div class="card wide row"><button id="btn">● Start recording</button><progress id="bar" max="45" value="0"></progress><span id="time">Target: 45 s, 3 or 4 slow full circles, sensor flat</span></div>
+<div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
+<div class="card"><h2>X against Y <small>should draw a ring</small></h2><canvas id="xy"></canvas></div>
+<div class="card wide" id="result"><span class="dim">The result appears here when you stop recording.</span></div>
+<div class="card wide"><h2>Settings file <small>vibrations, when to buzz, and direction</small></h2>
+<div class="row" style="gap:10px"><button class="alt small" id="sexport">Export to a file</button><button class="alt small" id="simport">Load from a file…</button><button class="alt small" id="srec">Load recommended settings</button><input type="file" id="sfile" accept=".json,application/json" aria-label="Settings file" hidden><span id="smsg" role="status"></span></div>
+<p class="dim" style="margin:8px 0 0">Export takes what is saved on the board. Loading saves to the board at once. The recommended settings come from <code>recommended_settings.json</code>, in the <code>docs</code> folder of the project.</p></div>
+<div class="card wide row"><button id="upd" class="alt">Update the board</button><span id="updmsg" role="status">Sends the latest version of the program over the current connection.</span></div>
+</main>
+<script src="board.js"></script>
 <script>
-'use strict';
-const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
-const READING = /^X: (-?\d+) Y: (-?\d+) Z: (-?\d+)(?: A: (-?\d+))?$/;
-const ANDROID = /Android/.test(navigator.userAgent);
-const BLUETOOTH = {allowedBluetoothServiceClassIds: [0x1101], filters: [{bluetoothServiceClassId: 0x1101}]};
-const lines = [];
-let port = null, reader = null, writing = Promise.resolve(), closing = false;
-let front = null, side = null, times = [], last = 0, gap = 0, seen = 0;
-
-function log(text) {
-  lines.push(new Date().toTimeString().slice(0, 8) + ' ' + text);
-  if (lines.length > 200) lines.shift();
-  $('log').textContent = lines.join('\n');
-  $('log').scrollTop = $('log').scrollHeight;
-}
-function status(text) { $('status').textContent = text; log(text); }
-function buttons(on) {
-  $('connect').disabled = on || !('serial' in navigator);
-  $('disconnect').disabled = !on;
-  document.querySelectorAll('[data-send]').forEach(b => b.disabled = !on);
-  $('help').hidden = on;
-}
-
-// One at a time: the port has a single writer
-function send(text) {
-  writing = writing.then(async () => {
-    if (!port || !port.writable) return;
-    const w = port.writable.getWriter();
-    try { await w.write(new TextEncoder().encode(text + '\n')); } finally { w.releaseLock(); }
-  }).catch(e => log('Could not send: ' + e.message));
-  return writing;
-}
-
-function handle(line) {
-  const m = READING.exec(line);
-  if (!m) {
-    log('< ' + line);
-    const a = /front (\S+) (\S+) (\S+), side (\S+) (\S+) (\S+)/.exec(line);
-    if (a) { const v = a.slice(1).map(Number); front = v.slice(0, 3); side = v.slice(3); }
-    return;
-  }
-  const now = performance.now(), b = m.slice(1, 4).map(Number), dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
-  if (!seen++) status('Connected, receiving readings');
-  else gap = Math.max(gap, now - last);
-  last = now;
-  times.push(now);
-  while (now - times[0] > 5000) times.shift();
-  $('xyz').textContent = b.join(', ');
-  $('rate').textContent = times.length > 5 ? ((times.length - 1) * 1000 / (now - times[0])).toFixed(1) : '–';
-  $('gap').textContent = (gap / 1000).toFixed(2) + ' s';
-  if (!front) return;
-  // The same sum as on the board
-  const az = Math.round(Math.atan2(-dot(b, side), dot(b, front)) * 180 / Math.PI + 360) % 360;
-  $('az').textContent = az + '°';
-  $('needle').setAttribute('transform', `rotate(${az})`);
-  $('needle').setAttribute('opacity', 1);
-}
-
-async function connect() {
-  $('connect').disabled = true;
-  try {
-    // On Android, Chrome only asks for its Bluetooth permission if the page wants nothing but
-    // Bluetooth, and says so in both lists; otherwise the choice can be empty without a word.
-    port = await navigator.serial.requestPort(ANDROID ? BLUETOOTH : {});
-  } catch (e) {
-    status(e.name === 'NotFoundError' ? 'No device chosen. If the list was empty, see the help below.' : 'Could not list devices: ' + e.message);
-    port = null;
-    return buttons(false);
-  }
-  status('Connecting…');
-  try {
-    await port.open({baudRate: 9600});
-  } catch (e) {
-    status('Could not connect: ' + e.message.replace(/\.$/, '') + '. Is it switched on, and disconnected from the computer?');
-    port = null;
-    return buttons(false);
-  }
-  closing = false; seen = gap = 0; times = []; front = side = null;
-  buttons(true);
-  status('Connected, waiting for readings…');
-  send('\nstream on\nshow');
-  // The board switches its Bluetooth pin off after 2 minutes without a command
-  const alive = setInterval(() => send(''), 30000);
-  const silent = setInterval(() => { if (!seen || performance.now() - last > 3000) send('\nstream on\nshow'); }, 4000);
-  let buffer = '', reason = '';
-  const decoder = new TextDecoder();
-  while (port.readable && !closing) {
-    reader = port.readable.getReader();
-    try {
-      for (;;) {
-        const {value, done} = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, {stream: true});
-        const parts = buffer.split('\n');
-        buffer = parts.pop().slice(-500);
-        for (const p of parts) if (p.trim()) handle(p.trim());
-      }
-    } catch (e) {
-      reason = e.message;
-      log('Reading stopped: ' + e.message);
-      await wait(200);
-    } finally {
-      reader.releaseLock();
-      reader = null;
-    }
-  }
-  clearInterval(alive); clearInterval(silent);
-  await writing;
-  try { await port.close(); } catch (e) { log('Closing: ' + e.message); }
-  port = null;
-  $('needle').setAttribute('opacity', .25);
-  $('az').textContent = '–';
-  status(closing ? 'Disconnected' : 'Connection lost' + (reason ? ': ' + reason : ''));
-  buttons(false);
-}
-
-async function disconnect() {
-  $('disconnect').disabled = true;
-  await send('\nstream off');
-  closing = true;
-  if (reader) await reader.cancel().catch(() => {});
-}
-
-$('connect').onclick = connect;
-$('disconnect').onclick = disconnect;
-document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => { log('> ' + b.dataset.send); send(b.dataset.send); });
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(navigator.userAgent + '\n' + lines.join('\n')); $('copy').textContent = 'Copied'; }
-  catch (e) { $('copy').textContent = 'Could not copy'; }
-  setTimeout(() => $('copy').textContent = 'Copy the messages', 1500);
-};
-buttons(false);
-if (!('serial' in navigator)) status(isSecureContext ? 'This browser cannot connect. Use an up-to-date Chrome on Android, or Chrome or Edge on a computer.' : 'This page must be opened through https.');
-</script>
-</body>
-</html>
+const $=i=>document.getElementById(i),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let D=[],since=0,recording=false,hover=null,buzzUntil=0,ring=[],busy=false,reply=[0,""],current="",up=false,wasUp=null,choosing=false,last=null;
+function ctx(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=w*r||c.height!=h*r){c.width=w*r;c.height=h*r}
+ const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui';return[g,w,h]}
+function step(span){const p=10**Math.floor(Math.log10(span/4));return[1,2,5,10].map(k=>k*p).find(s=>span/s<=5)}
+function strip(){const[g,w,h]=ctx($('strip')),L=52,R=24,T=8,B=24;if(!D.length)return;
+ const t1=D[D.length-1][1],t0=t1-20,P=D.filter(r=>r[1]>=t0);const v=P.filter(r=>r[2]!==null).flatMap(r=>[r[2],r[3],r[4]]).concat(0);
+ let lo=Math.min(...v),hi=Math.max(...v);const pad=Math.max(50,(hi-lo)*.08);lo-=pad;hi+=pad;
+ const X=t=>L+(t-t0)/20*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(h-T-B);const s=step(hi-lo);g.lineWidth=1;g.fillStyle=css('--ink2');
+ for(let q=Math.ceil(lo/s)*s;q<=hi;q+=s){g.strokeStyle=css(Math.abs(q)<1e-6?'--ink2':'--grid');g.beginPath();g.moveTo(L,Y(q));g.lineTo(w-R,Y(q));g.stroke();g.textAlign='right';g.fillText(Math.round(q),L-6,Y(q)+4)}
+ g.textAlign='center';for(let k=0;k<=20;k+=5)g.fillText(k==20?'now':'-'+(20-k)+' s',X(t0+k),h-6);
+ g.strokeStyle=css('--axis');for(const r of P)if(r[5].startsWith('BUZZ')){g.setLineDash([4,4]);g.beginPath();g.moveTo(X(r[1]),T);g.lineTo(X(r[1]),h-B);g.stroke();g.setLineDash([])}
+ g.lineWidth=2;g.textAlign='left';[['--x',2,'X'],['--y',3,'Y'],['--z',4,'Z']].forEach(([c,i,n])=>{g.strokeStyle=css(c);g.beginPath();let up=true,last;
+  for(const r of P){if(r[2]===null){if(!r[5].startsWith('BUZZ'))up=true;continue}up?g.moveTo(X(r[1]),Y(r[i])):g.lineTo(X(r[1]),Y(r[i]));up=false;last=r}g.stroke();if(last){g.fillStyle=css('--ink');g.fillText(n,w-R+6,Y(last[i])+4)}});
+ if(hover!==null){const t=t0+(hover-L)/(w-L-R)*20;const q=P.filter(r=>r[2]!==null);if(q.length){const r=q.reduce((a,b)=>Math.abs(b[1]-t)<Math.abs(a[1]-t)?b:a);g.lineWidth=1;g.strokeStyle=css('--ink2');g.beginPath();g.moveTo(X(r[1]),T);g.lineTo(X(r[1]),h-B);g.stroke();$('tip').textContent=`X ${r[2]}  Y ${r[3]}  Z ${r[4]}`}}
+ else $('tip').textContent='dashed line = buzz'}
+function xy(){const[g,w,h]=ctx($('xy')),P=(ring.length?ring:D.filter(r=>r[2]!==null));if(!P.length)return;
+ const m=Math.max(300,...P.map(r=>Math.max(Math.abs(r[2]),Math.abs(r[3]))))*1.1,k=(Math.min(w,h)/2-14)/m,X=q=>w/2+q*k,Y=q=>h/2-q*k;
+ g.strokeStyle=css('--axis');g.beginPath();g.moveTo(X(-m),Y(0));g.lineTo(X(m),Y(0));g.moveTo(X(0),Y(-m));g.lineTo(X(0),Y(m));g.stroke();
+ g.fillStyle=css('--ink2');g.textAlign='right';g.fillText('X +'+Math.round(m),X(m),Y(0)-6);g.textAlign='left';g.fillText('Y +'+Math.round(m),X(0)+6,Y(m)+10);
+ g.strokeStyle=css('--x');g.lineWidth=2;g.beginPath();P.forEach((r,i)=>i?g.lineTo(X(r[2]),Y(r[3])):g.moveTo(X(r[2]),Y(r[3])));g.stroke();
+ const r=P[P.length-1];g.fillStyle=css('--ink');g.beginPath();g.arc(X(r[2]),Y(r[3]),5,0,7);g.fill()}
+async function poll(){try{const j=last=await api('/data?since='+since);
+ for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ'))buzzUntil=Date.now()+500;if(j.recording&&r[2]!==null)ring.push(r)}
+ if(D.length>1500)D.splice(0,D.length-1500);
+ if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);azimuth(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT&&up!=wasUp){$('help').open=!up;wasUp=up}
+ $('status').textContent=j.status=='ok'?'✓ Receiving data':(j.want?'⚠ ':'')+j.status;recording=j.recording;$('note').textContent=j.note;
+ if(!busy)$('btn').textContent=recording?'■ Stop recording':'● Start recording';
+ if(recording){$('bar').value=j.elapsed;$('time').textContent=j.elapsed.toFixed(0)+' s'+(j.elapsed<45?' of 45 s, keep turning':': enough, you can stop')}
+ const l=D.findLast(r=>r[2]!==null);if(l){$('vx').textContent=l[2];$('vy').textContent=l[3];$('vz').textContent=l[4];$('vf').textContent=(Math.hypot(l[2],l[3],l[4])/3000).toFixed(2)}
+ $('buzz').className=Date.now()<buzzUntil?'on':'';strip();xy()}catch(e){$('status').textContent='⚠ '+STOPPED}setTimeout(poll,100)}
+$('btn').onclick=async()=>{busy=true;try{if(!recording){ring=[];await post('/start');$('result').textContent='Recording…'}
+ else{const s=await post('/stop');const o=$('result');o.textContent='';const add=t=>{const p=document.createElement('div');p.textContent=t;o.append(p)};
+ if(s.error)add(s.error);else{add('Saved: '+s.file);add(`${s.seconds??0} s, ${s.samples} samples, about ${s.turns??0} turns, ${s.buzz} buzzes, ${s.problems} dropout messages`);if(s.range)for(const a in s.range)add(`${a}: ${s.range[a][0]} to ${s.range[a][1]}`)}$('time').textContent='Stopped'}}finally{busy=false}};
+const post=(u,b='')=>api(u,b),send=t=>post('/command',t),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function list(){$('scan').disabled=true;try{const keep=$('dev').value,L=await api('/devices');$('dev').replaceChildren(...L.map(d=>new Option(d.name,d.port)));
+ const pick=[keep,current].find(p=>p&&L.some(d=>d.port==p));if(pick)$('dev').value=pick;$('devmsg').textContent=L.length?'':'No device found: plug in the USB, or pair the module in the Bluetooth settings'}finally{$('scan').disabled=false}}
+$('upd').onclick=async()=>{const a=await post('/update');if(a.error)$('updmsg').textContent='⚠ '+a.error};$('scan').onclick=list;$('dis').onclick=()=>post('/disconnect');
+const link=async p=>{if(DIRECT?p=='other':p!=current){D=[];ring=[]}choosing=true;$('devmsg').textContent='';try{const a=await post('/connect',p);$('devmsg').textContent=a.error?'⚠ '+a.error:''}finally{choosing=false}};
+$('con').onclick=()=>link($('dev').value);$('other').onclick=()=>link('other');document.querySelectorAll(DIRECT?'.pc':'.direct').forEach(e=>e.hidden=true);
+const crossed=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+function axisName(f){if(!f)return'–';const i=[0,1,2].reduce((a,b)=>Math.abs(f[b])>Math.abs(f[a])?b:a),lean=Math.round(Math.acos(Math.min(1,Math.abs(f[i])/Math.hypot(...f)))*180/Math.PI);return(f[i]>0?'+':'−')+'XYZ'[i]+(lean?`, leaning ${lean}°`:'')}
+async function learn(step){const m=$('facemsg'),count=async(n,text)=>{for(let k=n;k>0;k--){m.textContent=text+k;await wait(1000)}};$('fn').disabled=$('fs').disabled=true;try{
+ if(step=='north'){await count(5,'Hold the box as worn, facing north, and keep still: ');m.textContent='Keep still…';await wait(1200);await count(12,'Now roll it sideways a full turn, still pointing north: ')}
+ else{await count(5,'Wear the box and stand upright. The turn starts in: ');await count(20,'Turn slowly on the spot, one full turn, upright: ')}
+ const a=await post('/learn',step);m.textContent=a.error?'⚠ '+a.error:step=='north'?'✓ Front saved. Now put the box on and do step 2, to find exactly where up is.':'✓ Saved. The compass now takes the lean of the box into account.'}
+ catch(e){m.textContent='⚠ '+STOPPED}finally{$('fn').disabled=$('fs').disabled=false}}
+const AXES=['+X','-X','+Y','-Y','+Z','-Z'];for(const k of['hf','hu'])$(k).replaceChildren(...AXES.map(a=>new Option(a.replace('-','−'),a)));
+let handDirty=false,handSeen='';for(const k of['hf','hu','ha','hb'])$(k).oninput=()=>{handDirty=true;$('hmsg').textContent='Not saved yet'};
+const dotp=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2],near=v=>{const i=[0,1,2].reduce((a,b)=>Math.abs(v[b])>Math.abs(v[a])?b:a);return[0,1,2].map(k=>k==i?Math.sign(v[i]):0)},nameOf=v=>{const i=v.findIndex(x=>x);return(v[i]>0?'+':'-')+'XYZ'[i]};
+function hand(j){if(!j.front||!j.side||handDirty)return;const s=JSON.stringify([j.front,j.side]);if(s==handSeen)return;handSeen=s;const u=crossed(j.side,j.front),f0=near(j.front),u0=near(u),r0=crossed(f0,u0),d=x=>Math.round(-Math.atan(x)*180/Math.PI)||0;
+ $('hf').value=nameOf(f0);$('hu').value=nameOf(u0);$('ha').value=d(dotp(u,f0)/dotp(u,u0));$('hb').value=d(dotp(u,r0)/dotp(u,u0))}
+$('hs').onclick=async()=>{const m=$('hmsg');m.textContent='Saving…';try{const a=await post('/axes',JSON.stringify({front:$('hf').value,up:$('hu').value,forward:$('ha').value,right:$('hb').value}));if(a.error)m.textContent='⚠ '+a.error;else{handDirty=false;m.textContent='✓ Saved on the board'}}catch(e){m.textContent='⚠ '+STOPPED}};
+let dv={north_width:20,north_height:10,south_width:20,south_height:10,speed:25,smoothing:3,away:0,pause:0,tilt:0,early:0},ddirty=false,dseen='',dbusy=false;
+const DF=[['North hill',[['north_width','Width',10,80,'°','From the top to the foot. A wide hill starts holding the arrow back earlier.'],['north_height','Height',5,80,'°','How hard it is to climb. Higher: steadier, but it buzzes later.']]],
+['South hill',[['south_width','Width',10,80,'°',''],['south_height','Height',5,80,'°','']]],
+['Arrow',[['speed','Speed',1,25,'/s','How fast the arrow follows you. Faster: less delay.'],['smoothing','Smoothing',1,10,'','Readings averaged, 25 ms each. More: calmer, but slower.'],['early','Buzz early',0,20,'°','Helps the arrow over the top when you arrive, to make up for the climb and the delay. If it buzzes past north, raise it.']]],
+['Extra rules',[['away','Turn away',0,90,'°','Turn this far away before the same buzz can come again. Also stops buzzes while the box rolls. 0 = hills only.'],['pause','Pause',0,10000,'ms','No new buzz for this long after one.'],['tilt','Tilt limit',0,60,'°','The arrow freezes while the box is tilted more than this. 0 = never.']]]];
+for(const[title,fields]of DF){const d=document.createElement('div');d.className='pat wideLabel';d.innerHTML=`<h2>${title}</h2>`+fields.map(([k,n,lo,hi,unit,help])=>`<label>${n}<input type="range" min="${lo}" max="${hi}" step="${k=='pause'?100:1}" data-d="${k}" aria-label="${title} ${n}"><span><input type="number" min="${lo}" max="${hi}" data-d="${k}" aria-label="${title} ${n}, number"> ${unit}</span></label>${help?`<div class="help">${help}</div>`:''}`).join('')+(title.includes('hill')?`<div class="help" id="trig_${title.split(' ')[0].toLowerCase()}"></div>`:'');$('det').append(d)}
+const dins=[...document.querySelectorAll('[data-d]')];
+// slowest turn that gets over: the largest pull the hill can resist, measured from the top
+const trigger=(w,h)=>{const q=w/(h*Math.PI);if(q>=1)return 0;const x=Math.acos(q);return h*Math.sin(x)-w/Math.PI*x};
+function ddraw(){for(const e of dins)if(document.activeElement!=e||e.type=='range')e.value=dv[e.dataset.d];for(const n of['north','south']){const w=dv[n+'_width'],h=Math.max(dv[n+'_height'],Math.ceil(w*.4-1e-6));$('trig_'+n).textContent=(g=>`Turning very slowly, it buzzes about ${Math.abs(g)}° ${g<0?'before':'past'} ${n}. The faster you turn, the later it comes.`)(Math.round(trigger(w,h)-dv.early)||0)+(h>dv[n+'_height']?` Height will be raised to ${h}°, the minimum for this width.`:'')}$('dsave').disabled=dbusy}
+for(const e of dins){e.oninput=()=>{if(e.value==='')return;dv[e.dataset.d]=Math.min(+e.max,Math.round(+e.value));ddirty=true;$('dmsg').textContent='Not saved yet';ddraw()};e.onchange=()=>{const k=e.dataset.d;dv[k]=Math.min(+e.max,Math.max(+e.min,dv[k]));e.value=dv[k];ddraw()}}
+$('dreset').onclick=async()=>{const m=$('dmsg');try{const a=await api('/recommended');if(a.error||!a.detection){m.textContent='⚠ '+(a.error||'recommended_settings.json has no “detection”');return}dv={...a.detection};ddirty=true;m.textContent='Not saved yet';ddraw()}catch(e){m.textContent='⚠ '+STOPPED}};
+$('sexport').onclick=async()=>{const m=$('smsg');try{const a=await api('/settings');if(a.error){m.textContent='⚠ '+a.error;return}
+ const l=document.createElement('a'),d=a.exported.replace(/[^0-9]/g,'');l.href=URL.createObjectURL(new Blob([JSON.stringify(a,null,2)+'\n'],{type:'application/json'}));l.download=`compass_settings_${d.slice(0,8)}_${d.slice(8)}.json`;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),10000);
+ m.textContent='✓ Exported as '+l.download+(ddirty||handDirty||Object.values(ED).some(e=>e.dirty)?', without the changes you have not saved':'')}catch(e){m.textContent='⚠ '+STOPPED}};
+const loadSettings=async(a,name)=>{const m=$('smsg'),has=[['vibration','vibrations'],['detection','when to buzz'],['direction','direction']].filter(([k])=>a&&a[k]).map(x=>x[1]).join(', ');
+ if(has&&!confirm(`Replace these settings on the board with ${name}?\n\n${has}`)){m.textContent='Nothing was changed';return}
+ const bs=['sexport','simport','srec'].map($);bs.forEach(b=>b.disabled=true);m.textContent='Saving…';try{const s=await post('/settings',JSON.stringify(a));if(s.error)m.textContent='⚠ '+s.error;else{
+  if(a.vibration)for(const e of Object.values(ED)){e.dirty=false;e.seen='';e.say('')}if(a.detection){ddirty=false;dseen='';$('dmsg').textContent=''}if(a.direction){handDirty=false;handSeen='';$('hmsg').textContent=''}m.textContent='✓ Saved on the board: '+s.saved.join(', ')}}catch(e){m.textContent='⚠ '+STOPPED}finally{bs.forEach(b=>b.disabled=false)}};
+$('simport').onclick=()=>$('sfile').click();
+$('sfile').onchange=async()=>{const f=$('sfile').files[0];if(!f)return;let a;try{if(f.size>15000)throw 0;a=JSON.parse(await f.text())}catch(e){$('smsg').textContent='⚠ This is not a compass settings file. Nothing was changed.';return}finally{$('sfile').value=''}await loadSettings(a,f.name)};
+$('srec').onclick=async()=>{let a;try{a=await api('/recommended')}catch(e){$('smsg').textContent='⚠ '+STOPPED;return}if(a.error){$('smsg').textContent='⚠ '+a.error;return}await loadSettings(a,'the recommended ones')};
+$('dsave').onclick=async()=>{const m=$('dmsg');dbusy=true;ddraw();m.textContent='Saving…';const sent=JSON.stringify(dv);try{const a=await post('/detect',sent);if(a.error)m.textContent='⚠ '+a.error;else if(sent==JSON.stringify(dv)){ddirty=false;m.textContent='✓ Saved on the board'}}catch(e){m.textContent='⚠ '+STOPPED}finally{dbusy=false;ddraw()}};
+function detect(j){if(j.detect&&j.detect.speed&&!ddirty&&!dbusy){const s=JSON.stringify(j.detect);if(s!=dseen){dseen=s;dv={...j.detect};ddraw()}}}
+// same sum as on the board: upright, the field is 26 degrees away from vertical
+function frozen(j){const r=D[D.length-1],lim=j.detect&&j.detect.tilt;let m='';if(j.status=='ok'&&!j.calibrating&&lim&&r&&r[2]!==null&&j.front&&j.side){const b=r.slice(2,5),t=Math.abs(Math.asin(Math.min(1,Math.hypot(dotp(b,j.front),dotp(b,j.side))/Math.hypot(...b)))*180/Math.PI-26);if(t>lim)m=`⚠ The arrow is frozen: the box seems tilted by ${Math.round(t)}°, or metal is close. The limit is ${lim}°.`}
+ $('frozen').textContent=m}
+// the picture runs from west (-90) to west (270), so that both hills are whole
+function hills(az,arrow){const X=a=>20+((a+90)%360+360)%360/360*960,hOf=(d,w,h)=>Math.abs(d)<w?w*h*(1+Math.cos(Math.PI*d/w))/2:0,wrap=a=>((a+180)%360+360)%360-180;
+ const H=a=>hOf(wrap(a),dv.north_width,dv.north_height)+hOf(wrap(a-180),dv.south_width,dv.south_height),top=Math.max(dv.north_width*dv.north_height,dv.south_width*dv.south_height),Y=a=>140-85*H(a)/top;let p='';
+ for(let a=-90;a<=270;a+=2)p+=`${(20+(a+90)/360*960).toFixed(1)},${Y(a).toFixed(1)} `;
+ let o=`<polygon points="20,150 ${p}980,150" fill="var(--x)" opacity=".14"/><polyline points="${p}" fill="none" stroke="var(--x)" stroke-width="2.5"/>`+[['W',-90],['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>`<text x="${20+(a+90)/360*960}" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text>`).join('');
+ if(az!==null)o+=`<line x1="${X(az)}" x2="${X(az)}" y1="24" y2="150" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="5 5"/><text x="${Math.min(930,Math.max(70,X(az)))}" y="17" text-anchor="middle" font-size="15" fill="var(--ink2)">you face ${Math.round(az)%360}°</text>`;
+ if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${Date.now()<buzzUntil?'var(--rec)':'var(--ink)'}"/>`;
+ $('hills').innerHTML=o}
+ddraw();
+$('fn').onclick=()=>learn('north');$('fs').onclick=()=>learn('turn');
+const POINTS=16,PRESET={Constant:i=>100,Rise:i=>30+70*i/15,Fade:i=>100-70*i/15,Bump:i=>30+70*Math.sin(Math.PI*i/15),Throb:i=>65+35*Math.cos(i*2*Math.PI/5)};
+const ED={};for(const w of['north','south']){const d=document.createElement('div');d.className='pat';d.innerHTML=`<h2>${w=='north'?'North':'South'}</h2>
+<label>Length<input type="range" min="50" max="3000" step="10" data-r="ms" aria-label="${w} length"><span><input type="number" min="50" max="3000" step="10" data-n="ms" aria-label="${w} length in milliseconds"> ms</span></label>
+<label data-basic>Strength<input type="range" min="0" max="100" data-r="strength" aria-label="${w} strength"><span><input type="number" min="0" max="100" data-n="strength" aria-label="${w} strength in percent"> %</span></label>
+<label>Repeats<input type="range" min="1" max="5" data-r="count" aria-label="${w} repeats"><span><input type="number" min="1" max="5" data-n="count" aria-label="${w} number of repeats"></span></label>
+<label class="tick"><input type="checkbox" data-adv>Advanced: draw the strength over time</label>
+<div data-curve hidden><svg viewBox="0 0 400 170" role="img" aria-label="${w} strength curve, drag to change"></svg>
+<div class="row" style="gap:8px"><small>Drag across the graph, or start from:</small>${Object.keys(PRESET).map(k=>`<button class="alt small" data-p="${k}">${k}</button>`).join('')}</div></div>
+<div class="row" style="gap:10px;margin-top:10px"><button class="alt small" data-save>Save</button><button class="alt small" data-try>Save and try</button><span data-msg role="status"></span></div>`;
+ $('pats').append(d);const q=s=>d.querySelector(s),e=ED[w]={v:{ms:800,strength:100,count:1},curve:Array(POINTS).fill(100),adv:false,dirty:false,seen:'',busy:false};
+ const svg=q('svg'),GX=i=>40+i*345/15,GY=v=>12+(100-v)*1.28;
+ e.draw=()=>{for(const k of['ms','strength','count']){const n=q(`[data-n=${k}]`),r=q(`[data-r=${k}]`);if(document.activeElement!=n)n.value=e.v[k];r.value=e.v[k]}q('[data-adv]').checked=e.adv;q('[data-curve]').hidden=!e.adv;q('[data-basic]').hidden=e.adv;
+  const pts=e.curve.map((v,i)=>GX(i)+','+GY(v)).join(' ');
+  svg.innerHTML=[0,50,100].map(v=>`<line x1="40" x2="385" y1="${GY(v)}" y2="${GY(v)}" stroke="var(--grid)"/><text x="34" y="${GY(v)+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${v}%</text>`).join('')+
+   `<polygon points="${GX(0)},${GY(0)} ${pts} ${GX(15)},${GY(0)}" fill="var(--x)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--x)" stroke-width="2"/>`+e.curve.map((v,i)=>`<circle cx="${GX(i)}" cy="${GY(v)}" r="5" fill="var(--x)" stroke="var(--card)" stroke-width="2"/>`).join('')+
+   [0,.5,1].map(f=>`<text x="${40+345*f}" y="162" text-anchor="${f==1?'end':f?'middle':'start'}" font-size="11" fill="var(--ink2)">${Math.round(e.v.ms*f)} ms</text>`).join('');
+  q('[data-save]').disabled=q('[data-try]').disabled=e.busy};
+ const say=e.say=m=>q('[data-msg]').textContent=m,touch=()=>{e.dirty=true;say('Not saved yet');e.draw()};
+ for(const a of['r','n'])d.querySelectorAll(`[data-${a}]`).forEach(x=>{x.oninput=()=>{if(x.value==='')return;e.v[x.dataset[a]]=Math.min(+x.max,Math.max(a=='n'?0:+x.min,Math.round(+x.value)));touch()};x.onchange=()=>{const k=x.dataset[a];e.v[k]=Math.min(+x.max,Math.max(+x.min,e.v[k]));x.value=e.v[k];e.draw()}});
+ q('[data-adv]').onchange=x=>{e.adv=x.target.checked;touch()};d.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{e.curve=e.curve.map((_,i)=>Math.round(PRESET[b.dataset.p](i)));touch()});
+ let last=null;const at=x=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(15,Math.round(((x.clientX-b.left)/b.width*400-40)/23))),v=Math.max(0,Math.min(100,Math.round(100-((x.clientY-b.top)/b.height*170-12)/1.28)));
+  if(last){const n=Math.abs(i-last[0]);for(let k=1;k<n;k++){const j=last[0]+Math.sign(i-last[0])*k;e.curve[j]=Math.round(last[1]+(v-last[1])*k/n)}}e.curve[i]=v;last=[i,v];touch()};
+ svg.onpointerdown=x=>{svg.setPointerCapture(x.pointerId);last=null;at(x)};svg.onpointermove=x=>{if(svg.hasPointerCapture(x.pointerId))at(x)};
+ const save=async()=>{e.busy=true;e.draw();say('Saving…');try{const sent=JSON.stringify([e.v,e.adv&&e.curve]),a=await post('/pattern',JSON.stringify({which:w,...e.v,curve:e.adv?e.curve:null}));if(a.error){say('⚠ '+a.error);return false}if(sent==JSON.stringify([e.v,e.adv&&e.curve])){e.dirty=false;say('✓ Saved on the board')}return true}catch(x){say('⚠ '+STOPPED);return false}finally{e.busy=false;e.draw()}};
+ q('[data-save]').onclick=save;q('[data-try]').onclick=async()=>{if(!await save())return;const n=reply[0],s=await send('buzz '+w);if(s.error){say('⚠ Not connected');return}for(let k=0;k<30&&reply[0]==n;k++)await wait(100);
+  say(reply[0]==n?'✓ Saved, but no answer to the test':reply[1]=='ok'?'✓ Saved and buzzing':'✓ Saved. To try it, finish the calibration first')};e.draw()}
+function patterns(j){if(!j.patterns)return;for(const w in ED){const e=ED[w],c=j.curves&&j.curves[w],s=JSON.stringify([j.patterns[w],c]);if(e.dirty||e.busy||s==e.seen)continue;e.seen=s;e.v={...j.patterns[w]};e.adv=!!c;if(c)e.curve=[...c];e.draw()}}
+document.querySelectorAll('.rose').forEach(g=>g.innerHTML=['N','E','S','W'].map((n,i)=>`<g transform="rotate(${i*90})"><text y="-41" fill="${n=='N'?'var(--rec)':'var(--ink2)'}">${n}</text></g>`).join(''));
+// The same sum as on the board, so that both always agree. rows: how many readings to average
+const measured=(j,rows)=>{const P=D.slice(-rows).filter(r=>r[2]!==null);if(!j.want||j.status!='ok'||j.calibrating||!P.length||!j.front||!j.side)return null;
+ const B=[2,3,4].map(i=>P.reduce((s,r)=>s+r[i],0)/P.length);return{a:(Math.atan2(-dotp(B,j.side),dotp(B,j.front))*180/Math.PI+360)%360,up:dotp(B,crossed(j.side,j.front))/Math.hypot(...B)}};
+function azimuth(j){const m=measured(j,8);let msg='',a=null;
+ if(!j.want||j.status!='ok')msg='No readings';else if(j.calibrating)msg='Available once the calibration is finished';else if(!j.front||!j.side)msg='Waiting for the board’s settings';else if(!m)msg='No readings';
+ else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;msg=m.up>0?'East and west are swapped: see “Set the direction”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
+ $('flipped').hidden=!(m&&m.up>=.6); // the field points down here
+ const n=a===null?null:Math.round(a)%360;$('az').textContent=n===null?'–':n+'° '+['N','NE','E','SE','S','SW','W','NW'][Math.round(n/45)%8];$('azmsg').textContent=msg;$('rose').setAttribute('transform',`rotate(${n===null?0:-a})`);$('rose').setAttribute('opacity',n===null?.3:1);$('needle').setAttribute('transform',`rotate(${n===null?0:a})`);$('needle').setAttribute('opacity',n===null?.3:1)}
+$('flip').onclick=async()=>{if(!last||!last.front||!last.side)return;const u=crossed(last.side,last.front),s=await send('axes '+[...last.front,...u.map(x=>-x)].map(x=>Math.round(1000*x)).join(' '));if(s.error)$('hmsg').textContent='⚠ '+s.error;else handDirty=false};
+$('cal').onclick=()=>send('calibrate');
+$('cmd').onsubmit=e=>{e.preventDefault();if($('line').value)send($('line').value);$('line').select()};
+$('strip').onmousemove=e=>hover=e.offsetX;$('strip').onmouseleave=()=>hover=null;poll();if(!DIRECT)list();
+api('/recommended').then(a=>{if(a.detection&&!ddirty&&!dseen){dv={...a.detection};ddraw()}}).catch(()=>{});
+</script></html>
