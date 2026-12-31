@@ -4,8 +4,11 @@
 :root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--x:#257de0;--y:#f47230;--z:#00b894;--rec:#dc3c3d}
 @media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--x:#338ced;--y:#e76624;--z:#00a888}}
 *{box-sizing:border-box}body{margin:0;padding:20px;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}
-main{max-width:1150px;margin:auto;display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px}.wide{grid-column:1/-1}
+main{max-width:1000px;margin:auto}section{display:grid;gap:14px}.charts{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+header{position:sticky;top:0;z-index:1;background:var(--page);margin:-20px -20px 14px;padding:12px 20px 0;border-bottom:1px solid var(--grid)}.bar,nav{max-width:1000px;margin:auto;display:flex;align-items:center}.bar{gap:6px 16px;flex-wrap:wrap}.link{margin-left:auto;display:flex;gap:10px;align-items:center}
+nav{margin-top:8px;gap:4px}nav button{background:none;color:var(--ink2);border-radius:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:15px}nav button[aria-selected=true]{color:var(--ink);border-color:var(--x)}nav button.unsaved::after{content:" •";color:var(--rec)}
+.go{background:var(--x)}#help:not([open]){order:1}#det{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.intro{margin:0 0 12px}.save{gap:10px!important}#devmsg{margin:0 0 12px}#devmsg:empty,#facemsg:empty{display:none}.steps{list-style:none;padding:0;margin:0}.steps li{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center;margin-bottom:10px}#facemsg{font-weight:600}.facing .dial{width:170px;height:170px}.facing .dim{flex-basis:100%}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}small,.dim{color:var(--ink2)}
 [hidden]{display:none!important}.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.num b{display:block;font-size:32px;font-variant-numeric:tabular-nums;min-width:105px}
 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
@@ -15,48 +18,68 @@ figure{margin:0;text-align:center}figcaption{font-size:13px;color:var(--ink2)}.d
 .pat label>span{white-space:nowrap}#hand input{width:75px;padding:7px}#hills{width:100%;height:auto;display:block}.pat .help{color:var(--ink2);font-size:13px;margin:-4px 0 10px 85px}.pat.wideLabel label{grid-template-columns:120px 1fr 112px}.pat.wideLabel .help{margin-left:130px}.pat input[type=number]{width:80px;padding:7px}.pat input[type=range]{width:100%;padding:0;accent-color:var(--x)}.pat svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block}.small{font-size:14px;padding:7px 12px}.pat h2{margin-top:4px}[hidden]{display:none!important}
 canvas{width:100%;display:block}#strip{height:340px}#xy{height:340px}
 progress{width:200px;height:12px}
-@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.charts{grid-template-columns:minmax(0,1fr)}}
 ol{padding-left:22px;margin:8px 0}details p{margin:8px 0 0}summary{cursor:pointer}
-@media(max-width:600px){body{padding:10px}main{gap:10px}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.dial{width:104px;height:104px}#strip,#xy{height:240px}
-.pats{grid-template-columns:minmax(0,1fr)}.pat label,.pat.wideLabel label{grid-template-columns:84px minmax(0,1fr) 108px;gap:8px;min-height:40px}.pat .help,.pat.wideLabel .help{margin:0 0 8px}.small{padding:11px 14px}
-#hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px;width:100%}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
+@media(max-width:600px){body{padding:10px}section,.charts{gap:10px}header{margin:-10px -10px 10px;padding:10px 10px 0}h1{font-size:16px}#status{order:3;flex-basis:100%;font-size:14px}nav{gap:0;justify-content:space-between}nav button{padding:12px 3px;font-size:13.5px}.steps li{grid-template-columns:1fr}.steps button{justify-self:start}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.facing{justify-content:center;text-align:center}.facing .dial{width:138px;height:138px}#facemsg,#updmsg{min-height:1.4em}#strip,#xy{height:240px}
+.pats,#det{grid-template-columns:minmax(0,1fr)}.pat label,.pat.wideLabel label{grid-template-columns:84px minmax(0,1fr) 108px;gap:8px;min-height:40px}.pat .help,.pat.wideLabel .help{margin:0 0 8px}.small{padding:11px 14px}
+#hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
 select{font:15px system-ui;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink);max-width:100%}button:disabled{opacity:.45;cursor:default}
 input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink)}.alt{background:var(--card);color:var(--ink);border:2px solid var(--axis)}
-</style><main>
-<div class="card wide row"><h1>Compass for humans</h1><span id="status" role="status">connecting</span></div>
-<div class="card wide"><div class="row" style="gap:12px"><label class="pc">Device <select id="dev"></select></label><button id="scan" class="alt pc">Refresh list</button><button id="con" class="alt">Connect</button><button id="dis" class="alt">Disconnect</button><button id="other" class="alt direct">Other device</button><span id="devmsg" role="status"></span></div>
-<details id="help" class="direct" open style="margin-top:12px"><summary>How to connect</summary><ol>
+</style><header><div class="bar"><h1>Compass for humans</h1><span id="status" role="status">connecting</span>
+<span class="link"><label class="pc">Device <select id="dev"></select></label><button id="scan" class="alt small pc">Refresh list</button><button id="con" class="go small">Connect</button><button id="dis" class="alt small">Disconnect</button></span></div>
+<nav role="tablist" aria-label="Sections"><button role="tab" id="tab_compass" aria-controls="compass">Compass</button><button role="tab" id="tab_vibration" aria-controls="vibration">Vibration</button><button role="tab" id="tab_when" aria-controls="when">When to buzz</button><button role="tab" id="tab_setup" aria-controls="setup">Setup</button><button role="tab" id="tab_data" aria-controls="data">Data</button></nav></header>
+<main>
+<p id="devmsg" role="status"></p>
+
+<section id="compass" role="tabpanel" aria-labelledby="tab_compass">
+<details id="help" class="card direct" open><summary>How to connect</summary><ol>
 <li>Switch the compass on, and disconnect it from any other device: it accepts one connection at a time.</li>
 <li>Pair the Bluetooth module (HC-05 or HC-06) in the Bluetooth settings. The PIN is usually 1234. It is normal that the settings then only say “paired” or “saved”.</li>
 <li>Press Connect and choose the module. If Chrome asks to find nearby devices, allow it.</li></ol>
 <p><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Then press “Force stop” there, open Chrome again and retry: Chrome only looks for paired devices when it starts.</p>
 <p><b>No answer?</b> Switch the compass off for 5 seconds, then on, and stay close to it.</p>
-<p class="dim">Everything stays between this device and the compass: the page sends nothing to the internet.</p></details></div>
-<div class="card wide row"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>North fixed</figcaption></figure>
+<p class="dim">Everything stays between this device and the compass: the page sends nothing to the internet.</p><p><button id="other" class="alt small">Choose another device</button></p></details>
+<div class="card row facing"><figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path id="needle" d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>North fixed</figcaption></figure>
 <figure><svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--axis)" stroke-width="2"/><g id="rose" font-size="13" font-weight="700" text-anchor="middle" class="rose"></g><path d="M0 -36 L9 6 L0 0 L-9 6 Z" fill="var(--ink)"/></svg><figcaption>You fixed</figcaption></figure>
-<div class="num">You are facing<b id="az">–</b></div><span id="azmsg" class="dim"></span></div>
-<div class="card wide"><h2>Vibration <small>one buzz each time you turn to face north or south</small></h2><div class="pats" id="pats"></div></div>
-<div class="card wide row">
-<div class="num"><i style="background:var(--x)"></i>X<b id="vx">–</b></div><div class="num"><i style="background:var(--y)"></i>Y<b id="vy">–</b></div><div class="num"><i style="background:var(--z)"></i>Z<b id="vz">–</b></div>
-<div class="num">Field (gauss)<b id="vf">–</b></div><div id="buzz">BUZZ</div></div>
-<div class="card wide row"><button id="cal" class="alt">Recalibrate</button><form id="cmd"><input id="line" maxlength="62" aria-label="Command" placeholder="north 800 100 1"> <button id="send" class="alt">Send</button></form><span id="note" role="status"></span></div>
-<div class="card wide"><h2>When to buzz <small>the arrow is pulled towards where you face, and buzzes when it gets over a hill</small></h2>
+<div class="num">You are facing<b id="az">–</b></div><div id="buzz">BUZZ</div><span id="azmsg" class="dim"></span></div>
+</section>
+
+<section id="vibration" role="tabpanel" aria-labelledby="tab_vibration">
+<div class="card"><p class="dim intro">The compass buzzes once each time you turn to face north or south.</p><div class="pats" id="pats"></div></div>
+</section>
+
+<section id="when" role="tabpanel" aria-labelledby="tab_when">
+<div class="card"><p class="dim intro">The arrow, shown as a ball, is pulled towards where you face. The compass buzzes when it gets over a hill.</p>
 <svg id="hills" viewBox="0 0 1000 190" role="img" aria-label="Hills at north and south with the arrow"></svg>
-<p class="dim" id="frozen" role="status" style="margin:0 0 10px;min-height:1.4em"></p><div class="pats" id="det"></div><div class="row" style="gap:10px;margin-top:10px"><button class="alt small" id="dsave">Save</button><button class="alt small" id="dreset">Recommended values</button><span id="dmsg" role="status"></span></div></div>
-<div class="card wide"><h2>Set the direction <small>after moving the box on your belt, or recalibrating</small></h2>
-<div class="row"><button id="fn" class="alt">1. I'm facing north</button><button id="fs" class="alt">2. Turn 360°</button><span>Forward: <b id="front">–</b> &nbsp; Up: <b id="up">–</b></span></div>
-<p id="facemsg" role="status" style="margin:10px 0 0">Step 1 finds which side of the box is the front: hold it as worn, facing roughly north, then roll it one full turn around the north direction. Step 2 finds exactly where up is: wear the box and turn once on the spot.</p>
+<p class="dim" id="frozen" role="status" style="margin:0 0 10px;min-height:1.4em"></p><div class="pats" id="det"></div>
+<div class="row save"><button class="alt small" id="dsave">Save</button><button class="alt small" id="dreset">Recommended values</button><span id="dmsg" role="status"></span></div></div>
+</section>
+
+<section id="setup" role="tabpanel" aria-labelledby="tab_setup">
+<div class="card"><h2>Direction of the box</h2><p class="dim intro">Do this after moving the box on your belt, or after a calibration.</p>
+<ol class="steps"><li><button id="fn" class="alt small">1. I'm facing north</button><span class="dim">Finds which side of the box is the front. Hold it as worn, facing roughly north, then roll it one full turn around the north direction.</span></li>
+<li><button id="fs" class="alt small">2. Turn 360°</button><span class="dim">Finds exactly where up is. Wear the box and turn once on the spot.</span></li></ol>
+<p id="facemsg" role="status"></p>
+<p>Forward: <b id="front">–</b> &nbsp; Up: <b id="up">–</b></p>
 <div id="flipped" class="row" style="margin-top:10px" hidden><span>⚠ The box is upside down compared with “Up”, so east and west are swapped. If this is how you wear it:</span> <button class="alt small" id="flip">Swap up and down</button></div>
 <details style="margin-top:10px"><summary>Set it by hand</summary><div class="row" id="hand" style="margin-top:10px;gap:14px"><label>Forward <select id="hf"></select></label><label>Up <select id="hu"></select></label><label>Top leans forward <input type="number" id="ha" min="-45" max="45" value="0"> °</label><label>Top leans right <input type="number" id="hb" min="-45" max="45" value="0"> °</label><button class="alt small" id="hs">Save</button><span id="hmsg" role="status"></span></div><p class="dim" style="margin:8px 0 0">Forward and up are directions printed on the sensor. Use negative numbers for leaning back or left.</p></details></div>
+<div class="card"><h2>Settings file</h2><p class="dim intro">Keeps the vibrations, when to buzz, and the direction. Export takes what is saved on the board. Loading saves to the board at once.</p>
+<div class="row save"><button class="alt small" id="sexport">Export to a file</button><button class="alt small" id="simport">Load from a file…</button><button class="alt small" id="srec">Load recommended settings</button><input type="file" id="sfile" accept=".json,application/json" aria-label="Settings file" hidden><span id="smsg" role="status"></span></div></div>
+<div class="card"><h2>Calibration</h2><p class="dim intro">Only needed if the direction stays wrong, for example after changing something inside the box. Press the button, then turn the box slowly in all directions until it is done.</p>
+<div class="row save"><button id="cal" class="alt small">Recalibrate</button><span id="calmsg" role="status"></span></div></div>
+<div class="card"><h2>Program of the board</h2><p class="dim intro">Sends the latest version over the current connection. It takes about a minute and keeps your settings.</p>
+<div class="row save"><button id="upd" class="alt small">Update the board</button><span id="updmsg" role="status"></span></div></div>
+</section>
 
-<div class="card wide row"><button id="btn">● Start recording</button><progress id="bar" max="45" value="0"></progress><span id="time">Target: 45 s, 3 or 4 slow full circles, sensor flat</span></div>
-<div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
-<div class="card"><h2>X against Y <small>should draw a ring</small></h2><canvas id="xy"></canvas></div>
-<div class="card wide" id="result"><span class="dim">The result appears here when you stop recording.</span></div>
-<div class="card wide"><h2>Settings file <small>vibrations, when to buzz, and direction</small></h2>
-<div class="row" style="gap:10px"><button class="alt small" id="sexport">Export to a file</button><button class="alt small" id="simport">Load from a file…</button><button class="alt small" id="srec">Load recommended settings</button><input type="file" id="sfile" accept=".json,application/json" aria-label="Settings file" hidden><span id="smsg" role="status"></span></div>
-<p class="dim" style="margin:8px 0 0">Export takes what is saved on the board. Loading saves to the board at once. The recommended settings come from <code>recommended_settings.json</code>, in the <code>docs</code> folder of the project.</p></div>
-<div class="card wide row"><button id="upd" class="alt">Update the board</button><span id="updmsg" role="status">Sends the latest version of the program over the current connection.</span></div>
+<section id="data" role="tabpanel" aria-labelledby="tab_data">
+<div class="card row"><div class="num"><i style="background:var(--x)"></i>X<b id="vx">–</b></div><div class="num"><i style="background:var(--y)"></i>Y<b id="vy">–</b></div><div class="num"><i style="background:var(--z)"></i>Z<b id="vz">–</b></div>
+<div class="num">Field (gauss)<b id="vf">–</b></div></div>
+<div class="charts"><div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
+<div class="card"><h2>X against Y <small>a ring when you turn the box flat</small></h2><canvas id="xy"></canvas></div></div>
+<div class="card"><h2>Recording</h2><div class="row save"><button id="btn" class="small">● Start recording</button><progress id="bar" max="45" value="0"></progress><span id="time">Target: 45 s, 3 or 4 slow full circles, sensor flat</span></div>
+<div id="result" class="dim" style="margin-top:10px">The result appears here when you stop recording.</div></div>
+<div class="card"><h2>Send a command</h2><p class="dim intro">For testing. Send “help” to see the list.</p><form id="cmd"><input id="line" maxlength="62" aria-label="Command" placeholder="north 800 100 1"> <button id="send" class="alt small">Send</button></form><p id="note" role="status"></p></div>
+</section>
 </main>
 <script src="board.js"></script>
 <script>
@@ -65,7 +88,7 @@ let D=[],since=0,recording=false,hover=null,buzzUntil=0,ring=[],busy=false,reply
 function ctx(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=w*r||c.height!=h*r){c.width=w*r;c.height=h*r}
  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui';return[g,w,h]}
 function step(span){const p=10**Math.floor(Math.log10(span/4));return[1,2,5,10].map(k=>k*p).find(s=>span/s<=5)}
-function strip(){const[g,w,h]=ctx($('strip')),L=52,R=24,T=8,B=24;if(!D.length)return;
+function strip(){if(!$('strip').clientWidth)return;const[g,w,h]=ctx($('strip')),L=52,R=24,T=8,B=24;if(!D.length)return;
  const t1=D[D.length-1][1],t0=t1-20,P=D.filter(r=>r[1]>=t0);const v=P.filter(r=>r[2]!==null).flatMap(r=>[r[2],r[3],r[4]]).concat(0);
  let lo=Math.min(...v),hi=Math.max(...v);const pad=Math.max(50,(hi-lo)*.08);lo-=pad;hi+=pad;
  const X=t=>L+(t-t0)/20*(w-L-R),Y=q=>T+(hi-q)/(hi-lo)*(h-T-B);const s=step(hi-lo);g.lineWidth=1;g.fillStyle=css('--ink2');
@@ -76,7 +99,7 @@ function strip(){const[g,w,h]=ctx($('strip')),L=52,R=24,T=8,B=24;if(!D.length)re
   for(const r of P){if(r[2]===null){if(!r[5].startsWith('BUZZ'))up=true;continue}up?g.moveTo(X(r[1]),Y(r[i])):g.lineTo(X(r[1]),Y(r[i]));up=false;last=r}g.stroke();if(last){g.fillStyle=css('--ink');g.fillText(n,w-R+6,Y(last[i])+4)}});
  if(hover!==null){const t=t0+(hover-L)/(w-L-R)*20;const q=P.filter(r=>r[2]!==null);if(q.length){const r=q.reduce((a,b)=>Math.abs(b[1]-t)<Math.abs(a[1]-t)?b:a);g.lineWidth=1;g.strokeStyle=css('--ink2');g.beginPath();g.moveTo(X(r[1]),T);g.lineTo(X(r[1]),h-B);g.stroke();$('tip').textContent=`X ${r[2]}  Y ${r[3]}  Z ${r[4]}`}}
  else $('tip').textContent='dashed line = buzz'}
-function xy(){const[g,w,h]=ctx($('xy')),P=(ring.length?ring:D.filter(r=>r[2]!==null));if(!P.length)return;
+function xy(){if(!$('xy').clientWidth)return;const[g,w,h]=ctx($('xy')),P=(ring.length?ring:D.filter(r=>r[2]!==null));if(!P.length)return;
  const m=Math.max(300,...P.map(r=>Math.max(Math.abs(r[2]),Math.abs(r[3]))))*1.1,k=(Math.min(w,h)/2-14)/m,X=q=>w/2+q*k,Y=q=>h/2-q*k;
  g.strokeStyle=css('--axis');g.beginPath();g.moveTo(X(-m),Y(0));g.lineTo(X(m),Y(0));g.moveTo(X(0),Y(-m));g.lineTo(X(0),Y(m));g.stroke();
  g.fillStyle=css('--ink2');g.textAlign='right';g.fillText('X +'+Math.round(m),X(m),Y(0)-6);g.textAlign='left';g.fillText('Y +'+Math.round(m),X(0)+6,Y(m)+10);
@@ -85,7 +108,7 @@ function xy(){const[g,w,h]=ctx($('xy')),P=(ring.length?ring:D.filter(r=>r[2]!==n
 async function poll(){try{const j=last=await api('/data?since='+since);
  for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ'))buzzUntil=Date.now()+500;if(j.recording&&r[2]!==null)ring.push(r)}
  if(D.length>1500)D.splice(0,D.length-1500);
- if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);azimuth(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT&&up!=wasUp){$('help').open=!up;wasUp=up}
+ if(j.progress)$('updmsg').textContent=j.progress;$('upd').disabled=j.updating||!j.want;patterns(j);detect(j);hand(j);azimuth(j);{const m=measured(j,Math.ceil((j.detect?j.detect.smoothing:2)/2));hills(m&&m.a,j.arrow)}frozen(j);reply=j.reply;$('front').textContent=axisName(j.front);$('up').textContent=axisName(j.front&&j.side&&crossed(j.side,j.front));current=j.port;up=j.want;$('con').textContent=up&&(DIRECT||$('dev').value==current)?'Reconnect':'Connect';$('con').disabled=choosing||!DIRECT&&!$('dev').value;$('dis').disabled=!up;if(DIRECT){$('con').hidden=up;$('dis').hidden=!up;if(up!=wasUp){$('help').open=!up;wasUp=up}}$('calmsg').textContent=/^calibrat(ing|ed)/.test(j.note)?j.note:'';$('tab_vibration').classList.toggle('unsaved',Object.values(ED).some(e=>e.dirty));$('tab_when').classList.toggle('unsaved',ddirty);$('tab_setup').classList.toggle('unsaved',handDirty);
  $('status').textContent=j.status=='ok'?'✓ Receiving data':(j.want?'⚠ ':'')+j.status;recording=j.recording;$('note').textContent=j.note;
  if(!busy)$('btn').textContent=recording?'■ Stop recording':'● Start recording';
  if(recording){$('bar').value=j.elapsed;$('time').textContent=j.elapsed.toFixed(0)+' s'+(j.elapsed<45?' of 45 s, keep turning':': enough, you can stop')}
@@ -148,6 +171,10 @@ function hills(az,arrow){const X=a=>20+((a+90)%360+360)%360/360*960,hOf=(d,w,h)=
  if(az!==null)o+=`<line x1="${X(az)}" x2="${X(az)}" y1="24" y2="150" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="5 5"/><text x="${Math.min(930,Math.max(70,X(az)))}" y="17" text-anchor="middle" font-size="15" fill="var(--ink2)">you face ${Math.round(az)%360}°</text>`;
  if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${Date.now()<buzzUntil?'var(--rec)':'var(--ink)'}"/>`;
  $('hills').innerHTML=o}
+// one section at a time; the address keeps it, for a reload
+const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();xy()};
+TABS.forEach((b,i)=>{b.onclick=()=>{openTab(b);history.replaceState(null,'','#'+b.getAttribute('aria-controls'))};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=TABS[(i+d+TABS.length)%TABS.length];n.click();n.focus()}}});
+openTab(TABS.find(b=>'#'+b.getAttribute('aria-controls')==location.hash)||TABS[0]);
 ddraw();
 $('fn').onclick=()=>learn('north');$('fs').onclick=()=>learn('turn');
 const POINTS=16,PRESET={Constant:i=>100,Rise:i=>30+70*i/15,Fade:i=>100-70*i/15,Bump:i=>30+70*Math.sin(Math.PI*i/15),Throb:i=>65+35*Math.cos(i*2*Math.PI/5)};
@@ -183,7 +210,7 @@ const measured=(j,rows)=>{const P=D.slice(-rows).filter(r=>r[2]!==null);if(!j.wa
  const B=[2,3,4].map(i=>P.reduce((s,r)=>s+r[i],0)/P.length);return{a:(Math.atan2(-dotp(B,j.side),dotp(B,j.front))*180/Math.PI+360)%360,up:dotp(B,crossed(j.side,j.front))/Math.hypot(...B)}};
 function azimuth(j){const m=measured(j,8);let msg='',a=null;
  if(!j.want||j.status!='ok')msg='No readings';else if(j.calibrating)msg='Available once the calibration is finished';else if(!j.front||!j.side)msg='Waiting for the board’s settings';else if(!m)msg='No readings';
- else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;msg=m.up>0?'East and west are swapped: see “Set the direction”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
+ else if(Math.abs(m.up)<.6)msg='Hold the box the way you wear it: it seems tilted';else{a=m.a;msg=m.up>0?'East and west are swapped: see “Setup”':'From magnetic north, clockwise. Valid when the box is upright, as worn.'}
  $('flipped').hidden=!(m&&m.up>=.6); // the field points down here
  const n=a===null?null:Math.round(a)%360;$('az').textContent=n===null?'–':n+'° '+['N','NE','E','SE','S','SW','W','NW'][Math.round(n/45)%8];$('azmsg').textContent=msg;$('rose').setAttribute('transform',`rotate(${n===null?0:-a})`);$('rose').setAttribute('opacity',n===null?.3:1);$('needle').setAttribute('transform',`rotate(${n===null?0:a})`);$('needle').setAttribute('opacity',n===null?.3:1)}
 $('flip').onclick=async()=>{if(!last||!last.front||!last.side)return;const u=crossed(last.side,last.front),s=await send('axes '+[...last.front,...u.map(x=>-x)].map(x=>Math.round(1000*x)).join(' '));if(s.error)$('hmsg').textContent='⚠ '+s.error;else handDirty=false};

@@ -473,7 +473,7 @@ function checkSettings(want) {
 
 async function recommended() {
   try {
-    const r = await fetch(SETTINGS_FILE, {cache: 'no-cache'});
+    const r = await fetch(SETTINGS_FILE, {cache: 'no-store'});
     if (!r.ok) throw new Error('cannot be read');
     const want = await r.json();
     checkSettings(want);
@@ -661,7 +661,7 @@ async function update(to) {
   state.status = 'updating the board';
   state.progress = 'Asking the board to get ready…';
   try {
-    const file = await fetch(FIRMWARE, {cache: 'no-cache'}).catch(() => null);
+    const file = await fetch(FIRMWARE, {cache: 'no-store'}).catch(() => null);
     if (!file || !file.ok) throw new Error('The new program could not be downloaded');
     const image = readHex(await file.text());
     await to.write('\nupdate\n');

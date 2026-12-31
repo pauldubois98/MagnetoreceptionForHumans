@@ -5,7 +5,7 @@ A web page that shows what the compass measures and changes its settings. There 
 - **On a phone or a computer, with nothing to install:** open <https://pauldubois98.github.io/MagnetoreceptionForHumans/> in Chrome and follow “How to connect”. Tested with Chrome on Android.
 - **From this folder, on a computer:** a small Python program talks to the board over USB or Bluetooth, and shows the same page in any browser. The rest of this file is about this one.
 
-With it you can:
+The page has five tabs: Compass, Vibration, When to buzz, Setup and Data. With it you can:
 
 - see the direction the wearer faces and the raw sensor readings, live
 - change the vibrations for north and south, and when they come
