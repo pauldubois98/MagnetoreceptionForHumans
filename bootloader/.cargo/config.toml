@@ -1,0 +1,6 @@
+[build]
+target = "avr-none"
+rustflags = ["-C", "target-cpu=atmega328p", "-C", "linker=avr-gcc", "-C", "link-arg=-nostartfiles", "-C", "link-arg=-Tboot.ld", "-C", "link-arg=-Wl,--relax"]
+
+[unstable]
+build-std = ["core"]
