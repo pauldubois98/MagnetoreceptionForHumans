@@ -1,0 +1,30 @@
+{
+  "format": "human-compass-settings",
+  "version": 1,
+  "vibration": {
+    "north": {
+      "ms": 300,
+      "strength": 100,
+      "count": 1,
+      "curve": [30, 45, 58, 71, 82, 91, 97, 100, 100, 97, 91, 82, 71, 58, 45, 30]
+    },
+    "south": {
+      "ms": 200,
+      "strength": 60,
+      "count": 1,
+      "curve": [30, 45, 58, 71, 82, 91, 97, 100, 100, 97, 91, 82, 71, 58, 45, 30]
+    }
+  },
+  "detection": {
+    "north_width": 22,
+    "north_height": 12,
+    "south_width": 22,
+    "south_height": 12,
+    "speed": 25,
+    "smoothing": 3,
+    "away": 0,
+    "pause": 0,
+    "tilt": 0,
+    "early": 0
+  }
+}
