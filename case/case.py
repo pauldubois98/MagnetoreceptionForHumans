@@ -29,6 +29,11 @@ BOARD_W, BOARD_L, BOARD_T = 50, 70, 1.6
 WALL, FLOOR, TOP, R = 2.2, 2.2, 2.0, 5.0
 GAP_L, GAP_TOP, GAP_BOTTOM = 0.8, 4.5, 10.5  # around the board; motor overhangs the top, sensor the bottom
 DIVIDER = 1.6
+SIDE = 10  # room to the right of the board, in the wooden case
+SWITCHES = ((-1, None),)  # wall (left, right) and y; None: above the battery
+STOPS = (14, 28)  # at the board's bottom edge, in the wooden case
+WIRES = None  # gap in the divider for the battery's wires; None: beside the board
+VENTS = (45, 60)
 FIT = 0.2  # lid clearance
 LIP, LIP_T = 4.0, 1.6
 SNAP = 0.5
@@ -149,7 +154,7 @@ def make_lid():
         m += box(X0 + FIT, X0 + HOLDER, y - 1.5, y + 1.5, z, RIM + 0.5)
     m += box(4, 11, 63.5, 69.5, Z_TOP + 0.3, RIM + 0.5)  # keeps the board down
     for i in range(5):  # the charger gets warm
-        m -= box(8 + 5 * i, 9.8 + 5 * i, 45, 60, RIM - 1, RIM + TOP + 1)
+        m -= box(8 + 5 * i, 9.8 + 5 * i, *VENTS, RIM - 1, RIM + TOP + 1)
     return m
 
 
@@ -195,16 +200,20 @@ def real(m):
     return m.mirror((0, 1, 0))
 
 
+def export(path, m):
+    b = m.bounding_box()
+    m = m.translate((-b[0], -b[1], -b[2]))
+    mesh = to_mesh(m)
+    mesh.export(path)
+    print(
+        f"{path.name}  {mesh.extents.round(1)} mm  {mesh.volume / 1000:.1f} cm3  "
+        f"watertight={mesh.is_watertight}  pieces={len(m.decompose())}"
+    )
+
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
-    base, lid, clip = real(make_base()), real(make_lid()).rotate((180, 0, 0)), make_clip()
-    for name, m in (("base", base), ("lid", lid), ("clip", clip)):
-        b = m.bounding_box()
-        m = m.translate((-b[0], -b[1], -b[2]))
-        mesh = to_mesh(m)
-        mesh.export(here / f"{name}.stl")
-        print(
-            f"{name}.stl  {mesh.extents.round(1)} mm  {mesh.volume / 1000:.1f} cm3  "
-            f"watertight={mesh.is_watertight}  pieces={len(m.decompose())}"
-        )
+    export(here / "base.stl", real(make_base()))
+    export(here / "lid.stl", real(make_lid()).rotate((180, 0, 0)))
+    export(here / "clip.stl", make_clip())
     print(f"closed box: {X1 - X0 + 2 * WALL:.1f} x {Y1 - Y0 + 2 * WALL:.1f} x {RIM + TOP:.1f} mm, plus the clip")
