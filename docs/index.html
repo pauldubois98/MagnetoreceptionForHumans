@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass connection test</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f7;--card:#fff;--ink:#1a1a1a;--dim:#666;--line:#ccc;--go:#1f6feb;--north:#d33}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#212121;--ink:#eee;--dim:#aaa;--line:#444;--go:#3b82f6;--north:#ff6b6b}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;padding:16px;max-width:520px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+h1{font-size:22px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{flex:1 1 120px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:600 16px system-ui,sans-serif}
+button.main{background:var(--go);border-color:var(--go);color:#fff}
+button:disabled{opacity:.4}
+#status{font-weight:600;margin:0 0 12px}
+#az{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+svg{display:block;width:min(240px,70vw);margin:0 auto}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+pre{margin:0 0 10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.dim{color:var(--dim);font-size:14px}ol{padding-left:22px;margin:0}
+</style>
+</head>
+<body>
+<h1>Compass connection test</h1>
+<div class="card">
+  <p id="status" role="status">Not connected</p>
+  <div class="row"><button class="main" id="connect">Connect</button><button id="disconnect" disabled>Disconnect</button></div>
+</div>
+<div class="card" id="help">
+  <ol>
+    <li>Switch the compass on, and disconnect it from any computer.</li>
+    <li>Pair the Bluetooth module (HC-05 or HC-06) in the phone's Bluetooth settings. The PIN is usually 1234.</li>
+    <li>Press Connect and choose the module.</li>
+  </ol>
+</div>
+<div class="card">
+  <svg viewBox="-60 -60 120 120" role="img" aria-label="Compass">
+    <circle r="56" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <g font-size="12" font-weight="700" text-anchor="middle" fill="var(--dim)"><text y="-41" fill="var(--north)">N</text><text x="46" y="4">E</text><text y="50">S</text><text x="-46" y="4">W</text></g>
+    <path id="needle" d="M0-34 9 14 0 7-9 14Z" fill="var(--ink)" opacity=".25"/>
+  </svg>
+  <div id="az">–</div>
+  <div class="row"><button data-send="buzz north" disabled>Buzz north</button><button data-send="buzz south" disabled>Buzz south</button></div>
+</div>
+<div class="card">
+  <dl><dt>Field X, Y, Z</dt><dd id="xyz">–</dd><dt>Readings per second</dt><dd id="rate">–</dd><dt>Longest gap</dt><dd id="gap">–</dd></dl>
+</div>
+<div class="card">
+  <pre id="log" aria-label="Messages"></pre>
+  <button id="copy">Copy the messages</button>
+</div>
+<p class="dim">Everything stays between this device and the compass: this page sends nothing to the internet.</p>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const READING = /^X: (-?\d+) Y: (-?\d+) Z: (-?\d+)(?: A: (-?\d+))?$/;
+const lines = [];
+let port = null, reader = null, writing = Promise.resolve(), closing = false;
+let front = null, side = null, times = [], last = 0, gap = 0, seen = 0;
+
+function log(text) {
+  lines.push(new Date().toTimeString().slice(0, 8) + ' ' + text);
+  if (lines.length > 200) lines.shift();
+  $('log').textContent = lines.join('\n');
+  $('log').scrollTop = $('log').scrollHeight;
+}
+function status(text) { $('status').textContent = text; log(text); }
+function buttons(on) {
+  $('connect').disabled = on || !('serial' in navigator);
+  $('disconnect').disabled = !on;
+  document.querySelectorAll('[data-send]').forEach(b => b.disabled = !on);
+  $('help').hidden = on;
+}
+
+// One at a time: the port has a single writer
+function send(text) {
+  writing = writing.then(async () => {
+    if (!port || !port.writable) return;
+    const w = port.writable.getWriter();
+    try { await w.write(new TextEncoder().encode(text + '\n')); } finally { w.releaseLock(); }
+  }).catch(e => log('Could not send: ' + e.message));
+  return writing;
+}
+
+function handle(line) {
+  const m = READING.exec(line);
+  if (!m) {
+    log('< ' + line);
+    const a = /front (\S+) (\S+) (\S+), side (\S+) (\S+) (\S+)/.exec(line);
+    if (a) { const v = a.slice(1).map(Number); front = v.slice(0, 3); side = v.slice(3); }
+    return;
+  }
+  const now = performance.now(), b = m.slice(1, 4).map(Number), dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  if (!seen++) status('Connected, receiving readings');
+  else gap = Math.max(gap, now - last);
+  last = now;
+  times.push(now);
+  while (now - times[0] > 5000) times.shift();
+  $('xyz').textContent = b.join(', ');
+  $('rate').textContent = times.length > 5 ? ((times.length - 1) * 1000 / (now - times[0])).toFixed(1) : '–';
+  $('gap').textContent = (gap / 1000).toFixed(2) + ' s';
+  if (!front) return;
+  // The same sum as on the board
+  const az = Math.round(Math.atan2(-dot(b, side), dot(b, front)) * 180 / Math.PI + 360) % 360;
+  $('az').textContent = az + '°';
+  $('needle').setAttribute('transform', `rotate(${az})`);
+  $('needle').setAttribute('opacity', 1);
+}
+
+async function connect() {
+  $('connect').disabled = true;
+  try {
+    port = await navigator.serial.requestPort();
+  } catch (e) {
+    status(e.name === 'NotFoundError' ? 'No device chosen. Is the module paired in the Bluetooth settings?' : 'Could not list devices: ' + e.message);
+    port = null;
+    return buttons(false);
+  }
+  status('Connecting…');
+  try {
+    await port.open({baudRate: 9600});
+  } catch (e) {
+    status('Could not connect: ' + e.message.replace(/\.$/, '') + '. Is it switched on, and disconnected from the computer?');
+    port = null;
+    return buttons(false);
+  }
+  closing = false; seen = gap = 0; times = []; front = side = null;
+  buttons(true);
+  status('Connected, waiting for readings…');
+  send('\nstream on\nshow');
+  // The board switches its Bluetooth pin off after 2 minutes without a command
+  const alive = setInterval(() => send(''), 30000);
+  const silent = setInterval(() => { if (!seen || performance.now() - last > 3000) send('\nstream on\nshow'); }, 4000);
+  let buffer = '', reason = '';
+  const decoder = new TextDecoder();
+  while (port.readable && !closing) {
+    reader = port.readable.getReader();
+    try {
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream: true});
+        const parts = buffer.split('\n');
+        buffer = parts.pop().slice(-500);
+        for (const p of parts) if (p.trim()) handle(p.trim());
+      }
+    } catch (e) {
+      reason = e.message;
+      log('Reading stopped: ' + e.message);
+      await wait(200);
+    } finally {
+      reader.releaseLock();
+      reader = null;
+    }
+  }
+  clearInterval(alive); clearInterval(silent);
+  await writing;
+  try { await port.close(); } catch (e) { log('Closing: ' + e.message); }
+  port = null;
+  $('needle').setAttribute('opacity', .25);
+  $('az').textContent = '–';
+  status(closing ? 'Disconnected' : 'Connection lost' + (reason ? ': ' + reason : ''));
+  buttons(false);
+}
+
+async function disconnect() {
+  $('disconnect').disabled = true;
+  await send('\nstream off');
+  closing = true;
+  if (reader) await reader.cancel().catch(() => {});
+}
+
+$('connect').onclick = connect;
+$('disconnect').onclick = disconnect;
+document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => { log('> ' + b.dataset.send); send(b.dataset.send); });
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(navigator.userAgent + '\n' + lines.join('\n')); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Could not copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy the messages', 1500);
+};
+buttons(false);
+if (!('serial' in navigator)) status(isSecureContext ? 'This browser cannot connect. Use an up-to-date Chrome on Android, or Chrome or Edge on a computer.' : 'This page must be opened through https.');
+</script>
+</body>
+</html>
