@@ -21,11 +21,11 @@ button{font:600 17px system-ui;padding:12px 22px;border-radius:8px;border:0;back
 #buzz{padding:8px 16px;border-radius:8px;border:2px solid var(--axis);color:var(--ink2);font-weight:700}#buzz.on{background:var(--ink);color:var(--card)}
 figure{margin:0;text-align:center}figcaption{font-size:13px;color:var(--ink2)}.dial{width:120px;height:120px}.pats{display:grid;gap:14px 30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.pat label{display:grid;grid-template-columns:75px 1fr 112px;gap:10px;align-items:center;margin:8px 0}.pat label.tick{display:flex}
 .pat label>span{white-space:nowrap}#hand input{width:75px;padding:7px}#hills{width:100%;height:auto;display:block}.pat .help{color:var(--ink2);font-size:13px;margin:-4px 0 10px 85px}.pat.wideLabel label{grid-template-columns:120px 1fr 112px}.pat.wideLabel .help{margin-left:130px}.pat input[type=number]{width:80px;padding:7px}.pat input[type=range]{width:100%;padding:0;accent-color:var(--x)}.pat svg{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block}.small{font-size:14px;padding:7px 12px}.pat h2{margin-top:4px}[hidden]{display:none!important}
-canvas{width:100%;display:block}#strip{height:340px}.charts canvas{height:290px}
+canvas{width:100%;display:block}#strip{height:340px}#space{height:400px;touch-action:none;cursor:grab}#space:active{cursor:grabbing}.charts canvas{height:290px}
 progress{width:200px;height:12px}
 @media(max-width:800px){.charts{grid-template-columns:minmax(0,1fr)}}
 ol{padding-left:22px;margin:8px 0}details p{margin:8px 0 0}summary{cursor:pointer}
-@media(max-width:600px){body{padding:10px}section,.charts{gap:10px}header{margin:-10px -10px 10px;padding:10px 10px 0}h1{font-size:16px}#status{order:3;flex-basis:100%;font-size:14px}nav{gap:0;justify-content:space-between}nav button{padding:12px 3px;font-size:13.5px}.steps li{grid-template-columns:1fr}.steps button{justify-self:start}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.facing{justify-content:center;text-align:center}.facing .dial{width:138px;height:138px}#facemsg,#updmsg{min-height:1.4em}#strip,.charts canvas{height:240px}
+@media(max-width:600px){body{padding:10px}section,.charts{gap:10px}header{margin:-10px -10px 10px;padding:10px 10px 0}h1{font-size:16px}#status{order:3;flex-basis:100%;font-size:14px}nav{gap:0;justify-content:space-between}nav button{padding:12px 3px;font-size:13.5px}.steps li{grid-template-columns:1fr}.steps button{justify-self:start}.card{padding:12px}.row{gap:12px}.num b{font-size:24px;min-width:74px}.facing{justify-content:center;text-align:center}.facing .dial{width:138px;height:138px}#facemsg,#updmsg{min-height:1.4em}#strip,.charts canvas{height:240px}#space{height:300px}
 .pats,#det{grid-template-columns:minmax(0,1fr)}.pat label,.pat.wideLabel label{grid-template-columns:84px minmax(0,1fr) 108px;gap:8px;min-height:40px}.pat .help,.pat.wideLabel .help{margin:0 0 8px}.small{padding:11px 14px}
 #hills{overflow:visible;margin-top:18px}#hills text{font-size:34px}#cmd{display:flex;gap:8px}#line{min-width:0;flex:1}#hand label{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}progress{flex:1}}
 select{font:15px system-ui;padding:11px;border-radius:8px;border:2px solid var(--axis);background:var(--card);color:var(--ink);max-width:100%}button:disabled{opacity:.45;cursor:default}
@@ -84,6 +84,7 @@ input{font:16px ui-monospace,monospace;padding:11px;border-radius:8px;border:2px
 <div class="card"><h2>Last 20 seconds <small id="tip"></small></h2><canvas id="strip"></canvas></div>
 <div class="charts"><div class="card"><h2>X against Y</h2><canvas id="xy"></canvas></div><div class="card"><h2>X against Z</h2><canvas id="xz"></canvas></div><div class="card"><h2>Y against Z</h2><canvas id="yz"></canvas></div></div>
 <p class="dim" style="margin:0">The three pictures have the same scale, and the dot is the latest reading. Turning on the spot draws a ring around the centre in the one that shows the box from above.</p>
+<div class="card"><h2>In 3D <small>drag to turn the view</small></h2><canvas id="space" tabindex="0" role="img" aria-label="Readings in 3D. The arrow keys turn the view."></canvas><p class="dim" style="margin:8px 0 0">With a good calibration, all readings lie on a ball around the centre. The circle is its outline, and the paler part of the line is behind the centre.</p></div>
 <div class="card"><h2>Recording</h2><div class="row save"><button id="btn" class="small">● Start recording</button><progress id="bar" max="45" value="0"></progress><span id="time">Target: 45 s, 3 or 4 slow full circles, sensor flat</span></div>
 <div id="result" class="dim" style="margin-top:10px">The result appears here when you stop recording.</div></div>
 <div class="card"><h2>Send a command</h2><p class="dim intro">For testing. Send “help” to see the list.</p><form id="cmd"><input id="line" maxlength="62" aria-label="Command" placeholder="north 800 100 1"> <button id="send" class="alt small">Send</button></form><p id="note" role="status"></p></div>
@@ -117,6 +118,18 @@ function planes(){if(!$('xy').clientWidth)return;const P=ring.length?ring:D.filt
   g.strokeStyle=css('--x');g.lineWidth=2;g.beginPath();P.forEach((r,i)=>i?g.lineTo(X(r[a]),Y(r[b])):g.moveTo(X(r[a]),Y(r[b])));g.stroke();
   const r=P[P.length-1];g.fillStyle=css('--ink');g.beginPath();g.arc(X(r[a]),Y(r[b]),5,0,7);g.fill();
   const label=(s,side,x,y)=>{g.textAlign=side;g.lineWidth=4;g.strokeStyle=css('--card');g.strokeText(s,x,y);g.fillStyle=css('--ink2');g.fillText(s,x,y)};label(name(a),'right',X(m),Y(0)-6);label(name(b),'left',X(0)+6,Y(m)+10)}}
+// where the viewer stands: turned around Z, then raised, in radians
+let turned=.9,raised=.45;
+function space(){if(!$('space').clientWidth)return;const[g,w,h]=ctx($('space')),P=ring.length?ring:D.filter(r=>r[2]!==null);if(!P.length)return;
+ const size=P.map(r=>Math.hypot(r[2],r[3],r[4])).sort((a,b)=>a-b),R=size[size.length>>1],m=Math.max(300,size[size.length-1])*1.15,k=(Math.min(w,h)/2-16)/m,ca=Math.cos(turned),sa=Math.sin(turned),cp=Math.cos(raised),sp=Math.sin(raised);
+ const at=(x,y,z)=>[w/2+k*(y*ca-x*sa),h/2-k*(z*cp-(x*ca+y*sa)*sp),(x*ca+y*sa)*cp+z*sp]; // across, down, towards the viewer
+ const line=(a,b)=>{g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])};
+ g.lineWidth=1;g.strokeStyle=css('--axis');g.beginPath();g.arc(w/2,h/2,R*k,0,7);g.stroke();
+ const ends=[0,1,2].map(i=>[-m,m].map(v=>at(...[0,1,2].map(j=>j==i?v:0))));ends.forEach(([a,b],i)=>{g.strokeStyle=css(['--x','--y','--z'][i]);g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();line(a,at(0,0,0));g.stroke();g.setLineDash([]);g.lineWidth=1.5;g.beginPath();line(at(0,0,0),b);g.stroke()});
+ const Q=P.map(r=>at(r[2],r[3],r[4]));g.strokeStyle=css('--ink');g.lineWidth=2;for(const front of[false,true]){g.globalAlpha=front?.9:.3;g.beginPath();for(let i=1;i<Q.length;i++)if(Q[i][2]+Q[i-1][2]>=0==front)line(Q[i-1],Q[i]);g.stroke()}g.globalAlpha=1;
+ const q=Q[Q.length-1];g.lineWidth=1;g.strokeStyle=css('--rec');g.beginPath();line(at(0,0,0),q);g.stroke();g.fillStyle=css('--rec');g.beginPath();g.arc(q[0],q[1],5,0,7);g.fill();
+ g.textAlign='center';g.lineWidth=4;g.strokeStyle=css('--card');g.fillStyle=css('--ink');ends.forEach(([,b],i)=>{const s='+'+'XYZ'[i];g.strokeText(s,b[0],b[1]+4);g.fillText(s,b[0],b[1]+4)})}
+function turnView(dx,dy){turned-=dx;raised=Math.max(-Math.PI/2,Math.min(Math.PI/2,raised+dy));space()}
 async function poll(){try{const j=last=await api('/data?since='+since);
  for(const r of j.rows){since=r[0];D.push(r);if(r[5].startsWith('BUZZ')){buzzUntil=Date.now()+500;buzzSouth=r[5].endsWith('south')}if(j.recording&&r[2]!==null)ring.push(r)}
  if(D.length>1500)D.splice(0,D.length-1500);
@@ -125,7 +138,7 @@ async function poll(){try{const j=last=await api('/data?since='+since);
  if(!busy)$('btn').textContent=recording?'■ Stop recording':'● Start recording';
  if(recording){$('bar').value=j.elapsed;$('time').textContent=j.elapsed.toFixed(0)+' s'+(j.elapsed<45?' of 45 s, keep turning':': enough, you can stop')}
  const l=D.findLast(r=>r[2]!==null);if(l){$('vx').textContent=l[2];$('vy').textContent=l[3];$('vz').textContent=l[4];$('vf').textContent=(Math.hypot(l[2],l[3],l[4])/3000).toFixed(2)}
- $('buzz').className=Date.now()<buzzUntil?'on':'';strip();planes()}catch(e){$('status').textContent='⚠ '+STOPPED}setTimeout(poll,100)}
+ $('buzz').className=Date.now()<buzzUntil?'on':'';strip();planes();space()}catch(e){$('status').textContent='⚠ '+STOPPED}setTimeout(poll,100)}
 $('btn').onclick=async()=>{busy=true;try{if(!recording){ring=[];await post('/start');$('result').textContent='Recording…'}
  else{const s=await post('/stop');const o=$('result');o.textContent='';const add=t=>{const p=document.createElement('div');p.textContent=t;o.append(p)};
  if(s.error)add(s.error);else{add('Saved: '+s.file);add(`${s.seconds??0} s, ${s.samples} samples, about ${s.turns??0} turns, ${s.buzz} buzzes, ${s.problems} dropout messages`);if(s.range)for(const a in s.range)add(`${a}: ${s.range[a][0]} to ${s.range[a][1]}`)}$('time').textContent='Stopped'}}finally{busy=false}};
@@ -184,7 +197,7 @@ function hills(az,arrow){const X=a=>20+((a+90)%360+360)%360/360*960,hOf=(d,w,h)=
  if(arrow!==null&&arrow!==undefined)o+=`<circle cx="${X(arrow)}" cy="${Y(arrow)-10}" r="10" fill="${ballColor()}" stroke="#191919" stroke-width="2"/>`;
  $('hills').innerHTML=o}
 // one section at a time; the address keeps it, for a reload
-const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();planes()};
+const TABS=[...document.querySelectorAll('nav button')],openTab=b=>{for(const x of TABS){const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}scrollTo(0,0);strip();planes();space()};
 TABS.forEach((b,i)=>{b.onclick=()=>{openTab(b);history.replaceState(null,'','#'+b.getAttribute('aria-controls'))};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=TABS[(i+d+TABS.length)%TABS.length];n.click();n.focus()}}});
 openTab(TABS.find(b=>'#'+b.getAttribute('aria-controls')==location.hash)||TABS[0]);
 ddraw();
@@ -238,6 +251,8 @@ function azimuth(j,quick){const m=measured(j,8);let msg='',a=null;
 $('flip').onclick=async()=>{if(!last||!last.front||!last.side)return;const u=crossed(last.side,last.front),s=await send('axes '+[...last.front,...u.map(x=>-x)].map(x=>Math.round(1000*x)).join(' '));if(s.error)$('hmsg').textContent='⚠ '+s.error;else handDirty=false};
 $('cal').onclick=()=>send('calibrate');
 $('cmd').onsubmit=e=>{e.preventDefault();if($('line').value)send($('line').value);$('line').select()};
+{const c=$('space');let from=null;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);from=[e.clientX,e.clientY]};c.onpointermove=e=>{if(!from||!c.hasPointerCapture(e.pointerId))return;turnView((e.clientX-from[0])/120,(e.clientY-from[1])/120);from=[e.clientX,e.clientY]};
+ c.onkeydown=e=>{const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(d){e.preventDefault();turnView(...d)}}}
 $('strip').onmousemove=e=>hover=e.offsetX;$('strip').onmouseleave=()=>hover=null;poll();if(!DIRECT)list();
 api('/recommended').then(a=>{if(a.detection&&!ddirty&&!dseen){dv={...a.detection};ddraw()}}).catch(()=>{});
 </script></html>
