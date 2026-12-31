@@ -33,8 +33,9 @@ pre{margin:0 0 10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow
   <ol>
     <li>Switch the compass on, and disconnect it from any computer.</li>
     <li>Pair the Bluetooth module (HC-05 or HC-06) in the phone's Bluetooth settings. The PIN is usually 1234.</li>
-    <li>Press Connect and choose the module.</li>
+    <li>Press Connect and choose the module. If Chrome asks to find nearby devices, allow it.</li>
   </ol>
+  <p class="dim"><b>The list is empty?</b> On Android, open Settings &gt; Apps &gt; Chrome &gt; Permissions and allow “Nearby devices”. Check that Bluetooth is on, close Chrome completely, then try again. It is normal that the Bluetooth settings only say “paired” or “saved”.</p>
 </div>
 <div class="card">
   <svg viewBox="-60 -60 120 120" role="img" aria-label="Compass">
@@ -57,6 +58,8 @@ pre{margin:0 0 10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow
 'use strict';
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const READING = /^X: (-?\d+) Y: (-?\d+) Z: (-?\d+)(?: A: (-?\d+))?$/;
+const ANDROID = /Android/.test(navigator.userAgent);
+const BLUETOOTH = {allowedBluetoothServiceClassIds: [0x1101], filters: [{bluetoothServiceClassId: 0x1101}]};
 const lines = [];
 let port = null, reader = null, writing = Promise.resolve(), closing = false;
 let front = null, side = null, times = [], last = 0, gap = 0, seen = 0;
@@ -113,9 +116,11 @@ function handle(line) {
 async function connect() {
   $('connect').disabled = true;
   try {
-    port = await navigator.serial.requestPort();
+    // On Android, Chrome only asks for its Bluetooth permission if the page wants nothing but
+    // Bluetooth, and says so in both lists; otherwise the choice can be empty without a word.
+    port = await navigator.serial.requestPort(ANDROID ? BLUETOOTH : {});
   } catch (e) {
-    status(e.name === 'NotFoundError' ? 'No device chosen. Is the module paired in the Bluetooth settings?' : 'Could not list devices: ' + e.message);
+    status(e.name === 'NotFoundError' ? 'No device chosen. If the list was empty, see the help below.' : 'Could not list devices: ' + e.message);
     port = null;
     return buttons(false);
   }
