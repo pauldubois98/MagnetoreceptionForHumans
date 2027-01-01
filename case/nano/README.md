@@ -48,18 +48,4 @@ uv run --group case case/scripts/laser.py --thickness 3
 - `--kerf 0.15` is the width that the laser burns away. Increase it if the joints are loose, reduce it if they are too tight.
 - `--sheet 300` is the width of the sheet.
 
-### Cutting
-
-Cut the red lines (holes) before the blue ones (outlines). Try the joints first with small parts: cut only the divider and the two lips, which fit into each other.
-
-### Assembly
-
-1. Glue the two ribs and the divider into the floor, with the taller ends of the ribs on the side away from the USB openings.
-2. Glue the two lips into the divider, with their hooks above the ribs, and the two stops into the sensor end.
-3. Glue the four walls around the floor.
-4. Glue the post under the lid. Leave the two keys loose.
-5. Stack the belt spacers into two equal piles, glue them under the floor, then glue the bridge on top.
-6. Push the switch into its slot from the inside, and hold it with glue or two M2 screws in nylon or brass.
-7. Slide the top of the board under the lips, then lower the other end.
-
-To close the box, put the lid on 6.5 mm towards the sensor end, slide it under the hooks, and push the two keys into the gaps that remain by the hooks at the battery end.
+To cut and build it, follow the [step-by-step tutorial](../laser_tutorial/README.md).

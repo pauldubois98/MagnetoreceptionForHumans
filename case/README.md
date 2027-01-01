@@ -10,6 +10,8 @@ Each version of the compass has its own folder:
 
 The sizes are those of the printed cases, without the clip. The same belt clip, [`clip.stl`](clip.stl), fits the three printed cases.
 
+To build a wooden case, follow the [step-by-step tutorial](laser_tutorial/README.md).
+
 The [`scripts`](scripts) folder makes all these files. To change a size, edit the values at the top of the script of your version, then run it from the project folder. You need [uv](https://docs.astral.sh/uv/).
 
 ```sh

@@ -12,7 +12,7 @@ These cases are for the [board with a bare ATmega328P](../../diagrams/atmega328p
 
 ![The wooden case, and the parts to cut](laser_preview.png)
 
-They are printed, cut and assembled like [those for the Nano](../nano/README.md), with these differences:
+The printed case is made like [the one for the Nano](../nano/README.md#3d-printed-version). To build the wooden one, follow the [step-by-step tutorial](../laser_tutorial/README.md). Both differ from the Nano cases in a few ways:
 
 - There is one USB opening, for the charger.
 - There are two switches. The power switch goes in the left wall, above the battery, and the Bluetooth switch in the right wall. Cover their pins with tape or heat-shrink tube.
