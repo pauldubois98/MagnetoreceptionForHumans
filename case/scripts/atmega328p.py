@@ -37,18 +37,22 @@ from nano import (
     snap,
 )
 
-# ---- MEASURE THESE once the board is built, then run again -------------------
-TALLEST = 16.0  # top of the board to the lid: the Bluetooth module on its socket (15) + 1
+# ---- MEASURE THESE, then run again -------------------------------------------
+TALLEST = 17.0  # top of the board to the lid: the Bluetooth module on its socket (about 15.7) + 1
 CHARGE_USB = (31.2, 5.3)  # charger's USB-C socket, centre: y, height above the top of the board
 CHARGE_PLUG = (15, 11.8)  # opening: high enough for a charger flat on the board or raised on pins
 SIDE = 11.2  # room to the right of the board, for the motor and the Bluetooth switch
+MOTOR = (10.0, 5.0, 5.0)  # with its rubber sleeve: length, width, height
 # ------------------------------------------------------------------------------
 NANO_USB = NANO_PLUG = None
 GAP_TOP, GAP_BOTTOM = 1.0, 1.5  # nothing overhangs the board; room for its corners in the rounded ones
-SWITCHES = ((-1, None), (1, 40))  # wall (left, right) and y; None: above the battery
+SWITCHES = ((1, 40),)  # wall (right) and y: the Bluetooth switch
 MOTOR_BAY = (4, 25)  # beside the board, far from the sensor
+CRADLES = (6.5, 12.0)  # y of the two cradles that hold the motor, 2 mm thick when printed
+CRADLE_GAP, CRADLE_BASE = 0.6, 1.5  # wider than the motor; height of the motor above the floor
+POST_X = 1  # the post under the wooden lid, between the left wall and the sensor
 STOPS = ()  # none in the wooden case: its end wall holds the board's bottom edge
-WIRES = (8, 20)  # gap in the divider, for the wires of the battery and of the power switch
+WIRES = (8, 20)  # gap in the divider, for the wires of the battery
 VENTS = (24, 39)
 
 X0 = -GAP_L
@@ -95,6 +99,12 @@ def make_base():
         (56, 62, BOARD_W + 2.5),
     ):
         add += [box(BOARD_W - 2, end, a, b, low, Z_BOARD), box(BOARD_W + 0.5, end, a, b, low, Z_TOP)]
+    middle, half = (BOARD_W + 1 + X1) / 2, (MOTOR[1] + CRADLE_GAP) / 2
+    for y in CRADLES:  # the motor lies in the notches
+        add.append(
+            box(BOARD_W + 1, X1 + 0.5, y, y + 2, low, FLOOR + CRADLE_BASE + MOTOR[2])
+            - box(middle - half, middle + half, y - 1, y + 3, FLOOR + CRADLE_BASE, RIM)
+        )
     for x in (8, 42):  # at the bottom edge
         add += [
             box(x - 3, x + 3, BOARD_L - 2.5, BOARD_L + 2.5, low, Z_BOARD),
@@ -144,7 +154,7 @@ def make_lid():
         for s in (-1, 1):  # keep the switch down
             c = y + s * (body / 2 + 3)
             m += at_wall(side, FIT, HOLDER, c - 1.5, c + 1.5, z, RIM + 0.5)
-    m += box(4, 11, 63.5, 69.5, Z_TOP + 0.3, RIM + 0.5)  # keeps the board down
+    m += box(4, 11, 65.5, 69.5, Z_TOP + 0.3, RIM + 0.5)  # keeps the board down
     for i in range(5):  # the charger gets warm
         m -= box(6 + 5 * i, 7.8 + 5 * i, *VENTS, RIM - 1, RIM + TOP + 1)
     return m

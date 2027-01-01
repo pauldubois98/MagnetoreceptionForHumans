@@ -58,7 +58,7 @@ def parts(t, layout=nano):
     low = (t + 1, t + 6)  # height of the tabs between upright parts
     high = (t + 12, t + 18)
     post_end = min(69.5, y1 - SLIDE - 0.5)  # it must clear the end wall when the lid goes on
-    post = (4, post_end - 5.2, post_end)
+    post = (layout.POST_X, post_end - 5.2, post_end)
 
     floor = rect(x0, x1, y0, y1)
     for a, b in along_y:
@@ -69,6 +69,17 @@ def parts(t, layout=nano):
         floor -= rect(a, b, yb, yb + t)
         for y in ribs:
             floor -= rect(a, b, y, y + t)
+
+    cradle, cradles = rect(0, 1, 0, 1), ()
+    if layout.MOTOR:  # the motor lies in the notches of two cradles, beside the board
+        cradles = layout.CRADLES
+        left, right = BOARD_W + 1, x1 - 0.2
+        middle, half = (left + right) / 2, (layout.MOTOR[1] + layout.CRADLE_GAP) / 2
+        base = t + layout.CRADLE_BASE
+        cradle = rect(left, right, t, base + layout.MOTOR[2]) - rect(middle - half, middle + half, base, rim)
+        cradle += rect(middle - 3, middle + 3, 0, t + 1)
+        for y in cradles:
+            floor -= rect(middle - 3, middle + 3, y, y + t)
 
     side = rect(y0 - t, y1 + t, 0, rim)  # drawn with z upwards
     for a, b in along_y:
@@ -149,6 +160,7 @@ def parts(t, layout=nano):
         "board rib": (rib, "xz", ribs, 2),
         "lip": (lip, "yz", lips, 2),
         "stop": (stop, "yz", stops, len(stops)),
+        "motor cradle": (cradle, "xz", cradles, len(cradles)),
         "lid": (lid, "xy", (rim,), 1),
         "lid post": (lid_post, "yz", (x,), 1),
         "key": (key, "yz", (x0 - t, x1), 2),
