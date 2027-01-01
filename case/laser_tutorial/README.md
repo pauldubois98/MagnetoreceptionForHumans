@@ -13,10 +13,10 @@ The steps were checked on a 3D model, but not yet with real wood. **Try each ste
   | Case | 2.5 mm wood | 3.75 mm wood |
   |---|---|---|
   | Nano | 293 × 156 mm | 300 × 170 mm |
-  | ATmega328P | 300 × 154 mm | 300 × 160 mm |
+  | ATmega328P | 298 × 154 mm | 299 × 161 mm |
 
 - Wood glue, a damp cloth, fine sandpaper, and masking tape or rubber bands to hold the box while it dries
-- For each switch, glue or two M2 screws with nuts, in **nylon or brass**
+- For the Bluetooth switch, glue or two M2 screws with nuts, in **nylon or brass**
 - Double-sided tape or foam, to hold the battery
 
 Do not use steel screws or nails, or leave a magnet in the box: they disturb the compass.
@@ -34,6 +34,7 @@ Do not use steel screws or nails, or leave a magnet in the box: they disturb the
 | Rib | 2 | carry the board |
 | Lip | 2 | hook over the top edge of the board |
 | Stop | 2, Nano only | hold the other edge of the board |
+| Motor cradle | 2, ATmega328P only | hold the motor |
 | Post | 1 | under the lid, keeps the board down |
 | Key | 2 | lock the lid |
 | Belt bridge, belt spacers | 1 and 4 | make the belt loop |
@@ -65,7 +66,7 @@ Push the tab of each lip into its slot in the divider: one slot is at the left e
 3. Lower the divider into the last slots, with the lips towards you. Their hooks pass above the first rib.
 
 - **Nano:** both ribs stand in closed slots.
-- **ATmega328P:** the second rib is at the very edge of the floor, and the sensor end will be glued against it. Wipe away any glue that comes out on the outside.
+- **ATmega328P:** the second rib is at the very edge of the floor, and the sensor end will be glued against it. Wipe away any glue that comes out on the outside. Then glue the two motor cradles into the two slots near the first rib, on the right, with their notches up. Their sides are thin: push on the middle.
 
 ## 4. Glue the two side walls
 
@@ -107,7 +108,7 @@ Let all the glue dry completely, overnight if you can, before putting the electr
 
 ## 8. Put the electronics in
 
-Before you start, check that the board works, unplug the battery, and cover the pins of the switches with tape or heat-shrink tube.
+Before you start, check that the board works, unplug the battery, and cover the pins of the switch with tape or heat-shrink tube.
 
 ### Nano
 
@@ -119,11 +120,11 @@ Before you start, check that the board works, unplug the battery, and cover the 
 
 ### ATmega328P
 
-![The ATmega328P board, battery, motor and switches in the box](7_inside_atmega328p.png)
+![The ATmega328P board, battery, motor and switch in the box](7_inside_atmega328p.png)
 
 1. Put the battery in its compartment with double-sided tape or foam. Pass its wires through the gap in the divider.
-2. Push the power switch into the left wall from the inside, above the battery, and the Bluetooth switch into the right wall. Hold them with glue or two screws each.
-3. Glue the motor to the floor, in the space to the right of the Bluetooth module. If its weight spins in the open, check that it touches nothing.
+2. Push the Bluetooth switch into the right wall from the inside. Hold it with glue or two screws.
+3. Lay the motor in the notches of its two cradles, with its wires towards the battery and its weight sticking out on the other side. Hold it with a little hot glue or double-sided tape, and keep the glue away from the weight. Run the motor: the weight must touch nothing.
 4. Tilt the board, slide its top edge (the Bluetooth module side) under the two lips, then lower the other end. The battery wires pass under the Bluetooth module.
 
 ### Both
