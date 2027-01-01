@@ -145,17 +145,33 @@
 <circle cx="495" cy="410" r="5" fill="#c62828"/>
 <circle cx="495" cy="450" r="5" fill="#222"/>
 <text x="476" y="435" font-size="12" text-anchor="end" fill="#222" font-weight="bold">C2</text>
-<polyline points="544,490 395,490" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="544,530 395,530" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
-<rect x="345" y="468" width="50" height="84" rx="8" fill="#ffb74d" stroke="#8d5a13" stroke-width="2"/>
-<polyline points="345,510 325,510" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="325,510 325,520" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="311,520 339,520" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="316,526 334,526" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="321,532 329,532" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
-<text x="370" y="515" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">Y1</text>
-<text x="300" y="498" font-size="13" text-anchor="end" fill="#222" font-weight="bold">16 MHz ceramic resonator</text>
-<text x="300" y="515" font-size="12" text-anchor="end" fill="#222" font-weight="normal">3 legs, the middle one is GND</text>
+<polyline points="544,490 355,490" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="345,490 300,490" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="350" y="472" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">C4</text>
+<line x1="345" y1="477" x2="345" y2="503" stroke="#222" stroke-width="4"/>
+<line x1="355" y1="477" x2="355" y2="503" stroke="#222" stroke-width="4"/>
+<polyline points="544,530 355,530" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="345,530 300,530" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="350" y="559" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">C5</text>
+<line x1="345" y1="517" x2="345" y2="543" stroke="#222" stroke-width="4"/>
+<line x1="355" y1="517" x2="355" y2="543" stroke="#222" stroke-width="4"/>
+<polyline points="300,490 300,530" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="300" cy="530" r="5" fill="#222"/>
+<polyline points="300,530 300,540" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="286,540 314,540" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="291,546 309,546" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="296,552 304,552" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="430,490 430,499" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="430,521 430,530" fill="none" stroke="#00838f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="430" cy="490" r="5" fill="#00838f"/>
+<circle cx="430" cy="530" r="5" fill="#00838f"/>
+<line x1="414" y1="500" x2="446" y2="500" stroke="#222" stroke-width="3"/>
+<line x1="414" y1="520" x2="446" y2="520" stroke="#222" stroke-width="3"/>
+<rect x="412" y="504" width="36" height="12" fill="#cfd4d8" stroke="#222" stroke-width="2"/>
+<text x="456" y="515" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Y1</text>
+<text x="280" y="492" font-size="13" text-anchor="end" fill="#222" font-weight="bold">Y1: 16 MHz crystal</text>
+<text x="280" y="509" font-size="12" text-anchor="end" fill="#222" font-weight="normal">2 legs, either way round</text>
+<text x="280" y="526" font-size="12" text-anchor="end" fill="#222" font-weight="normal">C4, C5: 22 pF</text>
 <polyline points="756,170 1000,170" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="756,210 1000,210" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <text x="860" y="162" font-size="13" text-anchor="middle" fill="#1565c0" font-weight="bold">SCL</text>
@@ -287,7 +303,7 @@
 <polyline points="461,746 479,746" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="466,752 474,752" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <text x="40" y="915" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Grey pins are not connected. Pins D13, D12, D11 and RST are used once, out of the board, to install the program: see the README.</text>
-<text x="40" y="938" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• The program is the same as for the Nano: it runs the chip at 8 MHz from the 16 MHz resonator. Do not use an 8 MHz one.</text>
+<text x="40" y="938" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• The program is the same as for the Nano: it runs the chip at 8 MHz from the 16 MHz crystal. Do not use an 8 MHz one.</text>
 <text x="40" y="961" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• The GY-271 must have its on-board 3.3 V regulator, because the battery reaches 4.2 V.</text>
 <text x="40" y="984" font-size="13" text-anchor="start" fill="#222" font-weight="normal">• Recalibrate from the page. A button is optional: from D2 (pin 4) to GND.</text>
 </svg>

@@ -23,7 +23,7 @@ There is no USB port for programs: they arrive over Bluetooth, or from an Arduin
 - **The chip is turned so that its pins face what they connect to:** SDA and SCL are on the sensor side, D8 and D9 on the Bluetooth side.
 - **Most connections are short bare wires**, or solder between neighbouring holes, on the copper side. They never cross. Only one insulated wire is needed on the board, plus those of the two switches and the motor.
 - The charger's pads do not fall exactly on the holes: bend the legs a little.
-- Instead of the resonator, a 16 MHz crystal in K17 and M17 also works, with a 22 pF capacitor from each of these holes to L17 (GND).
+- **Y1 is a 16 MHz crystal with two legs**, in I17 and K17, either way round. It needs two 22 pF ceramic capacitors: C4 from M17 to M18, and C5 from G17 to G18. The program slows the chip to 8 MHz, which suits the battery voltage: do not use an 8 MHz crystal.
 
 ## Wires on the copper side
 
@@ -42,15 +42,14 @@ Each line is one piece of bare wire, bent at the holes in the middle.
 | GND | D16 – D18 – X18 – X13 |
 | GND | C17 – D17 |
 | GND | N15 – N18 |
-| GND | L17 – L18 |
 | D9 to R1 | H12 – G12 |
 | R1 to Bluetooth RXD and R2 | B12 – B17 |
 | Bluetooth TXD to D8 | C16 – C15 – H15 |
 | Bluetooth switch to Bluetooth VCC | E16 – E17 |
 | SDA | T12 – T10 |
 | SCL | U12 – U10 |
-| XTAL1 | M15 – M17 |
-| XTAL2 | L15 – L16 – K16 – K17 |
+| XTAL1, to the crystal and C4 | M15 – M17 – K17 |
+| XTAL2, to the crystal and C5 | L15 – L16 – I16 – I17 – G17 |
 | D3 to R3 | Q15 – Q17 – P17 |
 | R3 to the base of Q1 | S17 – T17 |
 | D1, collector of Q1 and motor | S16 – U16 |
@@ -62,7 +61,7 @@ Before fitting the charger, the chip and the other modules, check with a multime
 
 ## Installing the program
 
-A new chip needs the bootloader and the program once. This also works without the resonator, on a breadboard. It takes an Arduino Uno with the *ArduinoISP* example, and avrdude 7 or later.
+A new chip needs the bootloader and the program once. This also works without the crystal, on a breadboard. It takes an Arduino Uno with the *ArduinoISP* example, and avrdude 7 or later.
 
 | Uno | ATmega328P |
 |---|---|
@@ -81,4 +80,4 @@ avrdude -p atmega328p -c arduino_as_isp -P /dev/ttyACM0 -b 19200 -e \
   -U lock:w:0xEF:m -U efuse:w:0xFD:m -U hfuse:w:0xDA:m -U lfuse:w:0xFF:m
 ```
 
-After this, the chip only runs with its resonator. Later updates go through the [compass page](https://pauldubois98.github.io/MagnetoreceptionForHumans/), which also loads the settings exported from another board. Calibrate, then set the direction of the box again.
+After this, the chip only runs with its crystal and the two 22 pF capacitors. Later updates go through the [compass page](https://pauldubois98.github.io/MagnetoreceptionForHumans/), which also loads the settings exported from another board. Calibrate, then set the direction of the box again.
